@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Kaleido – find your child’s next step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Lexend:wght@300..600&display=swap" rel="stylesheet">
+<style>
+/* tastemaker · mood: warm (calm, for stressed parents) · macrostructure: Long-Scroll Narrative (photo-led)
+   arc: hook (worried? photo hero) → problem+proof (where parents get stuck, CDC/IDA stats) → solution (Why Kaleido: the gap before testing) → how it works (what your plan includes, labelled examples) → close (start with one question)
+   archetypes: nav: wordmark + 4 links · hero: split, full-bleed photo with organic clip · proof: stat pair + bar chart · solution: journey diagram · features: 3 numbered example cards · close: photo + single CTA · footer: brand line + 3 links
+   app screens: questions (form), My plan (stepper + progress), Evaluators (filter + list + contact panel), Guide (comparison table)
+   VOICE: plain, specific and kind. One reassurance line per screen at most. No em dashes.
+   TYPE: Lexend (display, designed to reduce visual stress) + Atkinson Hyperlegible Next (body, designed for low-vision readers).
+   COLOUR: white ground, one calm green for action, logo trio (green, mint, apricot) for small markers only. Red only for errors.
+   contrast: text pairs ≥4.5:1 (tightest: white on --btn 4.59:1) · control outlines --border 3.51:1, --btn-line 3.36:1 on white
+   motion: page-enter fade only, by choice (calm, predictable screens for stressed parents); reduced-motion handled
+   exceptions: visible photo credit kept (course case study); three section-separation styles kept (user asked for distinct sections)
+   critique: ShowTell 4 · Phil 5 · Hier 4 · Spec 5 · Restr 4 · Var 4 · ColorHarm 4 · MoodTone 5 · Type 4 · Spatial 4 · Pref 4
+   Every colour, font and space below is a named token; components reference tokens only. */
+
+/* ---------- tokens ---------- */
+:root{
+  color-scheme:light dark;
+  /* surfaces */
+  --bg:light-dark(#FFFFFF,#121715);
+  --surface:light-dark(#FFFFFF,#1A211E);
+  --surface-2:light-dark(#F7F8F6,#151B18);
+  --soft:light-dark(#F1F5F3,#1D2F29);
+  --tint:light-dark(#EBF2EE,#21362F);
+  /* text */
+  --ink:light-dark(#25302C,#E6ECE9);
+  --muted:light-dark(#55625C,#A9B4AF);
+  --label:light-dark(#4A6B60,#A6CFC1);
+  --deep:light-dark(#1F4A3F,#C1E3D8);
+  /* lines */
+  --line:light-dark(#E6E8E4,#2B3430);
+  --border:light-dark(#828B85,#6A766F);
+  --field:light-dark(#858F89,#76827C);
+  /* action */
+  --accent:light-dark(#2F6656,#86C9B4);
+  --on-accent:light-dark(#FFFFFF,#0E1F1A);
+  --btn:light-dark(#46806F,#86C9B4);
+  --btn-hover:light-dark(#3F7666,#9AD3C1);
+  --btn-line:light-dark(#6A9585,#5E9C88);
+  /* status */
+  --honey:light-dark(#6F4A12,#F1D19B);
+  --honey-bg:light-dark(#F6EBD3,#38301E);
+  --blue:light-dark(#3D4A69,#C2CDE8);
+  --blue-bg:light-dark(#ECEFF7,#242C3C);
+  --danger:light-dark(#A3362B,#F4A69D);
+  /* signature: the logo's three circles */
+  --c1:light-dark(#2F6656,#86C9B4);
+  --c2:light-dark(#8FC4B2,#4E8C7A);
+  --c3:light-dark(#E2A47C,#C9875F);
+  --toast-bg:var(--ink);--toast-ink:var(--bg);
+  /* type */
+  --font-display:Lexend,"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  /* space scale */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s24:96px;
+  /* radius */
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-pill:999px;
+  /* depth */
+  --shadow-lift:0 24px 48px -32px rgb(31 74 63 / .35);
+  --shadow-float:0 16px 40px -24px rgb(31 74 63 / .35);
+  /* motion */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --t-fast:150ms;--t-base:240ms;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--font-body);overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em;text-wrap:balance;color:var(--ink);overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 var(--s3)}
+h2{font-size:21px;line-height:1.3;margin:0 0 var(--s3)}
+h3{font-size:18px;line-height:1.35;margin:0 0 var(--s2)}
+h1:focus{outline:none}
+p,li{max-width:68ch}
+b,strong{font-weight:600}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--s3);top:-60px;background:var(--btn);color:var(--on-accent);padding:var(--s2) var(--s4);border-radius:var(--r-md);z-index:30;font-weight:600}
+.skip:focus{top:var(--s3)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,var(--s4))}
+main.wrap{padding-block:clamp(24px,4vw,48px) var(--s16);min-height:60vh}
+
+/* ---------- header & footer ---------- */
+.top{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;gap:var(--s4);align-items:center;justify-content:space-between;min-height:66px}
+.logo{display:flex;align-items:center;gap:var(--s2);font:600 22px var(--font-display);letter-spacing:-.015em;color:var(--ink);text-decoration:none;min-height:44px}
+.nav{display:flex;align-items:center;gap:var(--s1)}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);color:var(--ink);text-decoration:none;white-space:nowrap;font-size:16px;transition:color var(--t-fast) var(--ease-out)}
+.nav a:hover{color:var(--accent)}
+.nav a[aria-current=page]{color:var(--accent);font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)}
+.nav .sm{display:none}
+footer{border-top:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:14px;margin-top:var(--s6)}
+footer .wrap{padding-block:var(--s10);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s6) var(--s12);align-items:start}
+footer p{margin:0}
+.flogo{font:600 22px var(--font-display);color:var(--ink);display:block;margin-bottom:var(--s2)}
+.fbrand p{font-size:16px;max-width:40ch}
+.flinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s6);justify-content:flex-end}
+.flinks a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.flinks a:hover{color:var(--accent);text-decoration:underline}
+.fcopy{color:var(--ink);margin-bottom:var(--s2)}
+.fcopy+.fnote{border-top:0;padding-top:0}
+.fnote{grid-column:1/-1;border-top:1px solid var(--line);padding-top:var(--s5);max-width:none}
+
+/* ---------- shared ---------- */
+.lead{font-size:19px;line-height:1.55;color:var(--muted);margin:0 0 var(--s8);max-width:60ch}
+.hint{font-size:15px;color:var(--muted)}
+.err{color:var(--danger);font-size:15px;font-weight:500}
+.kicker{display:inline-flex;align-items:center;gap:var(--s2);color:var(--label);font-weight:500;font-size:15px;margin-bottom:var(--s3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3.2vw,32px)}
+.pagehead{margin-bottom:var(--s6)}
+.plan-head{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:flex-start;justify-content:space-between}
+.summary{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.summary li{border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--s1) var(--s3);font-size:15px;color:var(--muted)}
+.cols{display:flex;flex-wrap:wrap;gap:var(--s6);align-items:flex-start}
+.main{flex:999 1 560px;display:flex;flex-direction:column;gap:var(--s5)}
+.side{flex:1 1 290px;display:flex;flex-direction:column;gap:var(--s4)}
+.side.plain{gap:var(--s3)}
+.side.plain h2{font-size:18px;margin:var(--s5) 0 var(--s2)}
+.side.plain>:first-child h2,.side.plain>h2:first-of-type{margin-top:0}
+.side.plain>div{padding:0 0 var(--s5);border-bottom:1px solid var(--line)}
+.note-line{margin:0 0 var(--s6);padding:2px 0 2px var(--s4);border-left:3px solid var(--line);color:var(--muted);font-size:16px}
+.side.plain .note-line{margin-bottom:var(--s3)}
+.tag{display:inline-flex;align-items:center;gap:var(--s1);font-size:13px;font-weight:500;padding:3px var(--s2);border-radius:6px;white-space:nowrap}
+.tag.honey{background:var(--honey-bg);color:var(--honey)}
+.tag.green{background:var(--tint);color:var(--deep)}
+.tag.blue{background:var(--blue-bg);color:var(--blue)}
+.note{font-size:14px;font-weight:500;color:var(--honey);background:var(--honey-bg);border-radius:var(--r-sm);padding:var(--s2) var(--s3);margin:0}
+.more{display:inline-flex;align-items:center;gap:var(--s2);font-weight:500;min-height:44px;width:fit-content}
+.mk{position:relative;flex:none;width:22px;height:16px;display:inline-block}
+.mk::before,.mk::after{content:"";position:absolute;top:2px;width:12px;height:12px;border-radius:50%}
+.mk::before{left:0;background:var(--c1);opacity:.9}
+.mk::after{left:8px;background:var(--c3);opacity:.85;mix-blend-mode:multiply}
+.mk.m2::before{background:var(--c2)}.mk.m3::before{background:var(--c3)}.mk.m3::after{background:var(--c1)}
+@media(prefers-color-scheme:dark){.mk::after{mix-blend-mode:normal}}
+.mklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s3);font-size:16px}
+.mklist li{display:flex;gap:var(--s3);align-items:flex-start}.mklist .mk{margin-top:4px}
+.ico{display:inline-flex;vertical-align:-3px}
+
+/* ---------- buttons ---------- */
+.btn{min-height:48px;padding:0 var(--s6);border-radius:var(--r-lg);border:1px solid var(--btn);background:var(--btn);color:var(--on-accent);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);text-decoration:none;white-space:nowrap;transition:background-color var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn:active{transform:translateY(1px)}
+.btn.big{min-height:56px;padding:0 var(--s8);font-size:17px}
+.btn.ghost{background:transparent;color:var(--deep);border-color:var(--btn-line);font-weight:500}
+.btn.ghost:hover{background:var(--soft)}
+.btn.quiet{background:var(--surface);border-color:var(--field);color:var(--ink);font-weight:500}
+.btn.quiet:hover{background:var(--soft)}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn svg{flex:none}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(16px,4vw,48px) 0 var(--s16)}
+.hero h1{font-size:clamp(34px,4vw,48px);line-height:1.12;letter-spacing:-.025em;margin-bottom:var(--s4)}
+.hero .lead{font-size:clamp(18px,1.7vw,20px);max-width:34em;margin-bottom:var(--s6)}
+.startq{padding-top:var(--s5);border-top:1px solid var(--line);max-width:560px}
+.sqlabel{font-weight:500;font-size:18px;margin:0 0 var(--s3);display:flex;align-items:center}
+.dots{display:inline-flex;margin-right:var(--s2);vertical-align:-2px}
+.dots i{width:12px;height:12px;border-radius:50%;margin-left:-4px}
+.dots i:first-child{margin-left:0;background:var(--c1)}.dots i:nth-child(2){background:var(--c2)}.dots i:nth-child(3){background:var(--c3)}
+.sqopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.sqbtn{min-height:64px;border:1px solid var(--border);background:var(--surface);border-radius:var(--r-md);cursor:pointer;font:500 20px/1.1 var(--font-display);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color var(--t-fast) var(--ease-out),background-color var(--t-fast) var(--ease-out)}
+.sqbtn small{font:400 13px var(--font-body);color:var(--muted);margin-top:var(--s1)}
+.sqbtn:hover{border-color:var(--btn);background:var(--soft)}
+.preview{margin:0;position:relative}
+.pv-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-lg);padding:var(--s6) var(--s6) var(--s8);box-shadow:var(--shadow-lift)}
+.pv-eye{margin:0 0 var(--s2);font-size:14px;color:var(--label)}
+.pv-title{margin:0 0 var(--s3);font:500 24px/1.25 var(--font-display);color:var(--ink)}
+.pv-list{list-style:none;margin:0 0 var(--s4);padding:0;display:flex;flex-direction:column;gap:var(--s2);font-size:15px;color:var(--muted)}
+.pv-list li{display:flex;gap:var(--s3);align-items:baseline}
+.pv-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c2);flex:none;transform:translateY(-1px)}
+.pv-list li:nth-child(2)::before{background:var(--c3)}.pv-list li:nth-child(3)::before{background:var(--c1)}
+.pv-btns{display:flex;gap:var(--s2)}
+.pv-btns span{font-size:14px;padding:var(--s2) var(--s3);border-radius:var(--r-md);border:1px solid var(--field);color:var(--ink)}
+.pv-btns span:first-child{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}
+.pv-ev{position:relative;margin:-16px -8px 0 auto;width:min(78%,330px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-float);font-size:15px}
+.pv-tag{font-size:12px;color:var(--deep);background:var(--tint);border-radius:6px;padding:2px var(--s2);align-self:flex-start;margin-bottom:var(--s1)}
+.pv-facts{color:var(--muted);font-size:14px}
+.preview figcaption{margin-top:var(--s3);font-size:13px;color:var(--muted)}
+/* one separation mechanism on home: sections are spaced by --s24, nothing else */
+.home-sec{margin-top:var(--s24)}
+.hero+.home-sec{margin-top:0}
+.sec-h{font-size:clamp(24px,2.6vw,30px);margin-bottom:var(--s6)}
+/* problem + proof */
+.statband{background:var(--surface-2);border-radius:var(--r-xl);padding:clamp(28px,4.5vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8) var(--s12);align-items:start}
+.statband h2{font-size:clamp(24px,2.6vw,30px)}
+.statband .lead{margin-bottom:var(--s6)}
+.statcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.statc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5)}
+.statc b{display:block;font:400 clamp(32px,3.4vw,40px)/1.1 var(--font-display);letter-spacing:-.02em;color:var(--accent);margin-bottom:var(--s2)}
+.statc span{font-size:16px;color:var(--muted);line-height:1.5}
+.sb-chart{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s6)}
+.sb-chart figcaption{font:500 17px/1.35 var(--font-display);color:var(--ink);margin-bottom:var(--s1)}
+.sb-chart .hint{margin:0 0 var(--s5)}
+.bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s4)}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);align-items:baseline;max-width:none;font-size:16px}
+.bars b{font:500 16px var(--font-display);color:var(--accent)}
+.bars .bt{grid-column:1/-1;height:10px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
+.bars .bt i{display:block;height:100%;width:var(--v);border-radius:var(--r-pill);background:var(--c2)}
+.bars li:first-child .bt i{background:var(--c1)}
+.src2{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0;max-width:none}
+/* what you get: show the real parts */
+.gets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s8)}
+.get{margin:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.get figcaption{order:-1;font-size:16px;color:var(--muted);padding:var(--s5) var(--s6) var(--s6);border-bottom:1px solid var(--line)}
+.get figcaption b{display:block;font:500 19px/1.3 var(--font-display);color:var(--ink);margin-bottom:var(--s1)}
+.ex-tag{position:absolute;top:var(--s3);right:var(--s3);z-index:2;font:500 12px/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:999px;padding:5px 10px}
+.get .mini{padding-top:var(--s10)}
+.mini{height:200px;background:var(--surface-2);padding:var(--s5) var(--s6) 0;overflow:hidden;font-size:14px;position:relative}
+.mini-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-md);padding:var(--s4);height:100%}
+.mini-eye{display:block;font-size:12px;color:var(--label);margin-bottom:var(--s1)}
+.mini-title{display:block;font:500 17px/1.25 var(--font-display);color:var(--ink);margin-bottom:var(--s3)}
+.mini-why{display:flex;gap:var(--s2);align-items:center;color:var(--muted);font-size:13px;margin-top:var(--s1)}
+.mini-why i{width:8px;height:8px;border-radius:50%;background:var(--c2);flex:none}
+.mini-why+.mini-why i{background:var(--c3)}
+.mini-letter{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);height:100%;color:var(--ink);line-height:1.6;font-size:13px}
+.mini-letter>span{display:block}
+.mini-letter .ph{color:var(--accent)}
+.mini-fade::after{content:"";position:absolute;inset:auto 0 0 0;height:48px;background:linear-gradient(transparent,var(--surface-2))}
+.mini-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);font-size:13px}
+.mini-row+.mini-row{margin-top:var(--s2)}
+.mini-row b{font-weight:500;color:var(--ink)}
+.mini-row span{color:var(--muted)}
+.mini-row .bt{grid-column:1/-1;height:6px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
+.mini-row .bt i{display:block;height:100%;width:var(--v);background:var(--c1);opacity:.75}
+/* close */
+.close{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--s12)}
+.close h2{margin:0 0 var(--s1);font-size:clamp(24px,2.6vw,30px)}
+.close p{margin:0;color:var(--muted)}
+
+/* ---------- questions ---------- */
+fieldset{border:0;margin:0 0 var(--s8);padding:0}
+legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:flex;gap:var(--s3);align-items:center}
+.qlabel{font-weight:500;font-size:17px;display:flex;gap:var(--s3);align-items:center}
+.q{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:500 13px var(--font-body);color:var(--ink);background:var(--soft);flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s2)}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.wide{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.opts.two{grid-template-columns:1fr}}
+/* border width never changes: selection = colour + inset ring, so nothing shifts */
+.opt{position:relative;display:flex;gap:var(--s3);align-items:flex-start;min-height:52px;padding:var(--s3) var(--s4);border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color var(--t-fast) var(--ease-out),background-color var(--t-fast) var(--ease-out)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--field);margin-top:2px}
+.opt .t{display:flex;flex-direction:column;gap:2px;font-weight:500}
+.opt small{color:var(--muted);font-size:14px;line-height:1.4;font-weight:400}
+.opt:hover{border-color:var(--btn)}
+.opt:has(input:checked){border-color:var(--btn);box-shadow:inset 0 0 0 1px var(--btn);background:var(--soft)}
+.opt:has(input:checked) .dot{border-color:var(--btn);background:radial-gradient(circle,var(--btn) 0 5px,transparent 6px)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.field{display:flex;flex-direction:column;gap:var(--s2);flex:1 1 220px}
+.ins-row>.field{flex:1 1 300px}
+.field input,.field select,.sel{min-height:50px;padding:0 var(--s4);border-radius:var(--r-md);border:1px solid var(--field);background:var(--surface);font-size:16px;width:100%}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.qerr{margin:var(--s2) 0 0}.qerr:empty{display:none}
+
+/* ---------- plan ---------- */
+.rec{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r-lg);padding:clamp(24px,4vw,40px)}
+.rec .eyebrow{color:var(--label);font-weight:500;font-size:15px;margin:0 0 var(--s2)}
+.rec-title{font-size:clamp(23px,3.4vw,34px);line-height:1.25;margin:0 0 var(--s3)}
+.reasons2{list-style:none;margin:var(--s5) 0 var(--s4);padding:var(--s4) 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3)}
+.reasons2 li{display:flex;gap:var(--s3);align-items:flex-start;font-size:16px;color:var(--muted);max-width:none}
+.reasons2 .mk{margin-top:4px}.reasons2 b{color:var(--ink)}
+.ai{display:flex;gap:var(--s3);align-items:flex-start;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4);margin:var(--s1) 0 0}
+.explain{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);margin:0 0 var(--s4);white-space:pre-wrap}
+.letter{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5);font-size:16px;line-height:1.7;white-space:pre-wrap;margin:var(--s4) 0}
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--s8);margin:var(--s5) 0}
+.prep>div{border-top:2px solid var(--c1);padding-top:var(--s4)}
+.prep>div:nth-child(2){border-top-color:var(--c2)}.prep>div:nth-child(3){border-top-color:var(--c3)}
+.prep h3{font-size:16px;margin:0 0 var(--s2)}
+.prep ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2);font-size:15px}
+.check{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s3) 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px;font-size:16px}
+.check:last-of-type{border-bottom:0}
+.check input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--btn);flex:none}
+.check span{transition:color var(--t-base) var(--ease-out)}
+.check.done span{color:var(--muted)}
+.ring{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s2)}
+.ring svg circle:first-child{stroke:var(--soft)}
+.ring svg circle:last-child{transition:stroke-dashoffset var(--t-base) var(--ease-out)}
+.cheer{margin:var(--s1) 0 var(--s2);color:var(--accent);font-weight:500;font-size:15px}
+.res a{display:block;text-decoration:none;padding:var(--s3) 0;border-bottom:1px solid var(--line);font-weight:500;min-height:44px}
+.res a:last-child{border-bottom:0}
+.res small{display:block;font-weight:400;color:var(--muted)}
+.plainres{padding:var(--s2) 0 0}.plainres h2{font-size:18px}
+@media(min-width:1000px){.sticky{position:sticky;top:90px}}
+
+/* ---------- evaluators ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{min-height:44px;padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--field);background:var(--surface);cursor:pointer;display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;transition:background-color var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out)}
+.chip[aria-pressed=true]{background:var(--tint);border-color:var(--btn-line);color:var(--deep);font-weight:500}
+.evlist .ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:center;padding:var(--s5) 0;border-top:1px solid var(--line);transition:background-color var(--t-base) var(--ease-out)}
+.evlist .ev:first-child{border-top:0;padding-top:var(--s1)}
+.evlist .ev>.btn{grid-row:1;grid-column:2}
+.evlist h3{font-size:19px}
+.ev.picked{background:var(--soft);border-radius:var(--r-lg);padding:var(--s5) var(--s4);border-top-color:transparent}
+.ev.picked [data-pick]{background:var(--tint);border-color:var(--btn-line);color:var(--deep)}
+.facts{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3);margin:0;font-size:15px}
+.facts dt{color:var(--muted);font-size:14px}
+.facts dd{margin:2px 0 0;font-size:16px;font-weight:500}
+.meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:var(--s2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--btn);opacity:.75}
+.partial{color:var(--honey)}
+.chosen{margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--soft)}
+.empty{text-align:center;padding:var(--s8) var(--s6)}
+.phone{font:500 20px var(--font-display)}
+ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-direction:column;gap:var(--s3);font-size:16px}
+
+/* ---------- guide ---------- */
+.cmp-wrap{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-bottom:var(--s12)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:var(--s4);border-top:1px solid var(--line)}
+.cmp thead th{background:var(--surface-2);border-top:0;font:500 14px var(--font-body);color:var(--muted)}
+.cmp tbody th{font-weight:400;width:30%}
+.cmp tbody th b{display:block;font:500 17px/1.3 var(--font-display);color:var(--ink);margin-bottom:var(--s1)}
+.cmp tbody th span{color:var(--muted);font-size:14px;line-height:1.5;display:block}
+.cmp tr.fit{background:var(--soft)}
+.cmp tr.fit th b::after{content:"Fits your answers";display:table;margin-top:var(--s1);font:500 12px var(--font-body);color:var(--deep);background:var(--tint);border-radius:6px;padding:2px var(--s2)}
+.scale{display:inline-flex;gap:3px;margin-bottom:var(--s1);vertical-align:middle}
+.scale i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.scale i.on{background:var(--c1)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s6) var(--s8)}
+.vs>div{border-top:2px solid var(--c1);padding-top:var(--s4)}
+.vs>div:nth-child(2){border-top-color:var(--c2)}.vs>div:nth-child(3){border-top-color:var(--c3)}
+.vs h3{margin-bottom:var(--s3)}
+.vs ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2);font-size:15px}
+.asklist{border-top:1px solid var(--line);padding-top:var(--s6);margin:var(--s12) 0 var(--s6)}
+.asklist ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+
+.head-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ans-label{margin:var(--s4) 0 0;font-size:14px;color:var(--muted)}
+.answers{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 0}
+.answers>div{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s1) var(--s3);background:var(--surface)}
+.answers dt{font-size:12px;color:var(--muted);line-height:1.4}
+.answers dd{margin:0;font-size:15px;font-weight:500;line-height:1.4}
+.confirm{border:1px solid var(--btn-line);background:var(--soft);border-radius:var(--r-lg);padding:var(--s4) var(--s5);margin:0 0 var(--s5)}
+.confirm p{margin:0 0 var(--s3)}
+.copybox{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r-md);padding:var(--s4);margin:0 0 var(--s3)}
+.copybox>div{flex:1 1 280px}
+.outcome{margin:var(--s6) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}
+.outcome legend{float:left;width:100%;font:500 18px var(--font-display);margin-bottom:var(--s2)}
+.outcome legend+*{clear:both}
+.opt-chip{position:relative}
+.opt-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.opt-chip:has(input:checked){background:var(--tint);border-color:var(--btn-line);color:var(--deep);font-weight:500}
+.opt-chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;min-height:44px}
+.backlink{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;margin:0 0 var(--s2);color:var(--muted);text-decoration:none;font-size:16px}
+.backlink:hover{color:var(--accent);text-decoration:underline}
+.costnote{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.4;margin-top:2px}
+.mission{font:400 clamp(19px,1.8vw,22px)/1.45 var(--font-display);color:var(--ink);margin:0 0 var(--s3);max-width:34em}
+.mission b{font-weight:600;color:var(--accent)}
+/* hero photo, Understood-style: full-bleed right, one organic edge, no frame */
+.hero{position:relative;min-height:600px}
+.hero-photo{margin:0;position:absolute;top:calc(-1 * clamp(24px,4vw,48px) - 32px);bottom:var(--s8);right:calc(50% - 50vw);width:calc(50vw - 40px);z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:64% 40%;display:block;clip-path:url(#heroClip)}
+.hero-accent{position:absolute;left:-40px;bottom:24px;width:96px;height:128px;transform:scaleX(-1)}
+.hero>div{position:relative;z-index:1}
+@media(max-width:1100px){
+  .hero{min-height:0;grid-template-columns:1fr}
+  .hero>div{max-width:640px}
+  .hero-photo{position:relative;top:auto;right:auto;width:auto;margin:var(--s4) calc(50% - 50vw) 0;height:min(62vw,520px)}
+  .hero-photo img{clip-path:none;border-radius:48% 0 0 0 / 22% 0 0 0}
+  .hero-accent{left:auto;right:var(--s4);bottom:auto;top:-44px;width:56px;height:76px;transform:none}
+  .hero-photo img{object-position:60% 35%}
+}
+.free{color:var(--ink);font-weight:500}
+.why{position:relative;overflow:hidden;background:var(--tint);border-radius:var(--r-xl);padding:clamp(28px,5vw,64px)}
+.why>*{position:relative;z-index:1}
+.why::before,.why::after{content:"";position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+.why::before{width:260px;height:260px;right:-60px;top:-80px;background:var(--c2);opacity:.35}
+.why::after{width:200px;height:200px;right:90px;top:-110px;background:var(--c3);opacity:.28}
+.why .sec-h{color:var(--deep)}
+.why .why-lead{font-size:clamp(21px,2.2vw,27px);max-width:40ch}
+.why .journey::before{background:var(--btn-line)}
+.why .journey .jdot{border-color:var(--btn-line)}
+.why .journey span:not(.jdot){color:var(--ink)}
+.why .journey .here .jdot{box-shadow:0 0 0 6px var(--surface)}
+.why .founder{border-top-color:var(--btn-line);color:var(--ink);max-width:none}
+@media(max-width:700px){.why::before{width:160px;height:160px;right:-50px;top:-60px}.why::after{width:120px;height:120px;right:50px;top:-80px}}
+.why-lead{font:400 clamp(19px,1.9vw,23px)/1.5 var(--font-display);color:var(--ink);max-width:44ch;margin:0 0 var(--s8)}
+.journey{list-style:none;margin:0 0 var(--s8);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.journey::before{content:"";position:absolute;left:10px;right:calc(100% / 3 - 10px);top:9px;height:2px;background:var(--line)}
+.journey li{position:relative;padding-top:var(--s8);display:flex;flex-direction:column;gap:2px;max-width:none}
+.journey .jdot{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--border)}
+.journey b{font:500 18px var(--font-display)}
+.journey span:not(.jdot){font-size:15px;color:var(--muted)}
+.journey .here .jdot{background:var(--btn);border-color:var(--btn);box-shadow:0 0 0 6px var(--tint)}
+.journey .here b{color:var(--accent)}
+.journey .here span:not(.jdot){color:var(--accent);font-weight:500}
+.founder{display:flex;gap:var(--s3);align-items:flex-start;margin:0;padding-top:var(--s5);border-top:1px solid var(--line);color:var(--muted);font-size:16px;max-width:64ch}
+.founder .mk{margin-top:5px}
+.gnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--deep);font:500 13px var(--font-body);margin-bottom:var(--s2)}
+@media(max-width:700px){.journey{grid-template-columns:1fr;gap:var(--s5)}.journey::before{left:9px;right:auto;top:10px;bottom:36px;width:2px;height:auto}.journey li{padding:0 0 0 var(--s10)}}
+.why-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s8) var(--s16);align-items:center;margin-bottom:var(--s8)}
+.why-known{font:400 18px/1.55 var(--font-body);color:var(--muted);margin:0 0 var(--s4);max-width:40ch}
+.why-gap{font:400 clamp(24px,2.5vw,32px)/1.3 var(--font-display);letter-spacing:-.015em;color:var(--ink);margin:0;max-width:24ch;text-wrap:pretty}
+.why-gap mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c2) 55%,transparent) 58%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.why .journey{grid-template-columns:1fr;gap:var(--s5);margin:0;background:var(--surface);border-radius:var(--r-lg);padding:var(--s6)}
+.why .journey::before{left:calc(var(--s6) + 9px);right:auto;top:calc(var(--s6) + 10px);bottom:calc(var(--s6) + 36px);width:2px;height:auto}
+.why .journey li{padding:0 0 0 var(--s10)}
+.why .journey .here .jdot{box-shadow:0 0 0 6px var(--tint)}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr}}
+/* dotted-arrow accent, reused across pages */
+.accent{position:absolute;pointer-events:none;width:72px;height:96px}
+.rec{position:relative}
+.a-rec{top:-20px;right:24px;transform:scaleX(-1) rotate(8deg)}
+.plan-head>div:first-child{position:relative}
+.ev-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s8) var(--s12);align-items:center}
+.priv{margin-top:var(--s3);font-size:14px;color:var(--muted)}
+.priv-h{margin:var(--s4) 0 var(--s2);color:var(--ink);font-weight:500;font-size:16px}
+.priv ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);line-height:1.5}
+.ev-photo{margin:0;position:relative}
+.ev-photo img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;border-radius:var(--s24) var(--s4) var(--s24) var(--s4)}
+.a-ev{left:-56px;top:-20px;transform:scaleX(-1) rotate(-8deg)}
+.guide-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s8) var(--s12);align-items:center}
+.guide-photo{margin:0;position:relative}
+.guide-photo img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:50% 50%;border-radius:var(--s24) var(--s4) var(--s24) var(--s4)}
+.a-guide{left:-56px;bottom:-12px;transform:scaleX(-1) rotate(-12deg)}
+.close2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s8) var(--s12);align-items:center;border-top:1px solid var(--line);padding-top:var(--s12)}
+.close-photo img{display:block;width:100%;height:auto;max-width:420px;aspect-ratio:1/1;object-fit:cover;object-position:50% 0;border-radius:28px 28px 46% 54% / 28px 28px 34% 40%}
+.close-body{position:relative}
+.close-body h2{font-size:clamp(26px,3vw,36px);margin-bottom:var(--s2)}
+.close-body p{color:var(--muted);margin:0 0 var(--s10)}
+.a-close{left:clamp(200px,24vw,320px);bottom:20px;transform:rotate(-24deg)}
+@media(max-width:900px){
+  .guide-head,.close2{grid-template-columns:1fr}
+  .guide-photo{max-width:420px}.close-photo img{max-width:320px}
+  .ev-head{grid-template-columns:1fr}.ev-photo{max-width:400px}.a-ev{display:none}
+}
+@media(max-width:560px){.ev-photo,.guide-photo{display:none}.opts.three .opt{padding:var(--s3);gap:var(--s2);white-space:nowrap}.step-body .row>.btn{flex:1 1 100%}.accent{width:52px;height:70px}.a-rec{right:8px;top:-16px}.a-guide{left:auto;right:-8px;bottom:-24px}.a-close{left:auto;right:8px;bottom:56px}}
+/* plan as steps */
+.stepper{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s8)}
+.step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);max-width:none}
+.step:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:calc(-1 * var(--s8));width:2px;background:var(--line)}
+.step.is-done:not(:last-child)::before{background:var(--btn-line)}
+.step-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 17px var(--font-display);background:var(--surface);border:2px solid var(--btn-line);color:var(--deep);position:relative;z-index:1}
+.step:first-child .step-mark{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}
+.step.is-done .step-mark{background:var(--tint);border-color:var(--btn-line);color:var(--deep)}
+.schlist{margin:var(--s4) 0 var(--s5);padding-left:var(--s5);display:grid;gap:var(--s3);line-height:1.55}
+.step-body{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.step-label{margin:8px 0 var(--s1);font:500 17px var(--font-display);color:var(--ink);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:baseline}
+.step-label span{font:400 14px var(--font-body);color:var(--muted)}
+.step-label em{font:500 13px var(--font-body);font-style:normal;color:var(--deep);background:var(--tint);border-radius:6px;padding:2px var(--s2)}
+@media(max-width:560px){.step{grid-template-columns:32px minmax(0,1fr);gap:var(--s3)}.step-mark{width:32px;height:32px;font-size:15px}.step:not(:last-child)::before{left:15px;top:36px}}
+/* evaluator filter bar */
+#evals .evlist{margin-top:var(--s5)}
+.filterbar{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s8);align-items:flex-end;justify-content:space-between;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4) var(--s5);margin:0 0 var(--s4)}
+.fb-filters{flex:1 1 420px}
+.fb-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);margin-bottom:var(--s3)}
+.fb-head .linkbtn{min-height:44px;padding:0 var(--s2);font-size:14px}
+.fb-title{display:inline-flex;align-items:center;gap:var(--s2);font:500 15px var(--font-body);color:var(--ink)}
+.fb-title svg{color:var(--accent)}
+.fb-sort{display:flex;flex-direction:column;gap:var(--s3);flex:0 0 auto}
+.fb-sort .sel{width:auto;min-width:210px;background:var(--surface)}
+.filterbar .chip{background:var(--surface)}
+.filterbar .chip[aria-pressed=true]{background:var(--tint)}
+@media(max-width:700px){.fb-sort{flex:1 1 100%}.fb-sort .sel{width:100%}}
+.steps-h{font-size:clamp(22px,2.4vw,26px);margin:var(--s6) 0 var(--s1)}
+.rec{position:relative}
+.prog-list{list-style:none;margin:var(--s2) 0 0;padding:0;display:flex;flex-direction:column}
+.prog{display:flex;gap:var(--s3);align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:var(--s3) 0;min-height:44px;cursor:pointer;font-size:16px;color:var(--ink)}
+.prog-list li:first-child .prog{border-top:0}
+.prog:hover>span:last-child{color:var(--accent);text-decoration:underline}
+.pm{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--btn-line);font:500 13px var(--font-body);color:var(--deep)}
+.prog.done .pm{background:var(--tint)}
+.prog.done>span:last-child{color:var(--muted)}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:var(--s3) var(--s5);border-radius:var(--r-pill);font-size:15px;opacity:0;transition:opacity var(--t-base) var(--ease-out);pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+
+/* ---------- motion: quiet, informative, transform/opacity only ---------- */
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#app>*{animation:enter var(--t-base) var(--ease-out) both}
+#app>:nth-child(2){animation-delay:40ms}#app>:nth-child(3){animation-delay:80ms}#app>:nth-child(n+4){animation-delay:120ms}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important}
+  #app>*{animation:fade 150ms linear both!important}
+}
+@media(forced-colors:active){.opt:has(input:checked),.chip[aria-pressed=true]{outline:3px solid CanvasText}}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}.preview{max-width:520px}
+  .statband{grid-template-columns:1fr}
+  .gets-grid{grid-template-columns:1fr}
+  .mini{max-width:520px}
+}
+@media(max-width:760px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+  .cmp tbody th{width:100%;border-top:1px solid var(--line)}
+  .cmp tbody tr:first-child th{border-top:0}
+  .cmp td{border-top:0;padding-top:0}
+  .cmp td::before{content:attr(data-label);display:block;font-size:13px;color:var(--muted)}
+}
+@media(max-width:700px){
+  footer .wrap{grid-template-columns:1fr}.flinks{justify-content:flex-start}
+  .evlist .ev{grid-template-columns:1fr}.evlist .ev>.btn{grid-row:3;grid-column:1}
+  .main .btn,.side .btn,form .btn{width:100%}
+  .row>.btn{flex:1 1 100%}
+  .lead{font-size:17px}.facts{font-size:14px}
+  .statcards{grid-template-columns:1fr}
+  .close .btn{width:100%}
+}
+@media(max-width:560px){.logo{font-size:0;gap:0}.logo span{display:none}}
+@media(max-width:520px){.pv-ev{margin:var(--s3) 0 0;width:auto}}
+@media(max-width:480px){.nav .lg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.nav .sm{display:inline}}
+@media(max-width:420px){.nav{gap:0}.nav a{padding:0 var(--s2);font-size:14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to main content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Kaleido, home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#2E6A5A" opacity=".9"/><circle cx="19" cy="12" r="8" fill="#8FC4B2" opacity=".85"/><circle cx="15" cy="19" r="8" fill="#E2A47C" opacity=".85"/></svg><span>Kaleido</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#home" data-page="home">Home</a>
+    <a href="#plan" data-page="plan"><span class="lg">My plan</span><span class="sm" aria-hidden="true">Plan</span></a>
+    <a href="#evaluators" data-page="evaluators">Evaluators</a>
+    <a href="#guide" data-page="guide">Guide</a>
+  </nav>
+</div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer><div class="wrap">
+  <div class="fbrand"><span class="flogo">Kaleido</span><p>Helping parents find the next step when they’re worried about their child’s focus or reading.</p></div>
+  <nav aria-label="Footer" class="flinks"><a href="#plan">My plan</a><a href="#evaluators">Evaluators</a><a href="#guide">Guide</a></nav>
+  <p class="fnote fcopy">Developed by Olya Ezhova · © 2026</p>
+  <p class="fnote">Photos by SilverKBlack, Olly, Tara Winstead and Andy Barbour on Pexels, and Google DeepMind on Unsplash. Guidance only, not a diagnosis or medical or legal advice. Providers shown are fictional sample data. Your answers are saved only on this device.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const AGES=[['5–8','5–8'],['9–12','9–12'],['13–17','13–17']];
+const CONCERNS=[['attention','Attention & focus'],['reading','Reading & spelling'],['both','Both'],['unsure','Not sure yet']];
+const SCHOOL=[['no','Not yet','We haven’t asked the school'],['underway','Yes, it’s in progress','The school is evaluating now'],['refused','We asked, but were told to wait','Or the school said no'],['skip','We’d rather not involve the school','For now, we’ll look at private options']];
+const PREF=[['public','Public (through school)','Free. Run by your school district.'],['private','Private','Hospital-based or private practice. Often faster to start.'],['unsure','Not sure','Help me compare the options.']];
+const CARRIERS=['Aetna','Blue Cross Blue Shield','Cigna','UnitedHealthcare','Another insurance company','Medicaid or CHIP','TRICARE','No insurance','Not sure'];
+const PLANS=[['PPO','PPO'],['HMO','HMO'],['EPO','EPO'],['POS','POS'],['unsure','Not sure']];
+const hasPlanType=c=>c==='TRICARE'||(CARRIERS.indexOf(c)>-1&&CARRIERS.indexOf(c)<5);
+const TRIPLANS=[['Prime','TRICARE Prime'],['Select','TRICARE Select'],['unsure','Not sure']];
+const planList=c=>c==='TRICARE'?TRIPLANS:PLANS;
+const planHint=c=>c==='TRICARE'?'TRICARE Prime needs a referral for specialists. TRICARE Select usually doesn’t.':'It’s usually printed on your insurance card. HMO and POS plans usually need a referral.';
+const planOpts=(c,sel)=>`<option value=""${sel?'':' selected'}>Choose one</option>`+planList(c).map(([v,l])=>`<option value="${v}"${v===sel?' selected':''}>${l}</option>`).join('');
+const insKey=c=>({'Medicaid or CHIP':'Medicaid','No insurance':'None','Not sure':'Unsure','Another insurance company':'Other'})[c]||c;
+const insLabel=()=>S.ins+(hasPlanType(S.ins)&&S.plan&&S.plan!=='unsure'?' '+S.plan:'');
+const needsReferral=()=>(insKey(S.ins)==='TRICARE'?S.plan==='Prime':['HMO','POS'].includes(S.plan))||insKey(S.ins)==='Medicaid';
+const EV=[
+['Lakeside Children’s Hospital, Learning & Attention Clinic','hospital',['Aetna','Blue Cross Blue Shield','Cigna','UnitedHealthcare','Medicaid','TRICARE'],'Copay','$3,500',30,['ADHD','dyslexia'],5,17,false,6],
+['Riverside Pediatric Neuropsychology','hospital',['Blue Cross Blue Shield','UnitedHealthcare','Medicaid'],'Copay','$4,200',22,['ADHD','dyslexia'],6,17,true,11],
+['St. Clare Developmental Center','hospital',['Aetna','Cigna','Blue Cross Blue Shield'],'Copay','$2,900',36,['ADHD'],5,12,false,9],
+['Northside Neuropsychology Group','private',[],'','$3,800–4,500',3,['ADHD','dyslexia'],6,17,false,4],
+['Bright Path Reading Center','private',['Cigna'],'$400–900 after insurance','$1,900',5,['dyslexia'],5,14,true,7],
+['Maple Street Psychology','private',['Aetna','Blue Cross Blue Shield','UnitedHealthcare'],'$250–600 after insurance','$1,800',8,['ADHD'],5,17,true,3],
+['Clearview Learning Assessments','private',[],'','$2,800',2,['ADHD','dyslexia'],8,17,true,15],
+['Harbor Family Psychology','private',['Medicaid','TRICARE'],'Low or no cost','$1,500',14,['ADHD'],5,17,true,8],
+['University Psychology Training Clinic','university',[],'','$900–1,400',16,['ADHD','dyslexia'],5,17,false,12],
+['Willow Teen & Young Adult Assessments','private',['Aetna'],'$800–1,200 after insurance','$3,200',4,['ADHD','dyslexia'],13,17,true,10],
+['Oak Hill Educational Testing','private',[],'','$1,600',3,['dyslexia'],6,17,false,5],
+['Summit Children’s Hospital, Neurodevelopment','hospital',['Aetna','Blue Cross Blue Shield','Cigna','UnitedHealthcare','Medicaid'],'Copay','$4,000',40,['ADHD','dyslexia'],5,17,true,24]
+].map((e,i)=>({id:i,name:e[0],type:e[1],net:e[2],inNet:e[3],self:e[4],wait:e[5],tests:e[6],min:e[7],max:e[8],tele:e[9],dist:e[10],phone:'(555) 01'+String(20+i)}));
+const TYPE={hospital:['Hospital-based','green'],private:['Private practice','blue'],university:['University clinic','blue']};
+const BARRIERS=[['Not sure whether to worry',40],['Told to wait or not taken seriously',38],['Unsure who to ask, or for what',36],['Results hard to understand or use',29],['Long waits, distance or cost',24]];
+const TYPES=[
+ ['screen','Pediatrician visit and screening','Your child’s pediatrician','Checks whether something else could explain it, such as vision, hearing or sleep, and whether a fuller evaluation is needed. Many pediatricians can also diagnose and treat ADHD.','Usually covered like a regular visit','Days to weeks','A first step for attention concerns, or when your insurance needs a referral',c=>c==='attention'||c==='unsure'],
+ ['school','School evaluation','A school psychologist and team, through your district','Whether your child qualifies for support at school, such as an IEP or 504 plan. It may not give a medical diagnosis.','Free','Up to 60 days after you sign consent, or your state’s own timeline','Getting classroom support at no cost',()=>S.pref!=='private'&&S.school!=='skip'],
+ ['adhd','ADHD evaluation','A psychologist, developmental pediatrician or psychiatrist','Whether your child meets the criteria for ADHD, usually using parent and teacher rating forms and an interview.','Often covered by insurance','Weeks to months','Attention is the main concern and reading is on track',c=>c==='attention'],
+ ['psyed','Psychoeducational evaluation','A psychologist or educational specialist, often in private practice','How your child learns: thinking skills plus reading, spelling and math testing. It can identify dyslexia, and often ADHD too.','Often only partly covered, or not at all; private fees vary widely','Weeks to a few months','Reading or spelling concerns, with or without attention concerns',c=>c==='reading'||c==='both'],
+ ['neuro','Neuropsychological evaluation','A neuropsychologist, often at a hospital or specialty clinic','The broadest picture: learning, attention, memory, language and emotions, and how they fit together.','Often covered at hospitals with a referral; expensive privately','Often many months at hospitals','Several concerns at once, a medical history, or earlier results that didn’t explain enough',c=>c==='both'||c==='unsure']];
+const sv=(p,w=18)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">${p}</svg>`;
+const ICON={filter:sv('<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',18),sort:sv('<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',18),back:sv('<path d="M19 12H5M11 6l-6 6 6 6"/>',18),restart:sv('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',18),check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16),arrow:sv('<path d="M5 12h14M13 6l6 6-6 6"/>'),copy:sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
+ info:sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),sound:sv('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+ spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),edit:sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+ phone:sv('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'),
+ heart:sv('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',22),
+ lock:sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',16),clock:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',16),
+ user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',16),pause:sv('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',22),
+ compass:sv('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',22),doc:sv('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',22),
+ quote:sv('<path d="M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6"/>',22)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={age:'',concern:'',school:'',pref:'',ins:'',plan:'',zip:'',f:{net:true,match:true,tele:false,age:true},sort:'wait',pick:null,done:{},all:false,log:[]};
+const KEEP_DAYS=90;
+try{const d=JSON.parse(localStorage.getItem('kaleido')||'{}');if(d.t&&Date.now()-d.t>KEEP_DAYS*864e5)localStorage.removeItem('kaleido');else Object.assign(S,d)}catch(e){}
+delete S.log;delete S.seen;delete S.ck;delete S.child;delete S.grade;
+if(S.ins&&!CARRIERS.includes(S.ins)){const o=S.ins;S.plan=/PPO/.test(o)?'PPO':/HMO/.test(o)?'HMO':'';S.ins=/Medicaid/.test(o)?'Medicaid or CHIP':/No insurance/.test(o)?'No insurance':'Not sure'}
+S.status=S.status||{};
+let editing=false, editFrom='plan', startAt=null, depth=0;
+const save=()=>{try{const d={...S,t:Date.now()};localStorage.setItem('kaleido',JSON.stringify(d))}catch(e){}};
+const $=s=>document.querySelector(s), app=$('#app');
+const toast=m=>{const t=$('#toast');t.textContent='';setTimeout(()=>{t.textContent=m;t.classList.add('on')},30);clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)};
+const concernText=()=>({attention:'attention and focus',reading:'reading and spelling',both:'reading, spelling and attention',unsure:'learning and attention'})[S.concern];
+const needs=()=>S.concern==='attention'?['ADHD']:S.concern==='reading'?['dyslexia']:['ADHD','dyslexia'];
+const ageRange=()=>({'5–8':[5,8],'9–12':[9,12],'13–17':[13,17]})[S.age];
+const lbl=(arr,v)=>(arr.find(c=>c[0]===v)||[,''])[1];
+const hasPlan=()=>/^\d{5}$/.test(S.zip);
+const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmtD=d=>{const x=new Date(d+'T12:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+
+function rec(){
+  const r={reasons:[],letter:null,steps:[]};
+  const priv=S.pref!=='public', pub=S.pref!=='private', ik=insKey(S.ins);
+  if(S.school==='refused'){
+    r.title='You can still get an evaluation: ask again, in writing';
+    r.comfort='You can ask again. If the school says no, it must explain its decision in writing.';
+    r.why='You were told to wait. A written request asks the school for a formal answer.';
+    r.reasons.push(['Put it in writing','A dated letter is harder to set aside than a conversation.'],['Ask for reasons','If the school declines, it must give you written notice of its decision and the reasons.'],['Waiting isn’t required','Federal guidance says schools can’t use extra classroom support (RTI or MTSS) to delay or deny an evaluation.']);
+    r.letter='again';
+  } else if(S.school==='underway'){
+    r.title=priv?'Make sure the school evaluation covers every concern, and line up a private option':'Make sure the school evaluation covers every concern';
+    r.comfort='Next, make sure every concern is assessed and that you get the report in writing.';
+    r.why='An evaluation is already in progress.';
+    r.reasons.push(['Keep other doors open','You can talk to your pediatrician'+(priv?' and join a private waitlist':'')+' while the school finishes.']);
+  } else if(S.pref==='private'||S.school==='skip'){
+    r.title='Book a private evaluation: get on waitlists now';
+    r.comfort='Joining a waitlist doesn’t commit you to anything, so join more than one.';
+    r.why=S.school==='skip'?'You’d rather not involve the school, so this plan uses private options only.':'You chose a private route.';
+    r.reasons.push(['Waits are long','Many clinics have waits of weeks to months, so join more than one list.'],['Check coverage first','Use the call script to ask about insurance before booking.']);
+    if(S.school==='skip') r.reasons.push(['You decide who sees the results','A private evaluator generally needs your permission to share results, including with the school. If you share a private evaluation later, the school must consider it.']);
+  } else {
+    r.title=priv?'Ask the school for a free evaluation in writing, and join a private waitlist at the same time':'Ask the school for a free evaluation, in writing';
+    r.comfort='You don’t need a diagnosis or proof to ask. Your concern is enough.';
+    r.why=priv?'You’re not sure between public and private, so this keeps both doors open.':'You chose the public route.';
+    r.reasons.push(['It’s free','School evaluations cost families nothing.'],['Written request','It gives you a dated record. Once you sign consent, federal law gives the school 60 days to evaluate, unless your state sets its own timeline.']);
+    r.letter='first';
+  }
+  if(S.concern!=='attention') r.reasons.push(['Ask for a comprehensive evaluation','Dyslexia is identified through reading and spelling testing, and some evaluations cover only attention. Ask what’s included.']);
+  else r.reasons.push(['An ADHD evaluation may be enough','Many pediatricians can evaluate ADHD themselves, or refer you to a psychologist or developmental pediatrician. Add reading testing if schoolwork is slipping too.']);
+  if(S.age==='13–17') r.reasons.push(['Involve your teen','Talk with them first. For extra time on tests like the SAT, ask the school’s testing coordinator to request it. Most students with a current IEP or 504 plan are approved. Without one, the College Board usually wants testing no more than five years old.']);
+  if(needsReferral()&&ik!=='Medicaid') r.reasons.push(['Referral','With '+(S.plan==='HMO'||S.plan==='POS'?'an '+S.plan+' plan':insLabel())+', you usually need a referral from your pediatrician before seeing a specialist.']);
+  if(S.plan==='EPO') r.reasons.push(['Stay in network','EPO plans usually don’t cover out-of-network care, so check that the evaluator is in your network.']);
+  if(ik==='Medicaid') r.reasons.push(['Coverage','Medicaid must cover medically necessary diagnostic services for children (a benefit called EPSDT). Ask your pediatrician for a referral. CHIP coverage varies by state. School evaluations are free either way.']);
+  if(ik==='None') r.reasons.push(['Cost','School evaluations are free. Many university training clinics offer lower, sliding-scale fees.']);
+  if(S.concern==='unsure') r.reasons.unshift(['Not sure yet? That’s okay','Your pediatrician and your child’s teacher can help you decide. You don’t need to be certain to ask.']);
+  const L=['letter','Send the school letter'];
+  const D=['doctor','Talk to your pediatrician'];
+  const privOnly=S.pref==='private'||S.school==='skip';
+  if(S.school==='underway'){
+    const SC=['school','Follow the school evaluation'];
+    const C=['call',priv?(pub?'Join a private waitlist too':'Contact evaluators and join a waitlist'):'Optional: line up a private evaluator'];
+    r.steps.push(SC,...(S.pref==='private'&&!needsReferral()?[C,D]:[D,C]));
+  } else if(r.letter&&!privOnly){
+    r.steps.push(L);
+    if(priv&&pub) r.steps.push(['call','Join a private waitlist too']);
+    r.steps.push(D);
+    if(!priv&&S.school!=='no') r.steps.push(['call','Optional: line up a private evaluator']);
+  } else if(r.letter){
+    r.steps.push(L, needsReferral()?D:['call','Contact evaluators and join a waitlist'], needsReferral()?['call','Contact evaluators and join a waitlist']:D);
+  } else {
+    r.steps.push(...(needsReferral()?[['doctor','Get a referral from your pediatrician'],['call','Contact evaluators and join a waitlist']]:[['call','Contact evaluators and join a waitlist'],D]));
+  }
+  return r;
+}
+function letterText(kind){
+  const n='[Child’s name]', g='[grade]', today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const notes=`\n\nSome examples of what I have noticed:\n• [Example, with a rough date]\n• [Example, with a rough date]`;
+  const open=`${today}\n\nDear [Principal’s name],\n\n`, close=`${notes}\n\nPlease reply in writing and let me know the next steps.\n\nThank you,\n[Your name]\n[Phone or email]`;
+  if(kind==='again') return open+`On [date of earlier request], I asked for an evaluation for my child, ${n}, in grade ${g}. I was told to wait, or that an evaluation wasn’t needed. I am now requesting, in writing, a full evaluation in all areas related to the suspected disability, including ${concernText()}. If the school declines, please give me the decision and the reasons in writing.`+close;
+  return open+`I am writing to request a full evaluation for my child, ${n}, in grade ${g}. I am concerned about ${concernText()}, and I ask that my child be assessed in all areas related to the suspected disability.`+close;
+}
+function matches(){
+  const [lo,hi]=ageRange(), ik=insKey(S.ins), need=needs();
+  let list=EV.filter(e=>(!S.f.net||['None','Unsure','Other'].includes(ik)||e.net.includes(ik))&&(!S.f.match||need.every(t=>e.tests.includes(t)))&&(!S.f.tele||e.tele)&&(!S.f.age||(e.min<=hi&&e.max>=lo)));
+  const z=parseInt(S.zip.slice(-2)||'0',10)%7;
+  list=list.map(e=>({...e,d:e.dist+z}));
+  const costN=e=>costInfo(e).num;
+  list.sort(S.sort==='wait'?(a,b)=>a.wait-b.wait:S.sort==='dist'?(a,b)=>a.d-b.d:(a,b)=>costN(a)-costN(b));
+  return list;
+}
+function costInfo(x){
+  const ik=insKey(S.ins), inNet=x.net.includes(ik), slide=x.type==='university', oon=['PPO','POS'].includes(S.plan);
+  if(inNet&&ik==='Medicaid') return {v:'Covered',n:'In network. Children on Medicaid usually pay nothing.',num:0};
+  if(inNet) return {v:x.inNet==='Copay'?'Copay':x.inNet,n:x.inNet==='Copay'?'In network. Your deductible may apply.':'In network',num:x.inNet==='Copay'?0:parseInt(x.inNet.replace(/[^0-9]/g,'').slice(0,4),10)||0};
+  const num=parseInt(x.self.replace(/[^0-9]/g,'').slice(0,4),10)||9999;
+  if(slide) return {v:'Sliding scale',n:x.self+', based on income',num};
+  if(ik==='None') return {v:'Self-pay '+x.self,n:x.net.length?'Without insurance':'Doesn’t take insurance',num};
+  if(ik==='Unsure'||ik==='Other') return {v:'Self-pay '+x.self,n:x.net.length?'Or a copay if your plan is in network':'Doesn’t take insurance',num};
+  return {v:'Self-pay '+x.self,n:x.net.length?(oon?'Not in your network. Your plan may pay back part of it.':'Not in your network'):(oon?'Doesn’t bill insurance. Your plan may pay back part of it.':'Doesn’t take insurance'),num};
+}
+const waitTxt=w=>w<8?`About ${w} weeks`:`About ${Math.round(w/4.3)} months`;
+function chrome(page,title){
+  document.querySelectorAll('.nav a[data-page]').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.title=`${title} – Kaleido`;
+}
+const SHORT={school:{no:'Not asked yet',underway:'In progress',refused:'Told to wait',skip:'Not involving the school'},pref:{public:'Public',private:'Private',unsure:'Not sure'},concern:{attention:'Attention',reading:'Reading and spelling',both:'Reading and attention',unsure:'Not sure yet'}};
+const answers=(keys,title='Based on your answers')=>`<p class="ans-label" id="ansL">${title}</p><dl class="answers" aria-labelledby="ansL">${keys.map(k=>{const [l,v]={age:['Age',S.age],concern:['Main worry',SHORT.concern[S.concern]],school:['School',SHORT.school[S.school]],pref:['Evaluation',SHORT.pref[S.pref]],ins:['Insurance',insLabel()],zip:['ZIP',S.zip]}[k];return `<div><dt>${l}</dt><dd>${esc(v||'Not answered')}</dd></div>`}).join('')}</dl>`;
+const OUTCOMES=[['booked','Booked an appointment'],['waitlist','Joined the waitlist'],['callback','Waiting for a call back'],['nofit','Not a fit (insurance, age or what they test)']];
+const statusLabel=id=>({booked:'Appointment booked',waitlist:'On the waitlist',callback:'Waiting for a call back',nofit:'Not a fit'})[S.status[id]]||'Not contacted yet';
+const ACCENT='<path d="M84 30 C 70 70, 104 96, 70 128 C 56 141, 40 146, 22 150" fill="none" stroke="var(--c1)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M28 142 L16 152 L31 156" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(86 26)"><circle r="12" cx="-6" cy="-2" fill="var(--c2)"/><circle r="12" cx="6" cy="-2" fill="var(--c3)" opacity=".9"/><circle r="12" cx="0" cy="8" fill="var(--c1)" opacity=".8"/></g>';
+const accent=cls=>`<svg class="accent ${cls}" viewBox="0 0 120 160" aria-hidden="true" focusable="false">${ACCENT}</svg>`;
+const back=(href,label)=>`<a class="backlink" href="${href}" data-back>${ICON.back}${esc(label)}</a>`;
+const goBack=href=>{if(depth>0)history.back();else location.hash=href};
+document.addEventListener('click',x=>{const a=x.target.closest('[data-back]');if(!a)return;x.preventDefault();goBack(a.getAttribute('href'))});
+const radio=(g,v,label,sub,on)=>`<label class="opt"><input type="radio" name="${g}" value="${esc(v)}"${on?' checked':''}><span class="dot" aria-hidden="true"></span><span class="t">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span></label>`;
+const RES=`<div class="res plainres" id="resources"><h2>Talk to other parents</h2>
+ <a href="https://healthunlocked.com/adhd-parents">CHADD’s ADHD Parents Together<small>A free online community of parents</small></a>
+ <a href="https://www.understood.org">Understood.org<small>Plain-language guides on learning and thinking differences</small></a>
+ <a href="https://dyslexiaida.org">International Dyslexia Association<small>Information and local branches</small></a></div>`;
+
+function vHome(){
+  chrome('home','Find your child’s next step');
+  const start=hasPlan()?`<div class="row"><a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a></div>`:
+   `<form class="startq" id="startq" aria-labelledby="sqL"><p class="sqlabel" id="sqL"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Start here: how old is your child?</p>
+     <div class="sqopts">${AGES.map(([v,l])=>`<button type="button" class="sqbtn" data-age="${esc(v)}">${esc(l)}<small>years</small></button>`).join('')}</div>
+     <p class="hint" style="margin:10px 0 0">Five more short questions. No account needed, and your answers stay private and do not leave this device.</p></form>`;
+  app.innerHTML=`<section class="hero" aria-labelledby="heroH"><div>
+    <span class="kicker">${ICON.heart} You’re not alone in this</span>
+    <h1 id="heroH" tabindex="-1">Worried about your child’s focus or reading?</h1>
+    <p class="mission"><b>Kaleido</b> shows you where to start: the school, your pediatrician or a specialist.</p>
+    <p class="lead">Answer six questions and get one clear next step, evaluators compared by wait and cost and, if you choose the school route, a letter you can send today. <span class="free">Kaleido is free.</span></p>
+    ${start}
+   </div>
+   <figure class="hero-photo">
+    <svg width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="heroClip" clipPathUnits="objectBoundingBox"><path d="M0.2,0 H1 V1 H0.3 C0.16,0.97 0.08,0.86 0.09,0.72 C0.1,0.6 0.02,0.52 0.03,0.38 C0.04,0.22 0.11,0.07 0.2,0 Z"/></clipPath></svg>
+    <img src="hero.jpg" width="1600" height="1080" alt="A parent and young child lying on a living-room rug, reading a picture book together." fetchpriority="high">
+    <svg class="hero-accent" viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M84 30 C 70 70, 104 96, 70 128 C 56 141, 40 146, 22 150" fill="none" stroke="var(--c1)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M28 142 L16 152 L31 156" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(86 26)"><circle r="12" cx="-6" cy="-2" fill="var(--c2)"/><circle r="12" cx="6" cy="-2" fill="var(--c3)" opacity=".9"/><circle r="12" cx="0" cy="8" fill="var(--c1)" opacity=".8"/></g></svg>
+   </figure></section>
+   <section class="statband home-sec" aria-labelledby="aloneH">
+    <div><h2 id="aloneH">So many parents are asking the same questions</h2>
+     <p class="lead">If you’re unsure whether to worry, or you’ve been told to wait, you’re in good company.</p>
+     <div class="statcards"><div class="statc"><b>1 in 9</b><span>U.S. children aged 3–17 have been diagnosed with ADHD at some point.</span></div>
+      <div class="statc"><b>5–10%</b><span>of people have dyslexia, and some estimates go as high as 17%.</span></div></div></div>
+    <figure class="sb-chart"><figcaption>Where parents get stuck</figcaption><p class="hint">Share of 42 recent parent posts that mention each barrier</p>
+     <ul class="bars">${BARRIERS.map(([l,v])=>`<li><span>${esc(l)}</span><b>${v}%</b><span class="bt" aria-hidden="true"><i style="--v:${v}%"></i></span></li>`).join('')}</ul></figure>
+    <p class="src2">Sources: CDC, 2022 National Survey of Children’s Health (Danielson et al., 2024); University of Michigan Dyslexia Help; Kaleido review of 42 Reddit parent posts, Nov 2025 – Nov 2026.</p></section>
+   <section class="home-sec why" aria-labelledby="whyH"><h2 id="whyH" class="sec-h">Why Kaleido</h2>
+    <div class="why-grid"><div>
+    <p class="why-known">Most resources explain what ADHD and dyslexia are, or what to do after a diagnosis.</p>
+    <p class="why-gap">Very little helps with the step before: <mark>whether to get your child tested, and how and where.</mark></p></div>
+    <ol class="journey" aria-label="A family’s path">
+     <li><span class="jdot" aria-hidden="true"></span><b>Noticing something</b><span>Lots of information</span></li>
+     <li class="here"><span class="jdot" aria-hidden="true"></span><b>Getting tested</b><span>Kaleido helps here</span></li>
+     <li><span class="jdot" aria-hidden="true"></span><b>After a diagnosis</b><span>Lots of information</span></li>
+    </ol></div>
+    <p class="founder"><span class="mk" aria-hidden="true"></span>Kaleido was created by a mom whose teenager has had difficulties with reading and focus. She went through this search herself and made Kaleido free for every family.</p></section>
+   <section class="home-sec" aria-labelledby="getsH"><h2 id="getsH" class="sec-h">What your plan includes</h2>
+    <div class="gets-grid">
+     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-card"><span class="mini-eye">Your recommended next step</span><span class="mini-title">Ask your pediatrician for a referral</span><span class="mini-why"><i></i>Your plan needs a referral first</span><span class="mini-why"><i></i>Ask about ADHD screening at the visit</span></div></div>
+      <figcaption><span class="gnum">1</span><b>One next step, with reasons</b>Based on your child’s age, the school’s response and your insurance. Never a diagnosis.</figcaption></figure>
+     <figure class="get"><div class="mini mini-fade" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-letter"><span>Dear <span class="ph">[Principal’s name]</span>,</span><span>&nbsp;</span><span>I am writing to request a full evaluation for my child, <span class="ph">[name]</span>, in grade <span class="ph">[grade]</span>. I am concerned about reading and spelling…</span></div></div>
+      <figcaption><span class="gnum">2</span><b>Words you can use</b>A school letter, questions for your pediatrician and a short call script.</figcaption></figure>
+     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-row"><b>Riverside Pediatric Neuropsychology</b><span>~5 mo</span><span class="bt"><i style="--v:40%"></i></span></div><div class="mini-row"><b>Lakeside Children’s Hospital</b><span>~7 mo</span><span class="bt"><i style="--v:58%"></i></span></div><div class="mini-row"><b>Summit Children’s Hospital</b><span>~9 mo</span><span class="bt"><i style="--v:75%"></i></span></div></div>
+      <figcaption><span class="gnum">3</span><b>Evaluators side by side</b>Wait, cost, insurance and whether they assess both reading and attention.</figcaption></figure>
+    </div></section>
+   <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A parent and daughter under a blanket, smiling as they read a book together." loading="lazy"></div>
+    <div class="close-body"><h2 id="closeH">${hasPlan()?'Your plan is ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
+    ${accent('a-close')}
+    ${hasPlan()?`<a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}</div></section>`;
+  const ts=$('#toStart');if(ts)ts.onclick=()=>{const q=$('#startq');q.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=q.querySelector('.sqbtn');if(b)b.focus({preventScroll:true})};
+  app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;save();startAt='concern';location.hash='plan'});
+}
+function questionsForm(){
+  const updating=hasPlan();
+  return `<form class="main card" id="qf" novalidate aria-label="Questions about your child">
+   <fieldset id="fs-age" aria-describedby="err-age"><legend><span class="q">1</span>How old is your child?</legend><div class="opts three">${AGES.map(([v,l])=>radio('age',v,l,'',S.age===v)).join('')}</div><p class="err qerr" id="err-age"></p></fieldset>
+   <fieldset id="fs-concern" aria-describedby="err-concern"><legend><span class="q">2</span>What worries you most?</legend><div class="opts">${CONCERNS.map(([v,l])=>radio('concern',v,l,'',S.concern===v)).join('')}</div><p class="err qerr" id="err-concern"></p></fieldset>
+   <fieldset id="fs-school" aria-describedby="err-school"><legend><span class="q">3</span>Has the school been asked to evaluate?</legend><div class="opts two">${SCHOOL.map(([v,l,s])=>radio('school',v,l,s,S.school===v)).join('')}</div><p class="err qerr" id="err-school"></p></fieldset>
+   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,S.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">What’s the difference between evaluation types?</a></p></fieldset>
+   <div class="row ins-row" style="margin-bottom:28px;gap:20px">
+    <div class="field"><label class="qlabel" for="ins"><span class="q">5</span>Insurance company</label><select id="ins" aria-describedby="insHint err-ins" aria-invalid="false"><option value=""${S.ins?'':' selected'}>Choose one</option>${CARRIERS.map(i=>`<option${i===S.ins?' selected':''}>${esc(i)}</option>`).join('')}</select><span class="hint" id="insHint">Used only to match evaluators. Not sure? Pick “Not sure”.</span><span class="err" id="err-ins"></span></div>
+    <div class="field" id="planField"${hasPlanType(S.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(S.ins,S.plan)}</select><span class="hint" id="planHint">${planHint(S.ins)}</span></div>
+    </div><div class="row" style="margin-bottom:28px;gap:20px"><div class="field" style="max-width:340px"><label class="qlabel" for="zip"><span class="q">6</span>ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(S.zip)}" aria-describedby="zipHint zipErr" aria-invalid="false"><span class="hint" id="zipHint">5 digits, for example 60614.</span><span class="err" id="zipErr" aria-live="polite"></span></div>
+   </div>
+   <div class="row" style="align-items:center"><button class="btn big" type="submit">${updating?'Update my plan':'Create my plan'} ${ICON.arrow}</button>${updating?'<button class="btn big quiet" type="button" id="cancelEdit">Cancel</button>':'<span class="hint">About 1 minute · no account needed</span>'}</div>
+  </form>`;
+}
+function vPlan(focusSel){
+  chrome('plan','My plan');
+  if(!hasPlan()||editing) return vQuestions();
+  const r=rec(), ik=insKey(S.ins), list=matches(), anyIns=['None','Unsure','Other'].includes(ik);
+  const shown=S.all?list:list.slice(0,3);
+  const e=S.pick!=null?EV.find(x=>x.id===S.pick):null;
+  const total=r.steps.length, done=r.steps.filter(([k])=>S.done[k]).length, C=2*Math.PI*22;
+  const cheer=done===total?'All done.':'';
+  const chip=(k,l)=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${!!S.f[k]}">${S.f[k]?ICON.check:''}${esc(l)}</button>`;
+  const script=[`Do you assess ${needs().join(' and ')} in the same evaluation?`,
+   ik==='None'?'Do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
+   'Do you need a referral from our pediatrician?','How long is the waitlist, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
+  if(S.age==='13–17')script.push('Do you include recommendations for school and testing accommodations?');
+  app.innerHTML=`<section class="pagehead ev-head"><div><h1 tabindex="-1">My plan</h1>
+    ${answers(['age','concern','school','pref','ins','zip'])}
+    <div class="head-actions" id="headActions" style="margin-top:var(--s5)"><button class="btn quiet" type="button" id="editQ">${ICON.edit}Edit answers</button><button class="btn quiet" type="button" id="reset">${ICON.restart}Start over</button></div></div>
+    <figure class="ev-photo"><img src="plan.jpg" width="1000" height="583" alt="A chalk drawing of a head with many arrows looping out of it, on a soft green board."></figure></section>
+  <div id="resetConfirm" class="confirm" role="alert" hidden><p><b>Start over?</b> This clears your answers and progress from this device.</p><div class="row"><button class="btn" type="button" id="resetYes">Yes, start over</button><button class="btn quiet" type="button" id="resetNo">Cancel</button></div></div>
+  <div class="cols"><div class="main">
+<section class="rec" aria-labelledby="recTitle">${accent('a-rec')}
+    <p class="eyebrow">Your recommended route</p><h2 id="recTitle" class="rec-title">${esc(r.title)}</h2>
+    <p style="margin:0;color:var(--muted);font-size:17px;max-width:60ch">${esc(r.comfort)}</p>
+    <ul class="reasons2">${r.reasons.map(([b,t],i)=>`<li><span class="mk m${i%3+1}" aria-hidden="true"></span><div><b>${esc(/[.?!]$/.test(b)?b:b+'.')}</b> ${esc(t)}</div></li>`).join('')}</ul>
+    <p style="margin:-8px 0 12px"><a class="more" href="#guide">What’s the difference between evaluation types? ${ICON.arrow}</a></p>
+    <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
+   </section>
+   <h2 class="steps-h" id="stepsH">Your steps</h2>
+   <ol class="stepper" aria-labelledby="stepsH">${r.steps.map(([k,label],i,arr)=>{const isDone=!!S.done[k];const body=k==='letter'?`<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2><span class="tag honey">${S.done.letter?'Marked as sent':'Draft'}</span></div>
+    <p class="hint" style="margin:8px 0 0;font-size:15px">We’ve written it for you. Copy it into an email or print it, then replace the words in [brackets], such as your child’s name and grade, before you send it.</p>
+    <div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div>
+    <div class="row"><button class="btn" type="button" id="copyL">${ICON.copy}Copy letter</button><button class="btn ghost" type="button" id="sentL" aria-pressed="${!!S.done.letter}">${S.done.letter?ICON.check+'Sent (undo)':'I’ve sent it'}</button></div></section>`:k==='call'?`<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2><span class="hint">${list.length} ${list.length===1?'match':'matches'} near ${esc(S.zip)}</span></div>
+    ${e?`<div class="chosen"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span><h3 style="margin:8px 0 2px">${esc(e.name)}</h3><p class="hint" style="margin:0">${waitTxt(e.wait)} wait · Phone ${esc(e.phone)} (fictional) · ${esc(statusLabel(e.id))}</p></div>`:`<p class="hint" style="margin:12px 0 0;font-size:15px">Compare hospital-based programs, private practices and clinics by wait, cost and what they assess. Long waits are common, so joining a list early helps.</p>`}
+    <div class="row" style="margin-top:16px;align-items:center"><a class="btn ${e?'quiet':''}" href="#evaluators">${e?'Contact and call script':'Compare evaluators'} ${ICON.arrow}</a><button class="btn ghost" type="button" id="callDone" aria-pressed="${!!S.done.call}">${S.done.call?ICON.check+'Done (undo)':label.startsWith('Optional')?'We’ve lined one up':'We’ve joined a waitlist'}</button></div></section>`:k==='school'?schoolCard():doctorCard();
+    return `<li class="step${isDone?' is-done':''}" id="step-${k}"><div class="step-mark" aria-hidden="true">${isDone?ICON.check:i+1}</div><div class="step-body"><p class="step-label"><span>Step ${i+1} of ${arr.length}</span> ${esc(label)}${isDone?' <em>Done</em>':''}</p>${body}</div></li>`}).join('')}</ol>
+  </div>
+  <aside class="side" aria-label="Progress and support"><section class="card sticky" aria-labelledby="planH"><div class="ring"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="28" cy="28" r="22" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/total)}" transform="rotate(-90 28 28)"/></svg><div><h2 id="planH" style="margin:0">Progress</h2><span class="hint">${done} of ${total} done</span></div></div>
+    ${cheer?`<p class="cheer">${esc(cheer)}</p>`:''}
+    <ol class="prog-list">${r.steps.map(([k,s],i)=>`<li><button type="button" class="prog${S.done[k]?' done':''}" data-jump="${k}"><span class="pm" aria-hidden="true">${S.done[k]?ICON.check:i+1}</span><span>${esc(CHK[s]||s)}<span class="sr">${S.done[k]?' (done)':''}</span></span></button></li>`).join('')}</ol>
+    ${PRIV}</section>
+   ${RES}</aside></div>`;
+  if(r.letter){const L=$('#letter'),upd=()=>L.textContent=letterText(r.letter);upd();
+    $('#copyL').onclick=()=>copy(L.textContent,'Letter copied');
+    $('#sentL').onclick=()=>{S.done.letter=!S.done.letter;save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};}
+  $('#editQ').onclick=()=>{editFrom='plan';location.hash='edit'};
+  app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#step-'+b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const f=t.querySelector('h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}});
+  const cd=$('#callDone');if(cd)cd.onclick=()=>{S.done.call=!S.done.call;save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
+  const sd=$('#schDone');if(sd)sd.onclick=()=>{S.done.school=!S.done.school;save();vPlan('#schDone');toast(S.done.school?'Marked as done':'Marked as not done')};
+  const dd=$('#docDone');if(dd)dd.onclick=()=>{S.done.doctor=!S.done.doctor;save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
+  const rc=$('#resetConfirm');
+  $('#reset').onclick=()=>{rc.hidden=false;$('#resetYes').focus()};
+  $('#resetNo').onclick=()=>{rc.hidden=true;$('#reset').focus()};
+  $('#resetYes').onclick=()=>{try{localStorage.removeItem('kaleido')}catch(x){}location.hash='home';location.reload()};
+  $('#copyV').onclick=()=>copy(visitSummary(),'Notes copied. Paste them into a phone note or a message to your doctor.');
+  if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
+}
+function schoolCard(){
+  return `<section class="card" aria-labelledby="schH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="schH" style="margin:0">While the school evaluates</h2><span class="tag honey">${S.done.school?ICON.check+'Done':'In progress'}</span></div>
+   <ul class="schlist">
+    <li><b>Know the deadline.</b> Once you sign consent, the school has 60 days to finish, unless your state sets its own timeline. Note the date you signed.</li>
+    <li><b>Check what’s being tested.</b> Ask that ${esc(concernText())} are all assessed.</li>
+    <li><b>Get the report first.</b> Ask for a written copy before the meeting to discuss results.</li>
+    <li><b>If you disagree with the results,</b> you can ask for an independent evaluation at the school’s expense.</li></ul>
+   <div class="row"><button class="btn ghost" type="button" id="schDone" aria-pressed="${!!S.done.school}">${S.done.school?ICON.check+'Done (undo)':'We’ve had the results meeting'}</button></div></section>`;
+}
+function doctorCard(){
+  const ik=insKey(S.ins), att=S.concern!=='reading', rd=S.concern!=='attention';
+  const bring=['A few examples of what you’ve noticed, with rough dates','Recent report cards or emails from teachers','Any school evaluation reports'];
+  if(att)bring.push('Ask whether there are rating forms for you and the teacher to fill in');
+  return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">${S.done.doctor?ICON.check+'Done':'Recommended'}</span></div>
+   <p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your plan likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
+   <div class="prep"><div><h3>Bring</h3><ul>${bring.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+    <div><h3>Ask</h3><ul>${visitQs().map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
+    <div><h3>If you’re told to wait</h3><ul><li>Ask them to note your concern in your child’s chart.</li><li>Ask what would change their advice, and when to check back.</li>${S.school==='skip'?'<li>If you change your mind, a school evaluation is free.</li>':'<li>You can still ask the school for a free evaluation at the same time.</li>'}</ul></div></div>
+   <div class="copybox"><div><b>Notes for the visit</b><p class="hint" style="margin:2px 0 0">Copies your child’s age, your main concern, where things stand with the school and the questions above, ready to paste into a phone note or a patient-portal message.</p></div><button class="btn quiet" type="button" id="copyV">${ICON.copy}Copy notes</button></div>
+   <div class="row" style="align-items:center"><button class="btn ghost" type="button" id="docDone" aria-pressed="${!!S.done.doctor}">${S.done.doctor?ICON.check+'Done (undo)':'We’ve had the visit'}</button><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></section>`;
+}
+function visitQs(){
+  const q=['Could anything else explain this, such as vision, hearing, sleep or anxiety?'];
+  if(S.concern!=='reading')q.push('Can you screen for ADHD, or refer us to someone who can?');
+  if(S.concern!=='attention')q.push('Who can test reading and spelling? Do you know local options?');
+  q.push('Which type of evaluation fits our situation?','Do we need a referral for insurance?');
+  return q;
+}
+function visitSummary(){
+  return [`Notes for the pediatrician visit`,`Child’s age: ${S.age}`,`Main concern: ${concernText()}`,`Insurance: ${insLabel()}`,
+   `School: ${lbl(SCHOOL,S.school)}`,`Questions:\n${visitQs().map((x,i)=>`${i+1}. ${x}`).join('\n')}`].filter(Boolean).join('\n\n');
+}
+const LEVELS={screen:[1,1],school:[0,2],adhd:[2,2],psyed:[3,2],neuro:[3,3]};
+const scale=(n,label)=>`<span class="scale" role="img" aria-label="${label}: ${n} of 3">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+const CHK={'Follow the school evaluation':'Follow the school evaluation','Join a private waitlist too':'Join a private waitlist','Optional: line up a private evaluator':'Private evaluator (optional)','Contact evaluators and join a waitlist':'Join a waitlist','Get a referral from your pediatrician':'Get a referral'};
+const PRIV=`<div class="priv"><p class="priv-h">Your privacy</p><ul>
+ <li>Your answers are saved on this device only. No account or sign-in needed.</li>
+ <li>They’re used only to build your plan, and aren’t sent to us, a school or a provider.</li>
+ <li>Kaleido never asks for your child’s name.</li>
+ <li>Your plan stays when you close the browser or turn off your device. It’s deleted after 90 days without use, or when you choose Start over.</li>
+ <li>A private window, clearing browsing data, or switching browser or device also deletes it. Safari may delete it after a week without a visit.</li>
+ <li>On a shared computer, choose Start over when you’re done.</li></ul></div>`;
+function vTypes(){
+  chrome('guide','Guide: evaluation types');
+  const c=hasPlan()?S.concern:null;
+  app.innerHTML=`${back(hasPlan()?'#plan':'#home','Back')}<section class="pagehead guide-head"><div><span class="kicker">${ICON.compass} Guide</span><h1 tabindex="-1">Evaluation types, compared</h1>
+   <p class="lead">Names vary, and many parents aren’t sure which to ask for. Here’s what each one usually covers.${c?' Rows that fit your answers are highlighted.':''}</p></div>
+   <figure class="guide-photo"><img src="eval.jpg" width="1000" height="583" alt="A head in profile made of tangled, colourful threads that straighten out into neat lines." loading="lazy"></figure></section>
+  <div class="cmp-wrap"><table class="cmp"><caption class="sr">Five evaluation types compared by who does them, cost, typical wait and when they fit</caption>
+   <thead><tr><th scope="col">Type and what it tells you</th><th scope="col">Who does it</th><th scope="col">Cost</th><th scope="col">Typical wait</th><th scope="col">Good when</th></tr></thead>
+   <tbody>${TYPES.map(([k,name,who,what,cost,wait,best,fit])=>{const f=c&&fit(c),[cl,wl]=LEVELS[k];return `<tr${f?' class="fit"':''}><th scope="row"><b>${esc(name)}</b><span>${esc(what)}</span></th>
+    <td data-label="Who does it">${esc(who)}</td><td data-label="Cost">${scale(cl,'Cost')}<br>${esc(cost)}</td><td data-label="Typical wait">${scale(wl,'Wait')}<br>${esc(wait)}</td><td data-label="Good when">${esc(best)}</td></tr>`}).join('')}</tbody></table></div>
+  <section aria-labelledby="vsH"><h2 id="vsH" class="sec-h">Hospital-based, private practice or university clinic?</h2>
+   <div class="vs"><div><h3>Hospital-based</h3><ul><li>More often in network and covered with a referral</li><li>Teams of specialists; good for complex needs</li><li>Waits are often longer, sometimes many months</li><li>Reports can be more medical than school-focused</li></ul></div>
+    <div><h3>Private practice</h3><ul><li>Can often start sooner</li><li>More choice, and some offer telehealth</li><li>Often out of network, so costs can be higher</li><li>Scope varies, so ask what’s included</li></ul></div>
+    <div><h3>University clinic</h3><ul><li>Lower, often sliding-scale fees</li><li>Done by trainees under supervision</li><li>Can take longer to finish</li></ul></div></div></section>
+  <div class="asklist"><h2>Whoever you choose, ask</h2><ul><li>What exactly is included in the evaluation?</li><li>Will you assess both reading and attention?</li><li>Will the report include recommendations for school?</li></ul></div>
+  <p class="hint" style="margin:0 0 var(--s8)">General information only. Costs, waits and what’s included vary by provider, insurance and state.</p>
+  <div class="row"><a class="btn big" href="#plan">${hasPlan()?'Back to my plan':'Create my plan'} ${ICON.arrow}</a>${hasPlan()?`<a class="btn big ghost" href="#evaluators">Compare evaluators</a>`:''}</div>`;
+}
+function vEvaluators(focusSel){
+  chrome('evaluators','Evaluators');
+  if(!hasPlan()){app.innerHTML=`<section class="pagehead"><h1 tabindex="-1">Evaluators</h1><p class="lead">To match evaluators to your child’s age, concerns, insurance and location, answer a few questions first. It takes about a minute.</p><a class="btn big" href="#plan">Create my plan ${ICON.arrow}</a></section>`;return}
+  const ik=insKey(S.ins), list=matches(), anyIns=['None','Unsure','Other'].includes(ik);
+  const shown=S.all?list:list.slice(0,6);
+  const e=S.pick!=null?EV.find(x=>x.id===S.pick):null;
+  const chip=(k,l)=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${!!S.f[k]}">${S.f[k]?ICON.check:''}${esc(l)}</button>`;
+  const script=[`Do you assess ${needs().join(' and ')} in the same evaluation?`,
+   ik==='None'?'Do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
+   'Do you need a referral from our pediatrician?','How long is the waitlist, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
+  if(S.age==='13–17')script.push('Do you include recommendations for school and testing accommodations?');
+  app.innerHTML=`${back('#plan','Back')}<section class="pagehead ev-head"><div><h1 tabindex="-1">Evaluators near ${esc(S.zip)}</h1>
+    ${answers(['age','concern','ins'])}
+    <div class="head-actions" style="margin-top:var(--s5)"><a class="btn quiet" href="#edit" id="editEv">${ICON.edit}Edit answers</a></div></div>
+    <figure class="ev-photo"><img src="guide.jpg" width="1000" height="833" alt="A pencil and a test answer sheet on an empty classroom desk."></figure>
+    </section>
+  <p class="note-line">Waits are often months. Joining a list doesn’t commit you, and you can join more than one.</p>
+  <div class="cols"><div class="main">
+<div class="filterbar" role="region" aria-label="Filter and sort">
+     <div class="fb-filters"><div class="fb-head"><span class="fb-title">${ICON.filter}Filter</span><span class="hint">${Object.values(S.f).filter(Boolean).length} on</span>${Object.values(S.f).some(Boolean)?'<button type="button" class="linkbtn" id="clearF">Clear all</button>':''}</div>
+      <div class="chips" role="group" aria-label="Filters">${chip('net',anyIns?'Any insurance':'In network: '+ik)}${chip('match','Tests '+needs().join(' + '))}${chip('tele','Telehealth')}${chip('age','Sees ages '+S.age)}</div></div>
+     <div class="fb-sort"><label for="sort" class="fb-title">${ICON.sort}Sort by</label><select id="sort" class="sel"><option value="wait">Shortest wait</option><option value="cost">Lowest cost to you</option><option value="dist">Distance</option></select></div></div>
+   <section class="card" id="evals" aria-labelledby="evH"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 id="evH" style="margin:0">Results</h2><p class="hint" style="margin:4px 0 0" aria-live="polite">${list.length} ${list.length===1?'match':'matches'} · ages ${esc(S.age)}</p></div><p class="note">Sample data: all providers are fictional.</p></div>
+
+    <div class="evlist">${list.length?shown.map((x,i)=>{const t=TYPE[x.type];const partial=!needs().every(n=>x.tests.includes(n));const ci=costInfo(x);
+     return `<article class="ev${S.pick===x.id?' picked':''}" aria-labelledby="ev${x.id}"><div><span class="tag ${t[1]}">${t[0]}</span>${i===0?' <span class="tag honey">Top result</span>':''}<h3 id="ev${x.id}" style="margin-top:8px">${esc(x.name)}</h3></div>
+     <dl class="facts"><div><dt>Wait</dt><dd>${waitTxt(x.wait)}<span class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(x.wait/40*100))}%"></i></span></dd></div><div><dt>Your cost</dt><dd>${esc(ci.v)}<small class="costnote">${esc(ci.n)}</small></dd></div><div><dt>Assesses</dt><dd class="${partial?'partial':''}">${esc(x.tests.join(' + '))}${partial?' (partial)':''}</dd></div><div><dt>Distance</dt><dd>${x.d} miles</dd></div><div><dt>Format</dt><dd>${x.tele?'In person or telehealth':'In person'}</dd></div><div><dt>Ages</dt><dd>${x.min}–${x.max}</dd></div></dl>
+     <button class="btn ${S.pick===x.id?'':'ghost'}" type="button" data-pick="${x.id}" aria-pressed="${S.pick===x.id}" aria-label="Contact ${esc(x.name)}">${S.pick===x.id?'Selected':'Contact'}</button></article>`}).join(''):`<div class="empty"><h3>No evaluators match every filter</h3><p class="hint" style="font-size:16px">That happens, especially outside big cities. Try turning off a filter. Telehealth and your school’s free evaluation are good options too.</p><button class="btn" type="button" id="widen">Show all evaluators</button></div>`}</div>
+    ${list.length>6?`<button class="btn quiet" type="button" id="more" style="margin-top:14px">${S.all?'Show fewer':'Show all '+list.length+' evaluators'}</button>`:''}</section>
+   ${e?`<section class="card" id="contact" aria-labelledby="provH"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span> <span class="tag honey">${waitTxt(e.wait)} wait</span><h2 id="provH" tabindex="-1" style="margin-top:12px">Contact ${esc(e.name)}</h2><button type="button" class="linkbtn" id="unpick" style="margin:-4px 0 8px">Choose a different evaluator</button>
+    <p style="margin:4px 0 18px">Phone: <span class="phone">${esc(e.phone)}</span> <span class="hint">(fictional)</span></p>
+    <div class="row"><a class="btn" href="tel:${esc(e.phone.replace(/[^0-9]/g,''))}">${ICON.phone}Call ${esc(e.phone)}</a></div>
+
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:24px"><h3 style="margin:0">Your call script</h3><button class="btn quiet" type="button" id="copyS">${ICON.copy}Copy script</button></div>
+    <p class="hint" style="margin:8px 0 0;font-size:15px">Five questions keep the call short.</p>
+    <ol class="script">${script.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="hint" style="margin:16px 0 0">Have ready: insurance member ID and your child’s date of birth.</p>
+    <fieldset class="outcome"><legend>After you call, what happened?</legend><p class="hint" style="margin:0 0 10px">Saving this updates your progress. Many clinics ask for an intake form or a referral before they book.</p>
+     <div class="chips">${OUTCOMES.map(([v,l])=>`<label class="chip opt-chip"><input type="radio" name="outcome" value="${v}"${S.status[e.id]===v?' checked':''}>${S.status[e.id]===v?ICON.check:''}${esc(l)}</label>`).join('')}</div>
+     ${S.status[e.id]==='nofit'?`<p class="hint" style="margin:12px 0 0">That’s common. <button type="button" class="linkbtn" id="nextEv">Contact the next evaluator on the list</button>.</p>`:''}${S.status[e.id]==='callback'?'<p class="hint" style="margin:12px 0 0">If you don’t hear back within a week, it’s fine to call again.</p>':''}${S.status[e.id]?'<button type="button" class="linkbtn" id="clearOut">Clear my answer</button>':''}</fieldset></section>`:''}
+  </div>
+  <aside class="side plain" aria-label="Your options">${S.school==='skip'?`<div><h2>Keeping it private</h2><p style="margin:0;font-size:15px">A private evaluator generally needs your permission to share results with anyone, including the school.</p></div>`:`<div><h2>Your school district</h2><p style="margin:0;font-size:15px">A school evaluation is free. You’ll find a ready-to-send request letter in your plan.</p><a class="btn" href="#plan" style="margin-top:14px">Open my plan</a></div>`}
+   <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></aside></div>`;
+  const cf=$('#clearF');if(cf)cf.onclick=()=>{Object.keys(S.f).forEach(k=>S.f[k]=false);save();vEvaluators('[data-f]');toast('Filters cleared')};
+  $('#sort').value=S.sort;$('#sort').onchange=x=>{S.sort=x.target.value;save();vEvaluators('#sort')};
+  app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{const k=c.dataset.f;S.f[k]=!S.f[k];save();vEvaluators(`[data-f="${k}"]`)});
+  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const id=+b.dataset.pick;if(S.pick===id){S.pick=null;save();vEvaluators(`[data-pick="${id}"]`);return}S.pick=id;save();vEvaluators('#provH');const c=$('#contact');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+  const w=$('#widen');if(w)w.onclick=()=>{S.f={net:false,match:false,tele:false,age:false};save();vEvaluators('#evH')};
+  const m=$('#more');if(m)m.onclick=()=>{S.all=!S.all;save();vEvaluators('#more')};
+  $('#editEv').onclick=()=>{editFrom='evaluators'};
+  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
+    $('#unpick').onclick=()=>{const id=e.id;S.pick=null;save();vEvaluators(`[data-pick="${id}"]`);const b=$(`[data-pick="${id}"]`);if(b)b.scrollIntoView({block:'center'})};
+    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');save();vEvaluators('[name=outcome]');toast('Answer cleared')};
+    const nx=$('#nextEv');if(nx)nx.onclick=()=>{const i=list.findIndex(x=>x.id===e.id),n=list[i+1]||list[0];S.pick=n.id;save();vEvaluators('#provH')}}
+  if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
+}
+function vQuestions(){
+  const updating=hasPlan();
+  app.innerHTML=`<section class="pagehead">${updating?back('#plan','Back to my plan'):back('#home','Back')}<h1 tabindex="-1">${updating?'Update your answers':'Let’s make your plan'}</h1><p class="lead">${updating?'Change anything that’s different now. Your plan will update to match.':'Answer what you can. You can change anything later.'}</p></section>
+  <div class="cols">${questionsForm()}
+  <aside class="side plain" aria-label="About these questions"><p class="note-line">Not sure about an answer? Pick the closest one. You can change it later.</p>
+   <h2>Your plan will include</h2><ul class="mklist"><li><span class="mk m1" aria-hidden="true"></span>One next step, with the reasons</li><li><span class="mk m2" aria-hidden="true"></span>A school letter, visit prep and a call script</li><li><span class="mk m3" aria-hidden="true"></span>Evaluators compared by wait, cost and scope</li></ul>
+   ${PRIV}</aside></div>`;
+  const f=$('#qf'), draft={...S};
+  f.onchange=x=>{const t=x.target;if(t.type==='radio'){draft[t.name]=t.value;const e=$('#err-'+t.name);if(e)e.textContent=''}if(t.id==='ins'){draft.ins=t.value;$('#planField').hidden=!hasPlanType(t.value);draft.plan='';$('#plan').innerHTML=planOpts(t.value,'');$('#planHint').textContent=planHint(t.value);if(t.value){t.setAttribute('aria-invalid','false');$('#err-ins').textContent=''}}if(t.id==='plan')draft.plan=t.value};
+  f.onsubmit=x=>{x.preventDefault();const zi=$('#zip'),z=zi.value.trim();
+    const MSG={age:'Please choose an age range.',concern:'Please choose what worries you most. “Not sure yet” is fine.',school:'Please choose one.',pref:'Please choose one. “Not sure” is fine.'};
+    let first=null;
+    ['age','concern','school','pref'].forEach(k=>{const e=$('#err-'+k);if(!draft[k]){e.textContent=MSG[k];if(!first)first=f.querySelector(`[name="${k}"]`)}else e.textContent=''});
+    const si=$('#ins');if(!draft.ins){si.setAttribute('aria-invalid','true');$('#err-ins').textContent='Please choose your insurance, or “Not sure”.';if(!first)first=si}else{si.setAttribute('aria-invalid','false');$('#err-ins').textContent=''}
+    const zok=/^\d{5}$/.test(z);zi.setAttribute('aria-invalid',String(!zok));$('#zipErr').textContent=zok?'':'Please enter a 5-digit ZIP code.';if(!zok&&!first)first=zi;
+    if(first){first.focus();first.scrollIntoView({block:'center'});return}
+    const was=updating;['age','concern','school','pref','ins'].forEach(k=>S[k]=draft[k]);S.plan=hasPlanType(draft.ins)?(draft.plan||''):'';S.zip=z;S.all=false;save();editing=false;
+    if(location.hash==='#edit'){location.replace('#'+editFrom);editFrom='plan'}else{vPlan();window.scrollTo(0,0);app.querySelector('h1').focus()}toast(was?'Your plan has been updated':'Your plan is ready')};
+  if(startAt){const q=$(`[name="${startAt}"]`);startAt=null;if(q){setTimeout(()=>{q.closest('fieldset').scrollIntoView({block:'center'});q.focus({preventScroll:true})},0)}}
+  const c=$('#cancelEdit');if(c)c.onclick=()=>goBack('#plan');
+}
+function copy(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Copy was blocked. Select the text instead.'))}catch(e){toast('Copy was blocked. Select the text instead.')}}
+const VIEWS={home:vHome,plan:vPlan,evaluators:vEvaluators,guide:vTypes,edit:()=>{editing=hasPlan();vPlan()}};
+let first=true;
+function render(){const v=location.hash.slice(1);if(v==='how'){vHome();const h=$('#how');if(h){h.scrollIntoView();h.querySelector('h2').tabIndex=-1;h.querySelector('h2').focus({preventScroll:true})}return}
+  editing=false;(VIEWS[v]||vHome)();window.scrollTo(0,0);if(!first)depth++;
+  if(!first){const h=app.querySelector('h1');if(h)h.focus({preventScroll:true})}first=false}
+window.addEventListener('hashchange',render);
+render();
+}
+
+</script>
+</body>
+</html>
