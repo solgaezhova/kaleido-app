@@ -759,19 +759,19 @@ function vHome(){
     ${accent('a-close')}
     ${hasPlan()?`<a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}</div></section>`;
   const ts=$('#toStart');if(ts)ts.onclick=()=>{const q=$('#startq');q.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=q.querySelector('.sqbtn');if(b)b.focus({preventScroll:true})};
-  app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;save();startAt='concern';location.hash='plan'});
+  app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;if(S.draft)S.draft.age=S.age;save();startAt='concern';location.hash='plan'});
 }
-function questionsForm(){
+function questionsForm(d=S){
   const updating=hasPlan();
   return `<form class="main card" id="qf" novalidate aria-label="Questions about your child">
-   <fieldset id="fs-age" aria-describedby="err-age"><legend><span class="q">1</span>How old is your child?</legend><div class="opts three">${AGES.map(([v,l])=>radio('age',v,l,'',S.age===v)).join('')}</div><p class="err qerr" id="err-age"></p></fieldset>
-   <fieldset id="fs-concern" aria-describedby="err-concern"><legend><span class="q">2</span>What worries you most?</legend><div class="opts">${CONCERNS.map(([v,l])=>radio('concern',v,l,'',S.concern===v)).join('')}</div><p class="err qerr" id="err-concern"></p></fieldset>
-   <fieldset id="fs-school" aria-describedby="err-school"><legend><span class="q">3</span>Has the school been asked to evaluate?</legend><div class="opts two">${SCHOOL.map(([v,l,s])=>radio('school',v,l,s,S.school===v)).join('')}</div><p class="err qerr" id="err-school"></p></fieldset>
-   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,S.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">What’s the difference between evaluation types?</a></p></fieldset>
+   <fieldset id="fs-age" aria-describedby="err-age"><legend><span class="q">1</span>How old is your child?</legend><div class="opts three">${AGES.map(([v,l])=>radio('age',v,l,'',d.age===v)).join('')}</div><p class="err qerr" id="err-age"></p></fieldset>
+   <fieldset id="fs-concern" aria-describedby="err-concern"><legend><span class="q">2</span>What worries you most?</legend><div class="opts">${CONCERNS.map(([v,l])=>radio('concern',v,l,'',d.concern===v)).join('')}</div><p class="err qerr" id="err-concern"></p></fieldset>
+   <fieldset id="fs-school" aria-describedby="err-school"><legend><span class="q">3</span>Has the school been asked to evaluate?</legend><div class="opts two">${SCHOOL.map(([v,l,s])=>radio('school',v,l,s,d.school===v)).join('')}</div><p class="err qerr" id="err-school"></p></fieldset>
+   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,d.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">What’s the difference between evaluation types?</a></p></fieldset>
    <div class="row ins-row" style="margin-bottom:28px;gap:20px">
-    <div class="field"><label class="qlabel" for="ins"><span class="q">5</span>Insurance company</label><select id="ins" aria-describedby="insHint err-ins" aria-invalid="false"><option value=""${S.ins?'':' selected'}>Choose one</option>${CARRIERS.map(i=>`<option${i===S.ins?' selected':''}>${esc(i)}</option>`).join('')}</select><span class="hint" id="insHint">Used only to match evaluators. Not sure? Pick “Not sure”.</span><span class="err" id="err-ins"></span></div>
-    <div class="field" id="planField"${hasPlanType(S.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(S.ins,S.plan)}</select><span class="hint" id="planHint">${planHint(S.ins)}</span></div>
-    </div><div class="row" style="margin-bottom:28px;gap:20px"><div class="field" style="max-width:340px"><label class="qlabel" for="zip"><span class="q">6</span>ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(S.zip)}" aria-describedby="zipHint zipErr" aria-invalid="false"><span class="hint" id="zipHint">5 digits, for example 60614.</span><span class="err" id="zipErr" aria-live="polite"></span></div>
+    <div class="field"><label class="qlabel" for="ins"><span class="q">5</span>Insurance company</label><select id="ins" aria-describedby="insHint err-ins" aria-invalid="false"><option value=""${d.ins?'':' selected'}>Choose one</option>${CARRIERS.map(i=>`<option${i===d.ins?' selected':''}>${esc(i)}</option>`).join('')}</select><span class="hint" id="insHint">Used only to match evaluators. Not sure? Pick “Not sure”.</span><span class="err" id="err-ins"></span></div>
+    <div class="field" id="planField"${hasPlanType(d.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(d.ins,d.plan)}</select><span class="hint" id="planHint">${planHint(d.ins)}</span></div>
+    </div><div class="row" style="margin-bottom:28px;gap:20px"><div class="field" style="max-width:340px"><label class="qlabel" for="zip"><span class="q">6</span>ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(d.zip)}" aria-describedby="zipHint zipErr" aria-invalid="false"><span class="hint" id="zipHint">5 digits, for example 60614.</span><span class="err" id="zipErr" aria-live="polite"></span></div>
    </div>
    <div class="row" style="align-items:center"><button class="btn big" type="submit">${updating?'Update my plan':'Create my plan'} ${ICON.arrow}</button>${updating?'<button class="btn big quiet" type="button" id="cancelEdit">Cancel</button>':'<span class="hint">About 1 minute · no account needed</span>'}</div>
   </form>`;
@@ -948,14 +948,16 @@ function vEvaluators(focusSel){
   if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
 }
 function vQuestions(){
-  const updating=hasPlan();
+  const updating=hasPlan(), D={...S,...(S.draft||{})};
   app.innerHTML=`<section class="pagehead">${updating?back('#plan','Back to my plan'):back('#home','Back')}<h1 tabindex="-1">${updating?'Update your answers':'Let’s make your plan'}</h1><p class="lead">${updating?'Change anything that’s different now. Your plan will update to match.':'Answer what you can. You can change anything later.'}</p></section>
-  <div class="cols">${questionsForm()}
+  <div class="cols">${questionsForm(D)}
   <aside class="side plain" aria-label="About these questions"><p class="note-line">Not sure about an answer? Pick the closest one. You can change it later.</p>
    <h2>Your plan will include</h2><ul class="mklist"><li><span class="mk m1" aria-hidden="true"></span>One next step, with the reasons</li><li><span class="mk m2" aria-hidden="true"></span>A school letter, visit prep and a call script</li><li><span class="mk m3" aria-hidden="true"></span>Evaluators compared by wait, cost and scope</li></ul>
    ${PRIV}</aside></div>`;
-  const f=$('#qf'), draft={...S};
-  f.onchange=x=>{const t=x.target;if(t.type==='radio'){draft[t.name]=t.value;const e=$('#err-'+t.name);if(e)e.textContent=''}if(t.id==='ins'){draft.ins=t.value;$('#planField').hidden=!hasPlanType(t.value);draft.plan='';$('#plan').innerHTML=planOpts(t.value,'');$('#planHint').textContent=planHint(t.value);if(t.value){t.setAttribute('aria-invalid','false');$('#err-ins').textContent=''}}if(t.id==='plan')draft.plan=t.value};
+  const f=$('#qf'), draft=D;
+  const keepDraft=()=>{S.draft={age:draft.age,concern:draft.concern,school:draft.school,pref:draft.pref,ins:draft.ins,plan:draft.plan,zip:$('#zip').value.trim()};save()};
+  f.oninput=x=>{if(x.target.id==='zip')keepDraft()};
+  f.onchange=x=>{const t=x.target;if(t.type==='radio'){draft[t.name]=t.value;const e=$('#err-'+t.name);if(e)e.textContent=''}if(t.id==='ins'){draft.ins=t.value;$('#planField').hidden=!hasPlanType(t.value);draft.plan='';$('#plan').innerHTML=planOpts(t.value,'');$('#planHint').textContent=planHint(t.value);if(t.value){t.setAttribute('aria-invalid','false');$('#err-ins').textContent=''}}if(t.id==='plan')draft.plan=t.value;keepDraft()};
   f.onsubmit=x=>{x.preventDefault();const zi=$('#zip'),z=zi.value.trim();
     const MSG={age:'Please choose an age range.',concern:'Please choose what worries you most. “Not sure yet” is fine.',school:'Please choose one.',pref:'Please choose one. “Not sure” is fine.'};
     let first=null;
@@ -963,10 +965,10 @@ function vQuestions(){
     const si=$('#ins');if(!draft.ins){si.setAttribute('aria-invalid','true');$('#err-ins').textContent='Please choose your insurance, or “Not sure”.';if(!first)first=si}else{si.setAttribute('aria-invalid','false');$('#err-ins').textContent=''}
     const zok=/^\d{5}$/.test(z);zi.setAttribute('aria-invalid',String(!zok));$('#zipErr').textContent=zok?'':'Please enter a 5-digit ZIP code.';if(!zok&&!first)first=zi;
     if(first){first.focus();first.scrollIntoView({block:'center'});return}
-    const was=updating;['age','concern','school','pref','ins'].forEach(k=>S[k]=draft[k]);S.plan=hasPlanType(draft.ins)?(draft.plan||''):'';S.zip=z;S.all=false;save();editing=false;
+    const was=updating;['age','concern','school','pref','ins'].forEach(k=>S[k]=draft[k]);S.plan=hasPlanType(draft.ins)?(draft.plan||''):'';S.zip=z;S.all=false;delete S.draft;save();editing=false;
     if(location.hash==='#edit'){location.replace('#'+editFrom);editFrom='plan'}else{vPlan();window.scrollTo(0,0);app.querySelector('h1').focus()}toast(was?'Your plan has been updated':'Your plan is ready')};
   if(startAt){const q=$(`[name="${startAt}"]`);startAt=null;if(q){setTimeout(()=>{q.closest('fieldset').scrollIntoView({block:'center'});q.focus({preventScroll:true})},0)}}
-  const c=$('#cancelEdit');if(c)c.onclick=()=>goBack('#plan');
+  const c=$('#cancelEdit');if(c)c.onclick=()=>{delete S.draft;save();goBack('#plan')};
 }
 function copy(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Copy was blocked. Select the text instead.'))}catch(e){toast('Copy was blocked. Select the text instead.')}}
 const VIEWS={home:vHome,plan:vPlan,evaluators:vEvaluators,guide:vTypes,edit:()=>{editing=hasPlan();vPlan()}};
