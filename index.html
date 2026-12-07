@@ -275,6 +275,7 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .reasons2 .mk{margin-top:4px}.reasons2 b{color:var(--ink)}
 .ai{display:flex;gap:var(--s3);align-items:flex-start;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4);margin:var(--s1) 0 0}
 .explain{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);margin:0 0 var(--s4);white-space:pre-wrap}
+.alt{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin:0 0 var(--s4)}.alt summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}.alt p{margin:var(--s2) 0;color:var(--muted);max-width:60ch}.alt summary::-webkit-details-marker{display:none}.alt summary{list-style:none;justify-content:space-between;gap:var(--s3)}.alt summary::after{content:'+';font-size:22px;line-height:1;color:var(--muted)}.alt[open] summary::after{content:'\2212'}.alt pre{font:inherit}
 .letter{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5);font-size:16px;line-height:1.7;white-space:pre-wrap;margin:var(--s4) 0}
 .prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--s8);margin:var(--s5) 0}
 .prep>div{border-top:2px solid var(--c1);padding-top:var(--s4)}
@@ -612,7 +613,7 @@ const fmtD=d=>{const x=new Date(d+'T12:00');return isNaN(x)?d:x.toLocaleDateStri
 function rec(){
   const r={reasons:[],letter:null,steps:[]};
   const priv=S.pref!=='public', pub=S.pref!=='private', ik=insKey(S.ins);
-  if(S.school==='refused'){
+  if(S.school==='refused'&&S.pref!=='private'){
     r.title='You can still get an evaluation: ask again, in writing';
     r.comfort='You can ask again. If the school says no, it must explain its decision in writing.';
     r.why='You were told to wait. A written request asks the school for a formal answer.';
@@ -628,6 +629,7 @@ function rec(){
     r.comfort='Joining a waitlist doesn’t commit you to anything, so join more than one.';
     r.why=S.school==='skip'?'You’d rather not involve the school, so this plan uses private options only.':'You chose a private route.';
     r.reasons.push(['Waits are long','Many clinics have waits of weeks to months, so join more than one list.'],['Check coverage first','Use the call script to ask about insurance before booking.']);
+    if(S.pref==='private'&&(S.school==='no'||S.school==='refused')) r.alt=S.school==='refused'?'again':'first';
     if(S.school==='skip') r.reasons.push(['You decide who sees the results','A private evaluator generally needs your permission to share results, including with the school. If you share a private evaluation later, the school must consider it.']);
   } else {
     r.title=priv?'Ask the school for a free evaluation in writing, and join a private waitlist at the same time':'Ask the school for a free evaluation, in writing';
@@ -800,6 +802,7 @@ function vPlan(focusSel){
     <p style="margin:0;color:var(--muted);font-size:17px;max-width:60ch">${esc(r.comfort)}</p>
     <ul class="reasons2">${r.reasons.map(([b,t],i)=>`<li><span class="mk m${i%3+1}" aria-hidden="true"></span><div><b>${esc(/[.?!]$/.test(b)?b:b+'.')}</b> ${esc(t)}</div></li>`).join('')}</ul>
     <p style="margin:-8px 0 12px"><a class="more" href="#guide">What’s the difference between evaluation types? ${ICON.arrow}</a></p>
+    ${r.alt?`<details class="alt"><summary>Also free: ${r.alt==='again'?'ask the school again, in writing':'ask the school for an evaluation'}</summary><p>${r.alt==='again'?'You were told to wait, but you can ask again in writing. If the school says no, it must explain why in writing. This can run alongside a private evaluation.':'Public schools evaluate for free, and you can ask while you wait for a private appointment. Once you sign consent, federal law gives the school 60 days, unless your state sets its own timeline.'}</p><pre class="letter" id="altLetter"></pre><button class="btn ghost" type="button" id="copyAlt">${ICON.copy}Copy letter</button></details>`:''}
     <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
    </section>
    <h2 class="steps-h" id="stepsH">Your steps</h2>
@@ -816,6 +819,7 @@ function vPlan(focusSel){
     <ol class="prog-list">${r.steps.map(([k,s],i)=>`<li><button type="button" class="prog${S.done[k]?' done':''}" data-jump="${k}"><span class="pm" aria-hidden="true">${S.done[k]?ICON.check:i+1}</span><span>${esc(CHK[s]||s)}<span class="sr">${S.done[k]?' (done)':''}</span></span></button></li>`).join('')}</ol>
     ${PRIV}</section>
    ${RES}</aside></div>`;
+  if(r.alt){const A=$('#altLetter');A.textContent=letterText(r.alt);$('#copyAlt').onclick=()=>copy(A.textContent,'Letter copied')}
   if(r.letter){const L=$('#letter'),upd=()=>L.textContent=letterText(r.letter);upd();
     $('#copyL').onclick=()=>copy(L.textContent,'Letter copied');
     $('#sentL').onclick=()=>{S.done.letter=!S.done.letter;save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};}
