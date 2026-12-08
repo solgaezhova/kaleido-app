@@ -12,9 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&family=Lexend:wght@300..600&display=swap" rel="stylesheet">
 <style>
 /* tastemaker · mood: warm (calm, for stressed parents) · macrostructure: Long-Scroll Narrative (photo-led)
-   arc: hook (worried? photo hero) → problem+proof (where parents get stuck, CDC/IDA stats) → solution (Why Kaleido: the gap before testing) → how it works (what your plan includes, labelled examples) → close (start with one question)
+   arc: hook (worried? photo hero) → problem+proof (where parents get stuck, CDC/IDA stats) → solution (Why Kaleido: the gap before testing) → how it works (what you’ll get, labelled examples) → close (start with one question)
    archetypes: nav: wordmark + 4 links · hero: split, full-bleed photo with organic clip · proof: stat pair + bar chart · solution: journey diagram · features: 3 numbered example cards · close: photo + single CTA · footer: brand line + 3 links
-   app screens: questions (form), My plan (stepper + progress), Evaluators (filter + list + contact panel), Guide (comparison table)
+   app screens: questions (form), Next steps (stepper + progress), Evaluators (filter + list + contact panel), Guide (comparison table)
    VOICE: plain, specific and kind. One reassurance line per screen at most. No em dashes.
    TYPE: Lexend (display, designed to reduce visual stress) + Atkinson Hyperlegible Next (body, designed for low-vision readers).
    COLOUR: white ground, one calm green for action, logo trio (green, mint, apricot) for small markers only. Red only for errors.
@@ -215,7 +215,7 @@ footer p{margin:0}
 .bars li:first-child .bt i{background:var(--c1)}
 .src2{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0;max-width:none}
 /* what you get: show the real parts */
-.gets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s8)}
+.gets-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}.gets-grid .get{display:block;padding:var(--s6);grid-row:auto}.gets-grid .get h3{margin:var(--s2) 0 var(--s2);font:500 19px/1.3 var(--font-display);color:var(--ink)}.gets-grid .get p{margin:0;color:var(--muted)}@media(max-width:1000px){.gets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .get{margin:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .get figcaption{order:-1;font-size:16px;color:var(--muted);padding:var(--s5) var(--s6) var(--s6);border-bottom:1px solid var(--line)}
 .get figcaption b{display:block;font:500 19px/1.3 var(--font-display);color:var(--ink);margin-bottom:var(--s1)}
@@ -234,6 +234,7 @@ footer p{margin:0}
 .mini-fade::after{content:"";position:absolute;inset:auto 0 0 0;height:48px;background:linear-gradient(transparent,var(--surface-2))}
 .mini-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);font-size:13px}
 .mini-row+.mini-row{margin-top:var(--s2)}
+.mini-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.mini-steps li{display:flex;gap:var(--s3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:6px var(--s3);font-size:13px;color:var(--ink)}.mini-steps li>span:last-child{display:flex;flex-direction:column;line-height:1.3}.mini-steps em{font-style:normal;font-size:12px;color:var(--muted)}.ms-mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--btn-line);font-size:12px;font-weight:600;color:var(--deep)}.ms-mk svg{width:12px;height:12px}.ms-done .ms-mk{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}.ms-cur{border-color:var(--btn-line)!important}.ms-cur .ms-mk{border-color:var(--btn);border-width:3px}
 .mini-row b{font-weight:500;color:var(--ink)}
 .mini-row span{color:var(--muted)}
 .mini-row .bt{grid-column:1/-1;height:6px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
@@ -539,6 +540,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .hint,.note,.fnote,.src2,.ans-label,.ai,.ai span,.eyebrow,.kicker,.step-label span,.fb-title,.linkbtn,.costnote,.opt small,label small,a small,small,
   dd,td,th,th span,li,li span,.chip,.flinks a,.alt p,.here span,.card p,.rec p,nav a,nav a span{font-size:16px!important}
   .tag{font-size:15px!important;font-weight:600}
+  .mini-steps li,.mini-steps li span{font-size:14px!important}.mini-steps em{font-size:12px!important}.mini-steps .ms-mk{font-size:12px!important}
   .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
   .answers>div{padding:var(--s2) var(--s3)}
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
@@ -553,7 +555,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#2E6A5A" opacity=".9"/><circle cx="19" cy="12" r="8" fill="#8FC4B2" opacity=".85"/><circle cx="15" cy="19" r="8" fill="#E2A47C" opacity=".85"/></svg><span>Kaleido</span></a>
   <nav class="nav" aria-label="Main">
     <a href="#home" data-page="home">Home</a>
-    <a href="#plan" data-page="plan"><span class="lg">My plan</span><span class="sm" aria-hidden="true">Plan</span></a>
+    <a href="#plan" data-page="plan"><span class="lg">My steps</span><span class="sm" aria-hidden="true">Steps</span></a>
     <a href="#evaluators" data-page="evaluators">Evaluators</a>
     <a href="#guide" data-page="guide">Guide</a>
   </nav>
@@ -561,7 +563,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 <main class="wrap" id="app" tabindex="-1"></main>
 <footer><div class="wrap">
   <div class="fbrand"><span class="flogo">Kaleido</span><p>Helping parents find the next step when they’re worried about their child’s focus or reading.</p></div>
-  <nav aria-label="Footer" class="flinks"><a href="#plan">My plan</a><a href="#evaluators">Evaluators</a><a href="#guide">Guide</a></nav>
+  <nav aria-label="Footer" class="flinks"><a href="#plan">My steps</a><a href="#evaluators">Evaluators</a><a href="#guide">Guide</a></nav>
   <p class="fnote fcopy">Developed by Olya Ezhova · © 2026</p>
   <p class="fnote">Photos by SilverKBlack, Olly, Tara Winstead and Andy Barbour on Pexels, and Google DeepMind on Unsplash. Guidance only, not a diagnosis or medical or legal advice. Providers shown are fictional sample data. Your answers are saved only on this device.</p>
 </div></footer>
@@ -650,7 +652,7 @@ function rec(){
   } else if(S.pref==='private'||S.school==='skip'){
     r.title='Book a private evaluation: get on waitlists now';
     r.comfort='Joining a waitlist doesn’t commit you to anything, so join more than one.';
-    r.why=S.school==='skip'?'You’d rather not involve the school, so this plan uses private options only.':'You chose a private route.';
+    r.why=S.school==='skip'?'You’d rather not involve the school, so this route uses private options only.':'You chose a private route.';
     r.reasons.push(['Waits are long','Many clinics have waits of weeks to months, so join more than one list.'],['Check coverage first','Use the call script to ask about insurance before booking.']);
     if(S.pref==='private'&&(S.school==='no'||S.school==='refused')) r.alt=S.school==='refused'?'again':'first';
     if(S.school==='skip') r.reasons.push(['You decide who sees the results','A private evaluator generally needs your permission to share results, including with the school. If you share a private evaluation later, the school must consider it.']);
@@ -711,7 +713,7 @@ function callDone(label,e){
   const tips=booked?`<div class="after"><h3>Before the appointment</h3><ul>
     <li>Ask what to bring, and whether there are rating forms for you and the teacher to fill in beforehand.</li>
     <li>Collect report cards, teacher emails and any school evaluation reports.</li>
-    ${steps.includes('doctor')&&!S.done.doctor?'<li>If your plan needs a referral, get it from your pediatrician before the date.</li>':''}
+    ${steps.includes('doctor')&&!S.done.doctor?'<li>If your insurance needs a referral, get it from your pediatrician before the date.</li>':''}
     <li>Ask when you’ll get the written report, and whether there’s a feedback meeting.</li></ul></div>`
    :`<div class="after"><h3>While you wait</h3><ul>
     <li>Ask to be on the cancellation list. Earlier openings come up.</li>
@@ -757,8 +759,8 @@ function costInfo(x){
   const num=parseInt(x.self.replace(/[^0-9]/g,'').slice(0,4),10)||9999;
   if(slide) return {v:'Sliding scale',n:x.self+', based on income',num};
   if(ik==='None') return {v:'Self-pay '+x.self,n:x.net.length?'Without insurance':'Doesn’t take insurance',num};
-  if(ik==='Unsure'||ik==='Other') return {v:'Self-pay '+x.self,n:x.net.length?'Or a copay if your plan is in network':'Doesn’t take insurance',num};
-  return {v:'Self-pay '+x.self,n:x.net.length?(oon?'Not in your network. Your plan may pay back part of it.':'Not in your network'):(oon?'Doesn’t bill insurance. Your plan may pay back part of it.':'Doesn’t take insurance'),num};
+  if(ik==='Unsure'||ik==='Other') return {v:'Self-pay '+x.self,n:x.net.length?'Or a copay if they’re in network for your insurance':'Doesn’t take insurance',num};
+  return {v:'Self-pay '+x.self,n:x.net.length?(oon?'Not in your network. Your insurance may pay back part of it.':'Not in your network'):(oon?'Doesn’t bill insurance. Your insurance may pay back part of it.':'Doesn’t take insurance'),num};
 }
 const waitTxt=w=>w<8?`About ${w} weeks`:`About ${Math.round(w/4.3)} months`;
 function chrome(page,title){
@@ -782,7 +784,7 @@ const RES=`<div class="res plainres" id="resources"><h2>Talk to other parents</h
 
 function vHome(){
   chrome('home','Find your child’s next step');
-  const start=hasPlan()?`<div class="row"><a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a></div>`:
+  const start=hasPlan()?`<div class="row"><a class="btn big" href="#plan">Open my next steps ${ICON.arrow}</a></div>`:
    `<form class="startq" id="startq" aria-labelledby="sqL"><p class="sqlabel" id="sqL"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Start here: how old is your child?</p>
      <div class="sqopts">${AGES.map(([v,l])=>`<button type="button" class="sqbtn" data-age="${esc(v)}">${esc(l)}<small>years</small></button>`).join('')}</div>
      <p class="hint" style="margin:10px 0 0">Five more short questions. No account needed, and your answers stay private and do not leave this device.</p></form>`;
@@ -816,18 +818,16 @@ function vHome(){
      <li><span class="jdot" aria-hidden="true"></span><b>After a diagnosis</b><span>Lots of information</span></li>
     </ol></div>
     <p class="founder"><span class="mk" aria-hidden="true"></span>Kaleido was created by a mom whose teenager has had difficulties with reading and focus. She went through this search herself and made Kaleido free for every family.</p></section>
-   <section class="home-sec" aria-labelledby="getsH"><h2 id="getsH" class="sec-h">What your plan includes</h2>
+   <section class="home-sec" aria-labelledby="getsH"><h2 id="getsH" class="sec-h">What you’ll get</h2>
     <div class="gets-grid">
-     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-card"><span class="mini-eye">Your recommended next step</span><span class="mini-title">Ask your pediatrician for a referral</span><span class="mini-why"><i></i>Your plan needs a referral first</span><span class="mini-why"><i></i>Ask about ADHD screening at the visit</span></div></div>
-      <figcaption><span class="gnum">1</span><b>One next step, with reasons</b>Based on your child’s age, the school’s response and your insurance. Never a diagnosis.</figcaption></figure>
-     <figure class="get"><div class="mini mini-fade" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-letter"><span>Dear <span class="ph">[Principal’s name]</span>,</span><span>&nbsp;</span><span>I am writing to request a full evaluation for my child, <span class="ph">[name]</span>, in grade <span class="ph">[grade]</span>. I am concerned about reading and spelling…</span></div></div>
-      <figcaption><span class="gnum">2</span><b>Words you can use</b>A school letter, questions for your pediatrician and a short call script.</figcaption></figure>
-     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-row"><b>Riverside Pediatric Neuropsychology</b><span>~5 mo</span><span class="bt"><i style="--v:40%"></i></span></div><div class="mini-row"><b>Lakeside Children’s Hospital</b><span>~7 mo</span><span class="bt"><i style="--v:58%"></i></span></div><div class="mini-row"><b>Summit Children’s Hospital</b><span>~9 mo</span><span class="bt"><i style="--v:75%"></i></span></div></div>
-      <figcaption><span class="gnum">3</span><b>Evaluators side by side</b>Wait, cost, insurance and whether they assess both reading and attention.</figcaption></figure>
+     <div class="get"><span class="gnum">1</span><h3>One recommended route, with reasons</h3><p>Based on your child’s age, the school’s response and your insurance. Never a diagnosis.</p></div>
+     <div class="get"><span class="gnum">2</span><h3>Your next steps, in order</h3><p>Clear steps you can mark as you go, with what to expect after each one.</p></div>
+     <div class="get"><span class="gnum">3</span><h3>Words you can use</h3><p>A school request letter, a call script for evaluators and questions for your pediatrician.</p></div>
+     <div class="get"><span class="gnum">4</span><h3>Evaluators side by side</h3><p>Wait, cost, insurance and whether they assess both reading and attention.</p></div>
     </div></section>
    <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A parent and daughter under a blanket, smiling as they read a book together." loading="lazy"></div>
-    <div class="close-body"><h2 id="closeH">${hasPlan()?'Your plan is ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
-    <div class="close-cta">${hasPlan()?`<a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}${accent('a-close')}</div></div></section>`;
+    <div class="close-body"><h2 id="closeH">${hasPlan()?'Your next steps are ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
+    <div class="close-cta">${hasPlan()?`<a class="btn big" href="#plan">Open my next steps ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}${accent('a-close')}</div></div></section>`;
   const ts=$('#toStart');if(ts)ts.onclick=()=>{const q=$('#startq');q.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=q.querySelector('.sqbtn');if(b)b.focus({preventScroll:true})};
   app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;if(S.draft)S.draft.age=S.age;save();startAt='concern';location.hash='plan'});
 }
@@ -843,11 +843,11 @@ function questionsForm(d=S){
     <div class="field" id="planField"${hasPlanType(d.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(d.ins,d.plan)}</select><span class="hint" id="planHint">${planHint(d.ins)}</span></div>
     </div><div class="row" style="margin-bottom:28px;gap:20px"><div class="field" style="max-width:340px"><label class="qlabel" for="zip"><span class="q">6</span>ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(d.zip)}" aria-describedby="zipHint zipErr" aria-invalid="false"><span class="hint" id="zipHint">5 digits, for example 60614.</span><span class="err" id="zipErr" aria-live="polite"></span></div>
    </div>
-   <div class="row" style="align-items:center"><button class="btn big" type="submit">${updating?'Update my plan':'Create my plan'} ${ICON.arrow}</button>${updating?'<button class="btn big quiet" type="button" id="cancelEdit">Cancel</button>':'<span class="hint">About 1 minute · no account needed</span>'}</div>
+   <div class="row" style="align-items:center"><button class="btn big" type="submit">${updating?'Update my next steps':'Show my next steps'} ${ICON.arrow}</button>${updating?'<button class="btn big quiet" type="button" id="cancelEdit">Cancel</button>':'<span class="hint">About 1 minute · no account needed</span>'}</div>
   </form>`;
 }
 function vPlan(focusSel){
-  chrome('plan','My plan');
+  chrome('plan','Your next steps');
   if(!hasPlan()||editing) return vQuestions();
   const r=rec(), ik=insKey(S.ins), list=matches(), anyIns=['None','Unsure','Other'].includes(ik);
   const shown=S.all?list:list.slice(0,3);
@@ -859,7 +859,7 @@ function vPlan(focusSel){
    ik==='None'?'Do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
    'Do you need a referral from our pediatrician?','How long is the waitlist, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
   if(S.age==='13–17')script.push('Do you include recommendations for school and testing accommodations?');
-  app.innerHTML=`<section class="pagehead ev-head"><div><h1 tabindex="-1">My plan</h1>
+  app.innerHTML=`<section class="pagehead ev-head"><div><h1 tabindex="-1">Your next steps</h1>
     ${answers(['age','concern','school','pref','ins','zip'])}
     <div class="head-actions" id="headActions" style="margin-top:var(--s5)"><button class="btn quiet" type="button" id="editQ">${ICON.edit}Edit answers</button><button class="btn quiet" type="button" id="reset">${ICON.restart}Start over</button></div></div>
     <figure class="ev-photo"><img src="plan.jpg" width="1000" height="583" alt="A chalk drawing of a head with many arrows looping out of it, on a soft green board."></figure></section>
@@ -921,7 +921,7 @@ function doctorCard(){
   const ik=insKey(S.ins), att=S.concern!=='reading', rd=S.concern!=='attention';
   const bring=['A few examples of what you’ve noticed, with rough dates','Recent report cards or emails from teachers','Any school evaluation reports'];
   if(att)bring.push('Ask whether there are rating forms for you and the teacher to fill in');
-  const prep=`<p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your plan likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
+  const prep=`<p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your insurance likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
    <div class="prep"><div><h3>Bring</h3><ul>${bring.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
     <div><h3>Ask</h3><ul>${visitQs().map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
     <div><h3>If you’re told to wait</h3><ul><li>Ask them to note your concern in your child’s chart.</li><li>Ask what would change their advice, and when to check back.</li>${S.school==='skip'?'<li>If you change your mind, a school evaluation is free.</li>':'<li>You can still ask the school for a free evaluation at the same time.</li>'}</ul></div></div>
@@ -952,9 +952,9 @@ const scale=(n,label)=>`<span class="scale" role="img" aria-label="${label}: ${n
 const CHK={'Follow the school evaluation':'Follow the school evaluation','Join a private waitlist too':'Join a private waitlist','Optional: line up a private evaluator':'Private evaluator (optional)','Contact evaluators and join a waitlist':'Join a waitlist','Get a referral from your pediatrician':'Get a referral'};
 const PRIV=`<div class="priv"><p class="priv-h">Your privacy</p><ul>
  <li>Your answers are saved on this device only. No account or sign-in needed.</li>
- <li>They’re used only to build your plan, and aren’t sent to us, a school or a provider.</li>
+ <li>They’re used only to build your next steps, and aren’t sent to us, a school or a provider.</li>
  <li>Kaleido never asks for your child’s name.</li>
- <li>Your plan stays when you close the browser or turn off your device. It’s deleted after 90 days without use, or when you choose Start over.</li>
+ <li>Your next steps stay when you close the browser or turn off your device. It’s deleted after 90 days without use, or when you choose Start over.</li>
  <li>A private window, clearing browsing data, or switching browser or device also deletes it. Safari may delete it after a week without a visit.</li>
  <li>On a shared computer, choose Start over when you’re done.</li></ul></div>`;
 function vTypes(){
@@ -973,11 +973,11 @@ function vTypes(){
     <div><h3>University clinic</h3><ul><li>Lower, often sliding-scale fees</li><li>Done by trainees under supervision</li><li>Can take longer to finish</li></ul></div></div></section>
   <div class="asklist"><h2>Whoever you choose, ask</h2><ul><li>What exactly is included in the evaluation?</li><li>Will you assess both reading and attention?</li><li>Will the report include recommendations for school?</li></ul></div>
   <p class="hint" style="margin:0 0 var(--s8)">General information only. Costs, waits and what’s included vary by provider, insurance and state.</p>
-  <div class="row"><a class="btn big" href="#plan">${hasPlan()?'Back to my plan':'Create my plan'} ${ICON.arrow}</a>${hasPlan()?`<a class="btn big ghost" href="#evaluators">Compare evaluators</a>`:''}</div>`;
+  <div class="row"><a class="btn big" href="#plan">${hasPlan()?'Back to my next steps':'Show my next steps'} ${ICON.arrow}</a>${hasPlan()?`<a class="btn big ghost" href="#evaluators">Compare evaluators</a>`:''}</div>`;
 }
 function vEvaluators(focusSel){
   chrome('evaluators','Evaluators');
-  if(!hasPlan()){app.innerHTML=`<section class="pagehead"><h1 tabindex="-1">Evaluators</h1><p class="lead">To match evaluators to your child’s age, concerns, insurance and location, answer a few questions first. It takes about a minute.</p><a class="btn big" href="#plan">Create my plan ${ICON.arrow}</a></section>`;return}
+  if(!hasPlan()){app.innerHTML=`<section class="pagehead"><h1 tabindex="-1">Evaluators</h1><p class="lead">To match evaluators to your child’s age, concerns, insurance and location, answer a few questions first. It takes about a minute.</p><a class="btn big" href="#plan">Show my next steps ${ICON.arrow}</a></section>`;return}
   const ik=insKey(S.ins), list=matches(), anyIns=['None','Unsure','Other'].includes(ik);
   const shown=S.all?list:list.slice(0,6);
   const e=S.pick!=null?EV.find(x=>x.id===S.pick):null;
@@ -1016,7 +1016,7 @@ function vEvaluators(focusSel){
      <div class="chips">${OUTCOMES.map(([v,l])=>`<label class="chip opt-chip"><input type="radio" name="outcome" value="${v}"${S.status[e.id]===v?' checked':''}>${S.status[e.id]===v?ICON.check:''}${esc(l)}</label>`).join('')}</div>
      ${S.status[e.id]==='nofit'?`<p class="hint" style="margin:12px 0 0">That’s common. <button type="button" class="linkbtn" id="nextEv">Contact the next evaluator on the list</button>.</p>`:''}${S.status[e.id]==='callback'?'<p class="hint" style="margin:12px 0 0">If you don’t hear back within a week, it’s fine to call again.</p>':''}${S.status[e.id]?'<button type="button" class="linkbtn" id="clearOut">Clear my answer</button>':''}</fieldset></section>`:''}
   </div>
-  <aside class="side plain" aria-label="Your options">${S.school==='skip'?`<div><h2>Keeping it private</h2><p style="margin:0;font-size:15px">A private evaluator generally needs your permission to share results with anyone, including the school.</p></div>`:`<div><h2>Your school district</h2><p style="margin:0;font-size:15px">A school evaluation is free. You’ll find a ready-to-send request letter in your plan.</p><a class="btn" href="#plan" style="margin-top:14px">Open my plan</a></div>`}
+  <aside class="side plain" aria-label="Your options">${S.school==='skip'?`<div><h2>Keeping it private</h2><p style="margin:0;font-size:15px">A private evaluator generally needs your permission to share results with anyone, including the school.</p></div>`:`<div><h2>Your school district</h2><p style="margin:0;font-size:15px">A school evaluation is free. You’ll find a ready-to-send request letter in your next steps.</p><a class="btn" href="#plan" style="margin-top:14px">Open my next steps</a></div>`}
    <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></aside></div>`;
   const cf=$('#clearF');if(cf)cf.onclick=()=>{Object.keys(S.f).forEach(k=>S.f[k]=false);save();vEvaluators('[data-f]');toast('Filters cleared')};
   $('#sort').value=S.sort;$('#sort').onchange=x=>{S.sort=x.target.value;save();vEvaluators('#sort')};
@@ -1033,10 +1033,10 @@ function vEvaluators(focusSel){
 }
 function vQuestions(){
   const updating=hasPlan(), D={...S,...(S.draft||{})};
-  app.innerHTML=`<section class="pagehead">${updating?back('#plan','Back to my plan'):back('#home','Back')}<h1 tabindex="-1">${updating?'Update your answers':'Let’s make your plan'}</h1><p class="lead">${updating?'Change anything that’s different now. Your plan will update to match.':'Answer what you can. You can change anything later.'}</p></section>
+  app.innerHTML=`<section class="pagehead">${updating?back('#plan','Back to my next steps'):back('#home','Back')}<h1 tabindex="-1">${updating?'Update your answers':'Let’s find your next steps'}</h1><p class="lead">${updating?'Change anything that’s different now. Your next steps will update to match.':'Answer what you can. You can change anything later.'}</p></section>
   <div class="cols">${questionsForm(D)}
   <aside class="side plain" aria-label="About these questions"><p class="note-line">Not sure about an answer? Pick the closest one. You can change it later.</p>
-   <h2>Your plan will include</h2><ul class="mklist"><li><span class="mk m1" aria-hidden="true"></span>One next step, with the reasons</li><li><span class="mk m2" aria-hidden="true"></span>A school letter, visit prep and a call script</li><li><span class="mk m3" aria-hidden="true"></span>Evaluators compared by wait, cost and scope</li></ul>
+   <h2>What you’ll get</h2><ul class="mklist"><li><span class="mk m1" aria-hidden="true"></span>One recommended route, with the reasons</li><li><span class="mk m2" aria-hidden="true"></span>A school letter, visit prep and a call script</li><li><span class="mk m3" aria-hidden="true"></span>Evaluators compared by wait, cost and scope</li></ul>
    ${PRIV}</aside></div>`;
   const f=$('#qf'), draft=D;
   const keepDraft=()=>{S.draft={age:draft.age,concern:draft.concern,school:draft.school,pref:draft.pref,ins:draft.ins,plan:draft.plan,zip:$('#zip').value.trim()};save()};
@@ -1050,7 +1050,7 @@ function vQuestions(){
     const zok=/^\d{5}$/.test(z);zi.setAttribute('aria-invalid',String(!zok));$('#zipErr').textContent=zok?'':'Please enter a 5-digit ZIP code.';if(!zok&&!first)first=zi;
     if(first){first.focus();first.scrollIntoView({block:'center'});return}
     const was=updating;['age','concern','school','pref','ins'].forEach(k=>S[k]=draft[k]);S.plan=hasPlanType(draft.ins)?(draft.plan||''):'';S.zip=z;S.all=false;delete S.draft;save();editing=false;
-    if(location.hash==='#edit'){location.replace('#'+editFrom);editFrom='plan'}else{vPlan();window.scrollTo(0,0);app.querySelector('h1').focus()}toast(was?'Your plan has been updated':'Your plan is ready')};
+    if(location.hash==='#edit'){location.replace('#'+editFrom);editFrom='plan'}else{vPlan();window.scrollTo(0,0);app.querySelector('h1').focus()}toast(was?'Your next steps have been updated':'Your next steps are ready')};
   if(startAt){const q=$(`[name="${startAt}"]`);startAt=null;if(q){setTimeout(()=>{q.closest('fieldset').scrollIntoView({block:'center'});q.focus({preventScroll:true})},0)}}
   const c=$('#cancelEdit');if(c)c.onclick=()=>{delete S.draft;save();goBack('#plan')};
 }
