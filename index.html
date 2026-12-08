@@ -706,14 +706,20 @@ function letterDone(){
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="sentL" aria-label="Undo: mark the letter as not sent">Undo</button></p></section>`;
 }
 function callDone(label,e){
-  const opt=label.startsWith('Optional'), steps=rec().steps.map(([k])=>k);
-  return `<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2>${doneTag('call',opt?'Lined up':'On a waitlist')}</div>
-   ${fold('call',e?`With <b>${esc(e.name)}</b>${S.status[e.id]?' · '+esc(statusLabel(e.id)):''}`:opt?'You’ve lined up an evaluator.':'You’ve joined a waitlist.',`<div class="after"><h3>While you wait</h3><ul>
+  const steps=rec().steps.map(([k])=>k), booked=S.callState==='booked';
+  const tips=booked?`<div class="after"><h3>Before the appointment</h3><ul>
+    <li>Ask what to bring, and whether there are rating forms for you and the teacher to fill in beforehand.</li>
+    <li>Collect report cards, teacher emails and any school evaluation reports.</li>
+    ${steps.includes('doctor')&&!S.done.doctor?'<li>If your plan needs a referral, get it from your pediatrician before the date.</li>':''}
+    <li>Ask when you’ll get the written report, and whether there’s a feedback meeting.</li></ul></div>`
+   :`<div class="after"><h3>While you wait</h3><ul>
     <li>Ask to be on the cancellation list. Earlier openings come up.</li>
     <li>Waits are long, so many parents join a second list. Joining doesn’t commit you.</li>
     ${steps.includes('doctor')&&!S.done.doctor?'<li>This is a good time for the pediatrician visit.</li>':''}
     <li>Collect report cards and teacher notes to bring to the evaluation.</li></ul></div>
-   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div>`)}
+   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div>`;
+  return `<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2>${doneTag('call',booked?'Appointment booked':'On a waitlist')}</div>
+   ${fold('call',e?`With <b>${esc(e.name)}</b>`:booked?'You’ve booked an evaluation.':'You’ve joined a waitlist.',tips)}
    ${nextUp('call')}
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="callDone" aria-label="Undo: mark this step as not done">Undo</button></p></section>`;
 }
@@ -872,7 +878,7 @@ function vPlan(focusSel){
     <div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div>
     <div class="row"><button class="btn" type="button" id="copyL">${ICON.copy}Copy letter</button><button class="btn ghost" type="button" id="sentL" aria-pressed="${!!S.done.letter}">${S.done.letter?ICON.check+'Sent (undo)':'I’ve sent it'}</button></div></section>`:k==='call'?`<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2><span class="hint">${list.length} ${list.length===1?'match':'matches'} near ${esc(S.zip)}</span></div>
     ${e?`<div class="chosen"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span><h3 style="margin:8px 0 2px">${esc(e.name)}</h3><p class="hint" style="margin:0">${waitTxt(e.wait)} wait · Phone ${esc(e.phone)} (fictional) · ${esc(statusLabel(e.id))}</p></div>`:`<p class="hint" style="margin:12px 0 0;font-size:15px">Compare hospital-based programs, private practices and clinics by wait, cost and what they assess. Long waits are common, so joining a list early helps.</p>`}
-    <div class="row" style="margin-top:16px;align-items:center"><a class="btn ${e?'quiet':''}" href="#evaluators">${e?'Contact and call script':'Compare evaluators'} ${ICON.arrow}</a><button class="btn ghost" type="button" id="callDone" aria-pressed="${!!S.done.call}">${S.done.call?ICON.check+'Done (undo)':label.startsWith('Optional')?'We’ve lined one up':'We’ve joined a waitlist'}</button></div></section>`:k==='school'?schoolCard():doctorCard();
+    <div class="row" style="margin-top:16px;align-items:center"><a class="btn ${e?'quiet':''}" href="#evaluators">${e?'Contact and call script':'Compare evaluators'} ${ICON.arrow}</a><button class="btn ghost" type="button" data-callstate="waitlist">We’ve joined a waitlist</button><button class="btn ghost" type="button" data-callstate="booked">We’ve booked an appointment</button></div></section>`:k==='school'?schoolCard():doctorCard();
     const cur=!isDone&&arr.findIndex(([x])=>!S.done[x])===i;
     return `<li class="step${isDone?' is-done':''}${cur?' is-current':''}" id="step-${k}"${cur?' aria-current="step"':''}><div class="step-mark" aria-hidden="true">${isDone?ICON.check:i+1}</div><div class="step-body"><p class="step-label"><span>Step ${i+1} of ${arr.length}</span> ${esc(label)}${isDone?' <em>Done</em>':''}</p>${body}</div></li>`}).join('')}</ol>
   </div>
@@ -887,7 +893,8 @@ function vPlan(focusSel){
   const sl=$('#sentL');if(sl)sl.onclick=()=>{markDone('letter');save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};
   $('#editQ').onclick=()=>{editFrom='plan';location.hash='edit'};
   app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#step-'+b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const f=t.querySelector('h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}});
-  const cd=$('#callDone');if(cd)cd.onclick=()=>{markDone('call');save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
+  const cd=$('#callDone');if(cd)cd.onclick=()=>{markDone('call');delete S.callState;if(S.pick!=null&&['waitlist','booked'].includes(S.status[S.pick]))delete S.status[S.pick];save();vPlan('#evT');toast('Marked as not done')};
+  app.querySelectorAll('[data-callstate]').forEach(b=>b.onclick=()=>{const v=b.dataset.callstate;markDone('call');S.callState=v;if(S.pick!=null)S.status[S.pick]=v;save();vPlan('#callDone');toast(v==='booked'?'Marked as booked':'Marked as on a waitlist')});
   const sd=$('#schDone');if(sd)sd.onclick=()=>{markDone('school');save();vPlan('#schDone');toast(S.done.school?'Marked as done':'Marked as not done')};
   const dd=$('#docDone');if(dd)dd.onclick=()=>{markDone('doctor');save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
   app.querySelectorAll('details.done-more').forEach(d=>d.ontoggle=()=>d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k));
@@ -1017,9 +1024,9 @@ function vEvaluators(focusSel){
   const w=$('#widen');if(w)w.onclick=()=>{S.f={net:false,match:false,tele:false,age:false};save();vEvaluators('#evH')};
   const m=$('#more');if(m)m.onclick=()=>{S.all=!S.all;save();vEvaluators('#more')};
   $('#editEv').onclick=()=>{editFrom='evaluators'};
-  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call')}else delete S.at.call;save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
+  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call');S.callState=Object.values(S.status).includes('booked')?'booked':'waitlist'}else{delete S.at.call;delete S.callState}save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
     $('#unpick').onclick=()=>{const id=e.id;S.pick=null;save();vEvaluators(`[data-pick="${id}"]`);const b=$(`[data-pick="${id}"]`);if(b)b.scrollIntoView({block:'center'})};
-    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call')}else delete S.at.call;save();vEvaluators('[name=outcome]');toast('Answer cleared')};
+    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call');S.callState=Object.values(S.status).includes('booked')?'booked':'waitlist'}else{delete S.at.call;delete S.callState}save();vEvaluators('[name=outcome]');toast('Answer cleared')};
     const nx=$('#nextEv');if(nx)nx.onclick=()=>{const i=list.findIndex(x=>x.id===e.id),n=list[i+1]||list[0];S.pick=n.id;save();vEvaluators('#provH')}}
   if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
 }
