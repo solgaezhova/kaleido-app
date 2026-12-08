@@ -547,7 +547,11 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
-  .cmp tbody tr+tr th{border-top:6px solid var(--line);padding-top:var(--s5)}
+  .cmp-wrap{border:0;border-radius:0;overflow:visible}
+  .cmp tbody{display:grid;gap:var(--s4)}
+  .cmp tbody tr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+  .cmp tbody tr.fit{background:var(--soft);border-color:var(--btn-line)}
+  .cmp tbody th{border-top:0}
 }
 </style>
 </head>
