@@ -315,6 +315,7 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .facts{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3);margin:0;font-size:15px}
 .facts dt{color:var(--muted);font-size:14px}
 .facts dd{margin:2px 0 0;font-size:16px;font-weight:500}
+.checked{grid-column:1/-1;grid-row:3;margin:0;font-size:14px;color:var(--muted)}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:var(--s2);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--btn);opacity:.75}
 .partial{color:var(--honey)}
@@ -522,7 +523,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 }
 @media(max-width:700px){
   footer .wrap{grid-template-columns:1fr}.flinks{justify-content:flex-start}
-  .evlist .ev{grid-template-columns:1fr}.evlist .ev>.btn{grid-row:3;grid-column:1}
+  .evlist .ev{grid-template-columns:1fr}.evlist .ev>.btn{grid-row:4;grid-column:1}
   .main .btn,.side .btn,form .btn{width:100%}
   .row>.btn{flex:1 1 100%}
   .lead{font-size:17px}.facts{font-size:14px}
@@ -547,6 +548,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
+  .hint,.note,.fnote,.src2,.checked,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
   .cmp-wrap{border:0;border-radius:0;overflow:visible}
   .cmp tbody{display:grid;gap:var(--s4)}
   .cmp tbody tr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
@@ -604,7 +606,8 @@ const EV=[
 ['Willow Teen & Young Adult Assessments','private',['Aetna'],'$800–1,200 after insurance','$3,200',4,['ADHD','dyslexia'],13,17,true,10],
 ['Oak Hill Educational Testing','private',[],'','$1,600',3,['dyslexia'],6,17,false,5],
 ['Summit Children’s Hospital, Neurodevelopment','hospital',['Aetna','Blue Cross Blue Shield','Cigna','UnitedHealthcare','Medicaid'],'Copay','$4,000',40,['ADHD','dyslexia'],5,17,true,24]
-].map((e,i)=>({id:i,name:e[0],type:e[1],net:e[2],inNet:e[3],self:e[4],wait:e[5],tests:e[6],min:e[7],max:e[8],tele:e[9],dist:e[10],phone:'(555) 01'+String(20+i)}));
+].map((e,i)=>({id:i,name:e[0],type:e[1],net:e[2],inNet:e[3],self:e[4],wait:e[5],tests:e[6],min:e[7],max:e[8],tele:e[9],dist:e[10],phone:'(555) 01'+String(20+i),checked:new Date(2026,10,3+(i*7)%27)}));
+const checkedTxt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const TYPE={hospital:['Hospital-based','green'],private:['Private practice','blue'],university:['University clinic','blue']};
 const BARRIERS=[['Not sure whether to worry',40],['Told to wait or not taken seriously',38],['Unsure who to ask, or for what',36],['Results hard to understand or use',29],['Long waits, distance or cost',24]];
 const TYPES=[
@@ -863,8 +866,8 @@ function vPlan(focusSel){
   const cheer=done===total?'All done.':'';
   const chip=(k,l)=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${!!S.f[k]}">${S.f[k]?ICON.check:''}${esc(l)}</button>`;
   const script=[`Do you assess ${needs().join(' and ')} in the same evaluation?`,
-   ik==='None'?'Do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
-   'Do you need a referral from our pediatrician?','How long is the waitlist, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
+   ik==='None'?'What is your current self-pay price, and do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
+   'Do you need a referral from our pediatrician?','What is your current wait for a new evaluation, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
   if(S.age==='13–17')script.push('Do you include recommendations for school and testing accommodations?');
   app.innerHTML=`<section class="pagehead ev-head"><div><h1 tabindex="-1">Your next steps</h1>
     ${answers(['age','concern','school','pref','ins','zip'])}
@@ -885,7 +888,7 @@ function vPlan(focusSel){
     <p class="hint" style="margin:8px 0 0;font-size:15px">We’ve written it for you. Copy it into an email or print it, then replace the words in [brackets], such as your child’s name and grade, before you send it.</p>
     <div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div>
     <div class="row"><button class="btn" type="button" id="copyL">${ICON.copy}Copy letter</button></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="sentL" aria-pressed="false">I’ve sent it</button></div></div></section>`:k==='call'?`<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2><span class="hint">${list.length} ${list.length===1?'match':'matches'} near ${esc(S.zip)}</span></div>
-    ${e?`<div class="chosen"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span><h3 style="margin:8px 0 2px">${esc(e.name)}</h3><p class="hint" style="margin:0">${waitTxt(e.wait)} wait · Phone ${esc(e.phone)} (fictional) · ${esc(statusLabel(e.id))}</p></div>`:`<p class="hint" style="margin:12px 0 0;font-size:15px">Compare hospital-based programs, private practices and clinics by wait, cost and what they assess. Long waits are common, so joining a list early helps.</p>`}
+    ${e?`<div class="chosen"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span><h3 style="margin:8px 0 2px">${esc(e.name)}</h3><p class="hint" style="margin:0">${waitTxt(e.wait)} wait (checked ${checkedTxt(e.checked).replace(/, \d{4}$/,'')}) · Phone ${esc(e.phone)} (fictional) · ${esc(statusLabel(e.id))}</p></div>`:`<p class="hint" style="margin:12px 0 0;font-size:15px">Compare hospital-based programs, private practices and clinics by wait, cost and what they assess. Long waits are common, so joining a list early helps.</p>`}
     <div class="row" style="margin-top:16px;align-items:center"><a class="btn ${e?'quiet':''}" href="#evaluators">${e?'Contact and call script':'Compare evaluators'} ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" data-callstate="waitlist" aria-pressed="false">Joined a waitlist</button><button class="chip status-chip" type="button" data-callstate="booked" aria-pressed="false">Booked an appointment</button></div></div></section>`:k==='school'?schoolCard():doctorCard();
     const cur=!isDone&&arr.findIndex(([x])=>!S.done[x])===i;
     return `<li class="step${isDone?' is-done':''}${cur?' is-current':''}" id="step-${k}"${cur?' aria-current="step"':''}><div class="step-mark" aria-hidden="true">${isDone?ICON.check:i+1}</div><div class="step-body"><p class="step-label"><span>Step ${i+1} of ${arr.length}</span> ${esc(label)}${isDone?' <em>Done</em>':''}</p>${body}</div></li>`}).join('')}</ol>
@@ -990,8 +993,8 @@ function vEvaluators(focusSel){
   const e=S.pick!=null?EV.find(x=>x.id===S.pick):null;
   const chip=(k,l)=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${!!S.f[k]}">${S.f[k]?ICON.check:''}${esc(l)}</button>`;
   const script=[`Do you assess ${needs().join(' and ')} in the same evaluation?`,
-   ik==='None'?'Do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
-   'Do you need a referral from our pediatrician?','How long is the waitlist, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
+   ik==='None'?'What is your current self-pay price, and do you offer a sliding scale or payment plan?':ik==='Unsure'||ik==='Other'?'Which insurance plans do you accept, and is the evaluation covered?':`Are you in network for my plan (${insLabel()})? Is the evaluation covered, and is academic testing billed separately?`,
+   'Do you need a referral from our pediatrician?','What is your current wait for a new evaluation, and is there a cancellation list?','When will we get the written report, and is there a feedback meeting?'];
   if(S.age==='13–17')script.push('Do you include recommendations for school and testing accommodations?');
   app.innerHTML=`${back('#plan','Back')}<section class="pagehead ev-head"><div><h1 tabindex="-1">Evaluators near ${esc(S.zip)}</h1>
     ${answers(['age','concern','ins'])}
@@ -1009,6 +1012,7 @@ function vEvaluators(focusSel){
     <div class="evlist">${list.length?shown.map((x,i)=>{const t=TYPE[x.type];const partial=!needs().every(n=>x.tests.includes(n));const ci=costInfo(x);
      return `<article class="ev${S.pick===x.id?' picked':''}" aria-labelledby="ev${x.id}"><div><span class="tag ${t[1]}">${t[0]}</span>${i===0?' <span class="tag honey">Top result</span>':''}<h3 id="ev${x.id}" style="margin-top:8px">${esc(x.name)}</h3></div>
      <dl class="facts"><div><dt>Wait</dt><dd>${waitTxt(x.wait)}<span class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(x.wait/40*100))}%"></i></span></dd></div><div><dt>Your cost</dt><dd>${esc(ci.v)}<small class="costnote">${esc(ci.n)}</small></dd></div><div><dt>Assesses</dt><dd class="${partial?'partial':''}">${esc(x.tests.join(' + '))}${partial?' (partial)':''}</dd></div><div><dt>Distance</dt><dd>${x.d} miles</dd></div><div><dt>Format</dt><dd>${x.tele?'In person or telehealth':'In person'}</dd></div><div><dt>Ages</dt><dd>${x.min}–${x.max}</dd></div></dl>
+     <p class="checked">Wait and cost last checked ${checkedTxt(x.checked)}. Ask for the current wait and cost when you call.</p>
      <button class="btn ${S.pick===x.id?'':'ghost'}" type="button" data-pick="${x.id}" aria-pressed="${S.pick===x.id}" aria-label="Contact ${esc(x.name)}">${S.pick===x.id?'Selected':'Contact'}</button></article>`}).join(''):`<div class="empty"><h3>No evaluators match every filter</h3><p class="hint" style="font-size:16px">That happens, especially outside big cities. Try turning off a filter. Telehealth and your school’s free evaluation are good options too.</p><button class="btn" type="button" id="widen">Show all evaluators</button></div>`}</div>
     ${list.length>6?`<button class="btn quiet" type="button" id="more" style="margin-top:14px">${S.all?'Show fewer':'Show all '+list.length+' evaluators'}</button>`:''}</section>
    ${e?`<section class="card" id="contact" aria-labelledby="provH"><span class="tag ${TYPE[e.type][1]}">${esc(TYPE[e.type][0])}</span> <span class="tag honey">${waitTxt(e.wait)} wait</span><h2 id="provH" tabindex="-1" style="margin-top:12px">Contact ${esc(e.name)}</h2><button type="button" class="linkbtn" id="unpick" style="margin:-4px 0 8px">Choose a different evaluator</button>
