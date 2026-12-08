@@ -420,7 +420,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 /* dotted-arrow accent, reused across pages */
 .accent{position:absolute;pointer-events:none;width:72px;height:96px}
 .rec{position:relative}
-.a-rec{top:-20px;right:24px;transform:scaleX(-1) rotate(8deg)}
+.a-rec{top:-20px;right:24px;transform:scaleX(-1) rotate(8deg)}.rec .rec-title{padding-right:72px}
 .plan-head>div:first-child{position:relative}
 .ev-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s8) var(--s12);align-items:center}
 .priv{margin-top:var(--s3);font-size:14px;color:var(--muted)}
@@ -439,13 +439,13 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .close-body{position:relative}
 .close-body h2{font-size:clamp(26px,3vw,36px);margin-bottom:var(--s2)}
 .close-body p{color:var(--muted);margin:0 0 var(--s10)}
-.a-close{left:clamp(200px,24vw,320px);bottom:20px;transform:rotate(-24deg)}
+.close-cta{position:relative;display:inline-block}.a-close{left:calc(100% + 8px);top:-14px;transform:rotate(-24deg)}
 @media(max-width:900px){
   .guide-head,.close2{grid-template-columns:1fr}
   .guide-photo{max-width:420px}.close-photo img{max-width:320px}
   .ev-head{grid-template-columns:1fr}.ev-photo{max-width:400px}.a-ev{display:none}
 }
-@media(max-width:560px){.ev-photo,.guide-photo{display:none}.opts.three .opt{padding:var(--s3);gap:var(--s2);white-space:nowrap}.step-body .row>.btn{flex:1 1 100%}.accent{width:52px;height:70px}.a-rec{right:8px;top:-16px}.a-guide{left:auto;right:-8px;bottom:-24px}.a-close{left:auto;right:8px;bottom:56px}}
+@media(max-width:560px){.ev-photo,.guide-photo{display:none}.opts.three .opt{padding:var(--s3);gap:var(--s2);white-space:nowrap}.step-body .row>.btn{flex:1 1 100%}.accent{width:52px;height:70px}.a-rec{right:8px;top:-16px}.a-guide{left:auto;right:-8px;bottom:-24px}.a-close{display:none}}
 /* plan as steps */
 .stepper{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s8)}
 .step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);max-width:none}
@@ -827,8 +827,7 @@ function vHome(){
     </div></section>
    <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A parent and daughter under a blanket, smiling as they read a book together." loading="lazy"></div>
     <div class="close-body"><h2 id="closeH">${hasPlan()?'Your plan is ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
-    ${accent('a-close')}
-    ${hasPlan()?`<a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}</div></section>`;
+    <div class="close-cta">${hasPlan()?`<a class="btn big" href="#plan">Open my plan ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}${accent('a-close')}</div></div></section>`;
   const ts=$('#toStart');if(ts)ts.onclick=()=>{const q=$('#startq');q.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=q.querySelector('.sqbtn');if(b)b.focus({preventScroll:true})};
   app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{S.age=b.dataset.age;if(S.draft)S.draft.age=S.age;save();startAt='concern';location.hash='plan'});
 }
