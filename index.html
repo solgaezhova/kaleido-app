@@ -215,7 +215,7 @@ footer p{margin:0}
 .bars li:first-child .bt i{background:var(--c1)}
 .src2{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0;max-width:none}
 /* what you get: show the real parts */
-.gets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s8)}
+.gets-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}.gets-grid .get{display:block;padding:var(--s6);grid-row:auto}.gets-grid .get h3{margin:var(--s2) 0 var(--s2);font:500 19px/1.3 var(--font-display);color:var(--ink)}.gets-grid .get p{margin:0;color:var(--muted)}@media(max-width:1000px){.gets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .get{margin:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .get figcaption{order:-1;font-size:16px;color:var(--muted);padding:var(--s5) var(--s6) var(--s6);border-bottom:1px solid var(--line)}
 .get figcaption b{display:block;font:500 19px/1.3 var(--font-display);color:var(--ink);margin-bottom:var(--s1)}
@@ -234,6 +234,7 @@ footer p{margin:0}
 .mini-fade::after{content:"";position:absolute;inset:auto 0 0 0;height:48px;background:linear-gradient(transparent,var(--surface-2))}
 .mini-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s3);font-size:13px}
 .mini-row+.mini-row{margin-top:var(--s2)}
+.mini-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.mini-steps li{display:flex;gap:var(--s3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:6px var(--s3);font-size:13px;color:var(--ink)}.mini-steps li>span:last-child{display:flex;flex-direction:column;line-height:1.3}.mini-steps em{font-style:normal;font-size:12px;color:var(--muted)}.ms-mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--btn-line);font-size:12px;font-weight:600;color:var(--deep)}.ms-mk svg{width:12px;height:12px}.ms-done .ms-mk{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}.ms-cur{border-color:var(--btn-line)!important}.ms-cur .ms-mk{border-color:var(--btn);border-width:3px}
 .mini-row b{font-weight:500;color:var(--ink)}
 .mini-row span{color:var(--muted)}
 .mini-row .bt{grid-column:1/-1;height:6px;border-radius:var(--r-pill);background:var(--soft);overflow:hidden}
@@ -539,6 +540,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .hint,.note,.fnote,.src2,.ans-label,.ai,.ai span,.eyebrow,.kicker,.step-label span,.fb-title,.linkbtn,.costnote,.opt small,label small,a small,small,
   dd,td,th,th span,li,li span,.chip,.flinks a,.alt p,.here span,.card p,.rec p,nav a,nav a span{font-size:16px!important}
   .tag{font-size:15px!important;font-weight:600}
+  .mini-steps li,.mini-steps li span{font-size:14px!important}.mini-steps em{font-size:12px!important}.mini-steps .ms-mk{font-size:12px!important}
   .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
   .answers>div{padding:var(--s2) var(--s3)}
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
@@ -818,12 +820,10 @@ function vHome(){
     <p class="founder"><span class="mk" aria-hidden="true"></span>Kaleido was created by a mom whose teenager has had difficulties with reading and focus. She went through this search herself and made Kaleido free for every family.</p></section>
    <section class="home-sec" aria-labelledby="getsH"><h2 id="getsH" class="sec-h">What you’ll get</h2>
     <div class="gets-grid">
-     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-card"><span class="mini-eye">Your recommended route</span><span class="mini-title">Ask your pediatrician for a referral</span><span class="mini-why"><i></i>Your insurance needs a referral first</span><span class="mini-why"><i></i>Ask about ADHD screening at the visit</span></div></div>
-      <figcaption><span class="gnum">1</span><b>One recommended route, with reasons</b>Based on your child’s age, the school’s response and your insurance. Never a diagnosis.</figcaption></figure>
-     <figure class="get"><div class="mini mini-fade" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-letter"><span>Dear <span class="ph">[Principal’s name]</span>,</span><span>&nbsp;</span><span>I am writing to request a full evaluation for my child, <span class="ph">[name]</span>, in grade <span class="ph">[grade]</span>. I am concerned about reading and spelling…</span></div></div>
-      <figcaption><span class="gnum">2</span><b>Words you can use</b>A school letter, questions for your pediatrician and a short call script.</figcaption></figure>
-     <figure class="get"><div class="mini" aria-hidden="true"><span class="ex-tag">Example</span><div class="mini-row"><b>Riverside Pediatric Neuropsychology</b><span>~5 mo</span><span class="bt"><i style="--v:40%"></i></span></div><div class="mini-row"><b>Lakeside Children’s Hospital</b><span>~7 mo</span><span class="bt"><i style="--v:58%"></i></span></div><div class="mini-row"><b>Summit Children’s Hospital</b><span>~9 mo</span><span class="bt"><i style="--v:75%"></i></span></div></div>
-      <figcaption><span class="gnum">3</span><b>Evaluators side by side</b>Wait, cost, insurance and whether they assess both reading and attention.</figcaption></figure>
+     <div class="get"><span class="gnum">1</span><h3>One recommended route, with reasons</h3><p>Based on your child’s age, the school’s response and your insurance. Never a diagnosis.</p></div>
+     <div class="get"><span class="gnum">2</span><h3>Your next steps, in order</h3><p>Clear steps you can mark as you go, with what to expect after each one.</p></div>
+     <div class="get"><span class="gnum">3</span><h3>Words you can use</h3><p>A school request letter, a call script for evaluators and questions for your pediatrician.</p></div>
+     <div class="get"><span class="gnum">4</span><h3>Evaluators side by side</h3><p>Wait, cost, insurance and whether they assess both reading and attention.</p></div>
     </div></section>
    <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A parent and daughter under a blanket, smiling as they read a book together." loading="lazy"></div>
     <div class="close-body"><h2 id="closeH">${hasPlan()?'Your next steps are ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
