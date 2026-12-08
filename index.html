@@ -686,8 +686,7 @@ const doneTag=(k,txt)=>`<span class="tag green">${ICON.check}${txt}${S.at[k]?' '
 const nextUp=k=>{const n=rec().steps.find(([x])=>x!==k&&!S.done[x]);return n?`<p class="next-up"><button type="button" class="more" data-jump="${n[0]}">Next: ${esc(CHK[n[1]]||n[1])} ${ICON.arrow}</button></p>`:''};
 const markDone=k=>{S.done[k]=!S.done[k];if(S.done[k])S.at[k]=todayISO();else delete S.at[k]};
 function followUpText(){
-  const sent=S.at.letter?new Date(S.at.letter+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'[date you sent it]';
-  return `${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}\n\nDear [Principal’s name],\n\nOn ${sent}, I wrote to request a full evaluation for my child, [Child’s name], in grade [grade]. I haven’t received a reply yet. Could you let me know the next step, and when I can expect the consent form?\n\nThank you,\n[Your name]\n[Phone or email]`;
+  return `[Date]\n\nDear [Principal’s name],\n\nOn [date you sent your first letter], I wrote to request a full evaluation for my child, [Child’s name], in grade [grade]. I haven’t received a reply yet. Could you let me know the next step, and when I can expect the consent form?\n\nThank you,\n[Your name]\n[Phone or email]`;
 }
 function letterDone(){
   return `<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2>${doneTag('letter','Sent')}</div>
@@ -696,7 +695,6 @@ function letterDone(){
     <li>Once you sign consent, federal law gives the school 60 days to finish the evaluation, unless your state sets its own timeline. Note the date you sign.</li>
     <li>Keep a dated copy of your letter and any replies.</li></ul></div>
    <details class="alt"><summary>No reply after 2 weeks? Send a follow-up</summary><pre class="letter" id="fuLetter"></pre><button class="btn ghost" type="button" id="copyFu">${ICON.copy}Copy follow-up</button></details>
-   <details class="alt"><summary>The letter you sent</summary><div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div><button class="btn ghost" type="button" id="copyL">${ICON.copy}Copy letter</button></details>
    ${nextUp('letter')}
    <div class="row" style="margin-top:var(--s4)"><button class="btn ghost" type="button" id="sentL" aria-pressed="true">${ICON.check}Sent (undo)</button></div></section>`;
 }
@@ -876,9 +874,9 @@ function vPlan(focusSel){
     ${PRIV}</section>
    ${RES}</aside></div>`;
   if(r.alt){const A=$('#altLetter');A.textContent=letterText(r.alt);$('#copyAlt').onclick=()=>copy(A.textContent,'Letter copied')}
-  if(r.letter){const L=$('#letter'),upd=()=>L.textContent=letterText(r.letter);upd();
-    $('#copyL').onclick=()=>copy(L.textContent,'Letter copied');
-    $('#sentL').onclick=()=>{markDone('letter');save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};}
+  if(r.letter&&$('#letter')){const L=$('#letter'),upd=()=>L.textContent=letterText(r.letter);upd();
+    $('#copyL').onclick=()=>copy(L.textContent,'Letter copied');}
+  const sl=$('#sentL');if(sl)sl.onclick=()=>{markDone('letter');save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};
   $('#editQ').onclick=()=>{editFrom='plan';location.hash='edit'};
   app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#step-'+b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const f=t.querySelector('h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}});
   const cd=$('#callDone');if(cd)cd.onclick=()=>{markDone('call');save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
