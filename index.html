@@ -688,7 +688,7 @@ function rec(){
   return r;
 }
 const doneTag=(k,txt)=>`<span class="tag green">${ICON.check}${txt}${S.at[k]?' '+fmtD(S.at[k]):''}</span>`;
-const nextUp=k=>{const n=rec().steps.find(([x])=>x!==k&&!S.done[x]);return n?`<p class="next-up"><button type="button" class="more" data-jump="${n[0]}">Next: ${esc(CHK[n[1]]||n[1])} ${ICON.arrow}</button></p>`:''};
+const nextUp=k=>{const st=rec().steps,ci=st.findIndex(([x])=>!S.done[x]),n=ci>0&&st[ci-1][0]===k?st[ci]:null;return n?`<p class="next-up"><button type="button" class="more" data-jump="${n[0]}">Next: ${esc(CHK[n[1]]||n[1])} ${ICON.arrow}</button></p>`:''};
 const OPEN=new Set();
 const markDone=k=>{S.done[k]=!S.done[k];if(S.done[k]){S.at[k]=todayISO();OPEN.add(k)}else{delete S.at[k];OPEN.delete(k)}};
 const fold=(k,line,inner)=>`${line?`<p class="done-line">${line}</p>`:''}<details class="done-more" data-k="${k}"${OPEN.has(k)?' open':''}><summary><span class="sm-closed">Show details</span><span class="sm-open">Hide details</span></summary>${inner}</details>`;
@@ -701,9 +701,9 @@ function letterDone(){
     <li>The school usually replies with a meeting or a consent form to sign.</li>
     <li>Once you sign consent, federal law gives the school 60 days to finish the evaluation, unless your state sets its own timeline. Note the date you sign.</li>
     <li>Keep a dated copy of your letter and any replies.</li></ul></div>
-   <details class="alt"><summary>No reply after 2 weeks? Send a follow-up</summary><pre class="letter" id="fuLetter"></pre><button class="btn ghost" type="button" id="copyFu">${ICON.copy}Copy follow-up</button></details>
-   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="sentL" aria-label="Undo: mark the letter as not sent">Undo</button></p>`)}
-   ${nextUp('letter')}</section>`;
+   <details class="alt"><summary>No reply after 2 weeks? Send a follow-up</summary><pre class="letter" id="fuLetter"></pre><button class="btn ghost" type="button" id="copyFu">${ICON.copy}Copy follow-up</button></details>`)}
+   ${nextUp('letter')}
+   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="sentL" aria-label="Undo: mark the letter as not sent">Undo</button></p></section>`;
 }
 function callDone(label,e){
   const opt=label.startsWith('Optional'), steps=rec().steps.map(([k])=>k);
@@ -713,8 +713,9 @@ function callDone(label,e){
     <li>Waits are long, so many parents join a second list. Joining doesn’t commit you.</li>
     ${steps.includes('doctor')&&!S.done.doctor?'<li>This is a good time for the pediatrician visit.</li>':''}
     <li>Collect report cards and teacher notes to bring to the evaluation.</li></ul></div>
-   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div><p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="callDone" aria-label="Undo: mark this step as not done">Undo</button></p>`)}
-   ${nextUp('call')}</section>`;
+   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div>`)}
+   ${nextUp('call')}
+   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="callDone" aria-label="Undo: mark this step as not done">Undo</button></p></section>`;
 }
 function docNext(){
   if(S.docOut==='referral')return `<p class="out-msg"><b>Next:</b> call the evaluator on your referral. Ask about the wait and the cancellation list.</p>`;
@@ -920,9 +921,9 @@ function doctorCard(){
   if(S.done.doctor)return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Pediatrician visit</h2>${doneTag('doctor','Done')}</div>
    ${(inner=>S.docOut?fold('doctor','Outcome: <b>'+({referral:'We got a referral',wait:'We were told to wait',other:'Something else was found'})[S.docOut]+'</b>',inner):inner)(`<fieldset class="outcome-q"><legend>How did it go?</legend><div class="chips">${[['referral','We got a referral'],['wait','We were told to wait'],['other','Something else was found']].map(([v,l])=>`<button type="button" class="chip" data-docout="${v}" aria-pressed="${S.docOut===v}">${S.docOut===v?ICON.check:''}${l}</button>`).join('')}</div></fieldset>
    ${docNext()}
-   <details class="alt"><summary>Visit prep and notes</summary>${prep}</details>
-   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p>`)}
-   ${nextUp('doctor')}</section>`;
+   <details class="alt"><summary>Visit prep and notes</summary>${prep}</details>`)}
+   ${nextUp('doctor')}
+   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
    ${prep}
    <div class="row" style="align-items:center"><button class="btn ghost" type="button" id="docDone" aria-pressed="${!!S.done.doctor}">${S.done.doctor?ICON.check+'Done (undo)':'We’ve had the visit'}</button><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></section>`;
