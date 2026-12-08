@@ -455,6 +455,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .step.is-current .step-mark{border-width:3px;border-color:var(--btn);font-weight:700}
 .step.is-done .step-mark{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}.step.is-done:not(:last-child)::before{background:var(--btn)}
 .step.is-done .card{border-left:4px solid var(--btn)}
+.done-line{margin:var(--s2) 0 0;color:var(--muted)}.done-line b{color:var(--ink)}.done-more{margin-top:var(--s2)}.done-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-weight:600;color:var(--accent)}.done-more>summary::-webkit-details-marker{display:none}.done-more>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}.done-more[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}.done-more[open]>summary .sm-closed,.done-more:not([open])>summary .sm-open{display:none}
 .undo-row{margin:var(--s4) 0 0;font-size:15px;color:var(--muted)}.undo-row .linkbtn{min-height:44px;padding:0 var(--s1);font-size:inherit}
 .steps-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s4);margin:var(--s6) 0 var(--s4)}.steps-top .steps-h{margin:0}.steps-prog{display:flex;align-items:center;gap:var(--s3);font-size:15px;color:var(--muted)}.steps-prog .bar{width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.steps-prog .bar i{display:block;height:100%;background:var(--btn);border-radius:4px}
 .schlist{margin:var(--s4) 0 var(--s5);padding-left:var(--s5);display:grid;gap:var(--s3);line-height:1.55}
@@ -688,31 +689,32 @@ function rec(){
 }
 const doneTag=(k,txt)=>`<span class="tag green">${ICON.check}${txt}${S.at[k]?' '+fmtD(S.at[k]):''}</span>`;
 const nextUp=k=>{const n=rec().steps.find(([x])=>x!==k&&!S.done[x]);return n?`<p class="next-up"><button type="button" class="more" data-jump="${n[0]}">Next: ${esc(CHK[n[1]]||n[1])} ${ICON.arrow}</button></p>`:''};
-const markDone=k=>{S.done[k]=!S.done[k];if(S.done[k])S.at[k]=todayISO();else delete S.at[k]};
+const OPEN=new Set();
+const markDone=k=>{S.done[k]=!S.done[k];if(S.done[k]){S.at[k]=todayISO();OPEN.add(k)}else{delete S.at[k];OPEN.delete(k)}};
+const fold=(k,line,inner)=>`${line?`<p class="done-line">${line}</p>`:''}<details class="done-more" data-k="${k}"${OPEN.has(k)?' open':''}><summary><span class="sm-closed">Show details</span><span class="sm-open">Hide details</span></summary>${inner}</details>`;
 function followUpText(){
   return `[Date]\n\nDear [Principal’s name],\n\nOn [date you sent your first letter], I wrote to request a full evaluation for my child, [Child’s name], in grade [grade]. I haven’t received a reply yet. Could you let me know the next step, and when I can expect the consent form?\n\nThank you,\n[Your name]\n[Phone or email]`;
 }
 function letterDone(){
   return `<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2>${doneTag('letter','Sent')}</div>
-   <div class="after"><h3>What happens next</h3><ul>
+   ${fold('letter','Next, the school should reply with a meeting or a consent form.',`<div class="after"><h3>What happens next</h3><ul>
     <li>The school usually replies with a meeting or a consent form to sign.</li>
     <li>Once you sign consent, federal law gives the school 60 days to finish the evaluation, unless your state sets its own timeline. Note the date you sign.</li>
     <li>Keep a dated copy of your letter and any replies.</li></ul></div>
    <details class="alt"><summary>No reply after 2 weeks? Send a follow-up</summary><pre class="letter" id="fuLetter"></pre><button class="btn ghost" type="button" id="copyFu">${ICON.copy}Copy follow-up</button></details>
-   ${nextUp('letter')}
-   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="sentL" aria-label="Undo: mark the letter as not sent">Undo</button></p></section>`;
+   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="sentL" aria-label="Undo: mark the letter as not sent">Undo</button></p>`)}
+   ${nextUp('letter')}</section>`;
 }
 function callDone(label,e){
   const opt=label.startsWith('Optional'), steps=rec().steps.map(([k])=>k);
   return `<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2>${doneTag('call',opt?'Lined up':'On a waitlist')}</div>
-   <p style="margin:8px 0 0">${e?`With <b>${esc(e.name)}</b>${S.status[e.id]?' · '+esc(statusLabel(e.id)):''}`:opt?'You’ve lined up an evaluator.':'You’ve joined a waitlist.'}</p>
-   <div class="after"><h3>While you wait</h3><ul>
+   ${fold('call',e?`With <b>${esc(e.name)}</b>${S.status[e.id]?' · '+esc(statusLabel(e.id)):''}`:opt?'You’ve lined up an evaluator.':'You’ve joined a waitlist.',`<div class="after"><h3>While you wait</h3><ul>
     <li>Ask to be on the cancellation list. Earlier openings come up.</li>
     <li>Waits are long, so many parents join a second list. Joining doesn’t commit you.</li>
     ${steps.includes('doctor')&&!S.done.doctor?'<li>This is a good time for the pediatrician visit.</li>':''}
     <li>Collect report cards and teacher notes to bring to the evaluation.</li></ul></div>
-   ${nextUp('call')}
-   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div><p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="callDone" aria-label="Undo: mark this step as not done">Undo</button></p></section>`;
+   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a></div><p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="callDone" aria-label="Undo: mark this step as not done">Undo</button></p>`)}
+   ${nextUp('call')}</section>`;
 }
 function docNext(){
   if(S.docOut==='referral')return `<p class="out-msg"><b>Next:</b> call the evaluator on your referral. Ask about the wait and the cancellation list.</p>`;
@@ -887,6 +889,7 @@ function vPlan(focusSel){
   const cd=$('#callDone');if(cd)cd.onclick=()=>{markDone('call');save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
   const sd=$('#schDone');if(sd)sd.onclick=()=>{markDone('school');save();vPlan('#schDone');toast(S.done.school?'Marked as done':'Marked as not done')};
   const dd=$('#docDone');if(dd)dd.onclick=()=>{markDone('doctor');save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
+  app.querySelectorAll('details.done-more').forEach(d=>d.ontoggle=()=>d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k));
   const fu=$('#fuLetter');if(fu){fu.textContent=followUpText();$('#copyFu').onclick=()=>copy(fu.textContent,'Follow-up copied')}
   app.querySelectorAll('[data-docout]').forEach(b=>b.onclick=()=>{S.docOut=S.docOut===b.dataset.docout?null:b.dataset.docout;save();vPlan(`[data-docout="${b.dataset.docout}"]`)});
   const rc=$('#resetConfirm');
@@ -898,11 +901,11 @@ function vPlan(focusSel){
 }
 function schoolCard(){
   return `<section class="card" aria-labelledby="schH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="schH" style="margin:0">While the school evaluates</h2>${S.done.school?doneTag('school','Done'):'<span class="tag honey">In progress</span>'}</div>
-   <ul class="schlist">
+   ${(inner=>S.done.school?fold('school','You’ve had the results meeting.',inner):inner)(`<ul class="schlist">
     <li><b>Know the deadline.</b> Once you sign consent, the school has 60 days to finish, unless your state sets its own timeline. Note the date you signed.</li>
     <li><b>Check what’s being tested.</b> Ask that ${esc(concernText())} are all assessed.</li>
     <li><b>Get the report first.</b> Ask for a written copy before the meeting to discuss results.</li>
-    <li><b>If you disagree with the results,</b> you can ask for an independent evaluation at the school’s expense.</li></ul>
+    <li><b>If you disagree with the results,</b> you can ask for an independent evaluation at the school’s expense.</li></ul>`)}
    ${S.done.school?`<p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="schDone" aria-label="Undo: mark this step as not done">Undo</button></p>`:'<div class="row"><button class="btn ghost" type="button" id="schDone">We’ve had the results meeting</button></div>'}</section>`;
 }
 function doctorCard(){
@@ -915,11 +918,11 @@ function doctorCard(){
     <div><h3>If you’re told to wait</h3><ul><li>Ask them to note your concern in your child’s chart.</li><li>Ask what would change their advice, and when to check back.</li>${S.school==='skip'?'<li>If you change your mind, a school evaluation is free.</li>':'<li>You can still ask the school for a free evaluation at the same time.</li>'}</ul></div></div>
    <div class="copybox"><div><b>Notes for the visit</b><p class="hint" style="margin:2px 0 0">Copies your child’s age, your main concern, where things stand with the school and the questions above, ready to paste into a phone note or a patient-portal message.</p></div><button class="btn quiet" type="button" id="copyV">${ICON.copy}Copy notes</button></div>`;
   if(S.done.doctor)return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Pediatrician visit</h2>${doneTag('doctor','Done')}</div>
-   <fieldset class="outcome-q"><legend>How did it go?</legend><div class="chips">${[['referral','We got a referral'],['wait','We were told to wait'],['other','Something else was found']].map(([v,l])=>`<button type="button" class="chip" data-docout="${v}" aria-pressed="${S.docOut===v}">${S.docOut===v?ICON.check:''}${l}</button>`).join('')}</div></fieldset>
+   ${(inner=>S.docOut?fold('doctor','Outcome: <b>'+({referral:'We got a referral',wait:'We were told to wait',other:'Something else was found'})[S.docOut]+'</b>',inner):inner)(`<fieldset class="outcome-q"><legend>How did it go?</legend><div class="chips">${[['referral','We got a referral'],['wait','We were told to wait'],['other','Something else was found']].map(([v,l])=>`<button type="button" class="chip" data-docout="${v}" aria-pressed="${S.docOut===v}">${S.docOut===v?ICON.check:''}${l}</button>`).join('')}</div></fieldset>
    ${docNext()}
    <details class="alt"><summary>Visit prep and notes</summary>${prep}</details>
-   ${nextUp('doctor')}
-   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
+   <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p>`)}
+   ${nextUp('doctor')}</section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
    ${prep}
    <div class="row" style="align-items:center"><button class="btn ghost" type="button" id="docDone" aria-pressed="${!!S.done.doctor}">${S.done.doctor?ICON.check+'Done (undo)':'We’ve had the visit'}</button><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></section>`;
@@ -1013,9 +1016,9 @@ function vEvaluators(focusSel){
   const w=$('#widen');if(w)w.onclick=()=>{S.f={net:false,match:false,tele:false,age:false};save();vEvaluators('#evH')};
   const m=$('#more');if(m)m.onclick=()=>{S.all=!S.all;save();vEvaluators('#more')};
   $('#editEv').onclick=()=>{editFrom='evaluators'};
-  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call)S.at.call=S.at.call||todayISO();else delete S.at.call;save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
+  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call')}else delete S.at.call;save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
     $('#unpick').onclick=()=>{const id=e.id;S.pick=null;save();vEvaluators(`[data-pick="${id}"]`);const b=$(`[data-pick="${id}"]`);if(b)b.scrollIntoView({block:'center'})};
-    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call)S.at.call=S.at.call||todayISO();else delete S.at.call;save();vEvaluators('[name=outcome]');toast('Answer cleared')};
+    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call){S.at.call=S.at.call||todayISO();OPEN.add('call')}else delete S.at.call;save();vEvaluators('[name=outcome]');toast('Answer cleared')};
     const nx=$('#nextEv');if(nx)nx.onclick=()=>{const i=list.findIndex(x=>x.id===e.id),n=list[i+1]||list[0];S.pick=n.id;save();vEvaluators('#provH')}}
   if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
 }
