@@ -502,7 +502,8 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .step:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:calc(-1 * var(--s8));width:2px;background:var(--line)}
 .step.is-done:not(:last-child)::before{background:var(--btn-line)}
 .step-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 17px var(--font-display);background:var(--surface);border:2px solid var(--btn-line);color:var(--deep);position:relative;z-index:1}
-.step.is-current .step-mark{border-width:3px;border-color:var(--c3);color:light-dark(#9A5226,#F0C3A3);font-weight:700}
+.step:not(.is-done) .step-mark{border-color:var(--c3);color:light-dark(#9A5226,#F0C3A3)}
+.step.is-current .step-mark{border-width:3px;font-weight:700}
 .step.is-done .step-mark{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}.step.is-done:not(:last-child)::before{background:var(--btn)}
 .step.is-done .card{border-left:4px solid var(--btn)}
 .step.is-current .card{border-left:4px solid var(--c3)}
@@ -539,7 +540,8 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .pm{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--btn-line);font:500 13px var(--font-body);color:var(--deep)}
 .prog.done .pm{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}
 .prog.done .pm svg{width:14px;height:14px}
-.prog.cur .pm{border-color:var(--c3);color:light-dark(#9A5226,#F0C3A3);font-weight:700}
+.prog:not(.done) .pm{border-color:var(--c3);color:light-dark(#9A5226,#F0C3A3)}
+.prog.cur .pm{font-weight:700}
 .prog.done>span:last-child{color:var(--muted)}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-ink);padding:var(--s3) var(--s5);border-radius:var(--r-pill);font-size:15px;opacity:0;transition:opacity var(--t-base) var(--ease-out);pointer-events:none;z-index:40}
