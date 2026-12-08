@@ -345,6 +345,31 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .vs>div:nth-child(2){border-top-color:var(--c2)}.vs>div:nth-child(3){border-top-color:var(--c3)}
 .vs h3{margin-bottom:var(--s3)}
 .vs ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2);font-size:15px}
+.gnav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s8);padding:var(--s4);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg)}
+.gnav-l{font-size:15px;font-weight:600;color:var(--label);margin-right:var(--s1)}
+.gnav a{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1.5px solid var(--btn);border-radius:999px;background:var(--surface);color:var(--deep);text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background-color var(--t-fast) var(--ease-out)}
+.gnav a:hover{background:var(--soft)}.gnav a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.gsec{scroll-margin-top:84px}
+#g-adhd,#g-dyslexia,#g-helps,.asklist{font-size:16px}
+.worry .gsec>p:first-of-type{font-size:16px}
+.worry{display:grid;grid-template-columns:1fr;gap:var(--s6);margin:0 0 var(--s12)}
+.wcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:var(--s2) var(--s8);align-items:start}
+.wcols .flag{margin-top:var(--s5)}
+.worry .gsec>p:first-of-type{max-width:68ch;margin:0}
+.worry>.gsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px)}
+.worry h2{font-size:clamp(21px,2.2vw,26px)}
+.gsec h3{font-size:17px;margin:var(--s5) 0 var(--s2)}
+.gsec ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+.flag{margin:var(--s5) 0 0;padding:var(--s4);border-radius:var(--r-md);background:light-dark(#FBEFE5,#3A2B22);border-left:4px solid var(--c3)}
+.flag h3{margin-top:0}
+.gnote{margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:light-dark(#F0F7F3,#1C332A);font-size:15px;color:var(--ink)}
+.src{margin:var(--s3) 0 0;font-size:14px;color:var(--muted)}
+.src a{color:var(--accent)}
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s4)}
+.helps>div{border-top:2px solid var(--c1);padding-top:var(--s4)}
+.helps>div:nth-child(2){border-top-color:var(--c2)}.helps>div:nth-child(3){border-top-color:var(--c3)}.helps>div:nth-child(4){border-top-color:var(--btn-line)}
+.helps h3{margin:0 0 var(--s2)}.helps p{margin:0;font-size:15px;color:var(--muted)}
+#g-helps{margin:var(--s12) 0 var(--s6)}
 .asklist{border-top:1px solid var(--line);padding-top:var(--s6);margin:var(--s12) 0 var(--s6)}
 .asklist ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
 
@@ -435,7 +460,10 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .ev-photo{margin:0;position:relative}
 .ev-photo img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;border-radius:var(--s24) var(--s4) var(--s24) var(--s4)}
 .a-ev{left:-56px;top:-20px;transform:scaleX(-1) rotate(-8deg)}
-.guide-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s8) var(--s12);align-items:center}
+.guide-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s6) var(--s12);align-items:center}
+.guide-head h1{font-size:clamp(30px,3.2vw,40px)}
+.guide-head .lead{margin-bottom:0}
+.guide-head .guide-photo img{aspect-ratio:16/7}
 .guide-photo{margin:0;position:relative}
 .guide-photo img{display:block;width:100%;height:auto;aspect-ratio:12/7;object-fit:cover;object-position:50% 50%;border-radius:var(--s24) var(--s4) var(--s24) var(--s4)}
 .a-guide{left:-56px;bottom:-12px;transform:scaleX(-1) rotate(-12deg)}
@@ -554,13 +582,17 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
-  .hint,.note,.fnote,.src2,.checked,.letter-note,.bestif,.ev-kind,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
+  .gnav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--s4)) var(--s6);padding:var(--s3) var(--s4);border-radius:0;border-left:0;border-right:0;scrollbar-width:none}.gnav-l{flex:none;font-size:14px!important}.gnav a{flex:none;font-size:15px!important;min-height:40px;padding:0 var(--s3)}
+  .worry>.gsec{padding:var(--s4)}
+  .gnote,.src,.helps p,.hint,.note,.fnote,.src2,.checked,.letter-note,.bestif,.ev-kind,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
   .cmp-wrap{border:0;border-radius:0;overflow:visible}
   .cmp tbody{display:grid;gap:var(--s4)}
   .cmp tbody tr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
   .cmp tbody tr.fit{background:var(--soft);border-color:var(--btn-line)}
   .cmp tbody th{border-top:0}
 }
+/* list items: tighter lines inside one bullet, space kept between bullets */
+li{line-height:1.45!important}
 /* ---------- Steps page on a phone: denser (Week 2 rework) ---------- */
 @media(max-width:560px){
   #app h1{font-size:28px}
@@ -885,7 +917,7 @@ function questionsForm(d=S){
    <fieldset id="fs-age" aria-describedby="err-age"><legend><span class="q">1</span>How old is your child?</legend><div class="opts three">${AGES.map(([v,l])=>radio('age',v,l,'',d.age===v)).join('')}</div><p class="err qerr" id="err-age"></p></fieldset>
    <fieldset id="fs-concern" aria-describedby="err-concern"><legend><span class="q">2</span>What worries you most?</legend><div class="opts">${CONCERNS.map(([v,l])=>radio('concern',v,l,'',d.concern===v)).join('')}</div><p class="err qerr" id="err-concern"></p></fieldset>
    <fieldset id="fs-school" aria-describedby="err-school"><legend><span class="q">3</span>Has the school been asked to evaluate?</legend><div class="opts two">${SCHOOL.map(([v,l,s])=>radio('school',v,l,s,d.school===v)).join('')}</div><p class="err qerr" id="err-school"></p></fieldset>
-   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,d.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">Compare evaluation types</a></p></fieldset>
+   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,d.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide/types">Compare evaluation types</a></p></fieldset>
    <div class="row ins-row" style="margin-bottom:28px;gap:20px">
     <div class="field"><label class="qlabel" for="ins"><span class="q">5</span>Insurance company</label><select id="ins" aria-describedby="insHint err-ins" aria-invalid="false"><option value=""${d.ins?'':' selected'}>Choose one</option>${CARRIERS.map(i=>`<option${i===d.ins?' selected':''}>${esc(i)}</option>`).join('')}</select><span class="hint" id="insHint">Used only to match evaluators. Not sure? Pick “Not sure”.</span><span class="err" id="err-ins"></span></div>
     <div class="field" id="planField"${hasPlanType(d.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(d.ins,d.plan)}</select><span class="hint" id="planHint">${planHint(d.ins)}</span></div>
@@ -917,7 +949,7 @@ function vPlan(focusSel){
     <p class="eyebrow">Your recommended route</p><h2 id="recTitle" class="rec-title">${esc(r.title)}</h2>
     <p style="margin:0;color:var(--muted);font-size:17px;max-width:60ch">${esc(r.comfort)}</p>
     <ul class="reasons2">${r.reasons.map(([b,t],i)=>`<li><span class="mk m${i%3+1}" aria-hidden="true"></span><div><b>${esc(/[.?!]$/.test(b)?b:b+'.')}</b> ${esc(t)}</div></li>`).join('')}</ul>
-    <p style="margin:-8px 0 12px"><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></p>
+    <p style="margin:-8px 0 12px"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></p>
     ${r.alt?`<details class="alt"><summary>Also free: ${r.alt==='again'?'ask the school again, in writing':'ask the school for an evaluation'}</summary><p>${r.alt==='again'?'You were told to wait, but you can ask again in writing. If the school says no, it must explain why in writing. This can run alongside a private evaluation.':'Public schools evaluate for free, and you can ask while you wait for a private appointment. Once you sign consent, federal law gives the school 60 days, unless your state sets its own timeline.'}</p><pre class="letter" id="altLetter"></pre><button class="btn ghost" type="button" id="copyAlt">${ICON.copy}Copy letter</button></details>`:''}
     <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
    </section>
@@ -983,7 +1015,7 @@ function doctorCard(){
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
    ${prep}
-   <div class="row" style="align-items:center"><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
+   <div class="row" style="align-items:center"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
 }
 function visitQs(){
   const q=['Could anything else explain this, such as vision, hearing, sleep or anxiety?'];
@@ -1010,12 +1042,33 @@ function evKind(x){const k=x.tests.length===1?(x.tests[0]==='ADHD'?'adhd':'psyed
 function bestIf(x){const a=x.tests.length===2?'reading and attention are both concerns':x.tests[0]==='ADHD'?'attention is the main concern':'reading or spelling is the main concern';
   const b=x.wait<=6?'you want an appointment soon':x.type==='university'?'a lower fee matters more than speed':x.type==='hospital'&&x.net.length?'you can wait to have insurance cover most of it':x.tele?'you’d like the option of telehealth':'';
   return `${a}${b?' and '+b:''}.`}
+const DOWN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 function vTypes(){
-  chrome('guide','Guide: evaluation types');
+  chrome('guide','Guide');
   const c=hasPlan()?S.concern:null;
-  app.innerHTML=`${back(hasPlan()?'#plan':'#home','Back')}<section class="pagehead guide-head"><div><span class="kicker">${ICON.compass} Guide</span><h1 tabindex="-1">Evaluation types, compared</h1>
-   <p class="lead">Names vary, and many parents aren’t sure which to ask for. Here’s what each one usually covers.${c?' Rows that fit your answers are highlighted.':''}</p></div>
+  app.innerHTML=`${back(hasPlan()?'#plan':'#home','Back')}<section class="pagehead guide-head"><div><span class="kicker">${ICON.compass} Guide</span><h1 tabindex="-1">Attention, reading and evaluations</h1>
+   <p class="lead">What to watch for, which evaluation to ask for, and what an evaluation gives you. Short answers, from public health agencies and Understood.</p></div>
    <figure class="guide-photo"><img src="eval.jpg" width="1000" height="583" alt="A head in profile made of tangled, colourful threads that straighten out into neat lines." loading="lazy"></figure></section>
+  <nav class="gnav" aria-label="On this page"><a href="#guide/adhd">ADHD: when to worry</a><a href="#guide/dyslexia">Dyslexia: when to worry</a><a href="#guide/types">Evaluation types</a><a href="#guide/helps">How an evaluation helps</a></nav>
+  <div class="worry">
+   <section class="gsec" id="g-adhd" aria-labelledby="adhdH"><h2 id="adhdH">ADHD: when to worry</h2>
+    <p>ADHD is a brain-based condition that makes it hard to focus, sit still or think before acting. It isn’t laziness or a lack of willpower.</p>
+    <div class="wcols"><div><h3>Common signs</h3><ul>
+     <li>Makes careless mistakes, or misses details</li><li>Is easily distracted, and seems not to listen</li><li>Loses or forgets things often</li><li>Has trouble organizing and finishing tasks</li><li>Fidgets, can’t stay seated, or talks a lot</li><li>Interrupts, or has trouble waiting a turn</li></ul><p class="gnote">There’s no single test. Vision, hearing, sleep problems and anxiety can look similar, so doctors check for those too. Children don’t simply grow out of ADHD.</p></div>
+    <div><div class="flag"><h3>Talk to your pediatrician if the signs</h3><ul>
+     <li>have lasted <b>6 months or more</b></li><li>show up in <b>more than one place</b>, such as home and school</li><li>cause real problems with schoolwork, friends or family</li><li>are clearly stronger than in most children the same age</li></ul></div>
+    <p class="src">Sources: <a href="https://www.cdc.gov/adhd/signs-symptoms/index.html" target="_blank" rel="noopener">CDC</a>, <a href="https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know" target="_blank" rel="noopener">NIMH</a>, <a href="https://www.healthychildren.org/English/health-issues/conditions/adhd/Pages/Diagnosing-ADHD-in-Children-Guidelines-Information-for-Parents.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a>, <a href="https://www.understood.org/en/articles/what-is-adhd" target="_blank" rel="noopener">Understood</a></p></div></div></section>
+   <section class="gsec" id="g-dyslexia" aria-labelledby="dysH"><h2 id="dysH">Dyslexia: when to worry</h2>
+    <p>Dyslexia is a common, lifelong difference in how the brain processes language. It affects reading, spelling and writing. It isn’t a vision problem, and it often runs in families.</p>
+    <div class="wcols"><div><h3>Common signs</h3><ul>
+     <li><b>Younger children:</b> trouble with rhymes, learning letter sounds, or saying new words; learned to talk late</li>
+     <li><b>School age:</b> trouble sounding out words, slow reading, poor spelling</li><li>Avoids reading or gives up on longer reading</li><li>Has trouble understanding what was just read</li></ul><p class="gnote">Many children struggle with reading at times, which doesn’t mean a learning disability. Only a full evaluation can confirm dyslexia. Schools may call it a “specific learning disability in reading.”</p></div>
+    <div><div class="flag"><h3>Ask the school or your pediatrician if</h3><ul>
+     <li>your child has <b>several</b> of these signs together</li><li>they <b>don’t go away or improve</b> over time, even with extra help</li><li>reading is falling behind classmates</li><li>a parent or sibling had reading trouble</li></ul></div>
+    <p class="src">Sources: <a href="https://www.nichd.nih.gov/health/topics/learning/conditioninfo/signs" target="_blank" rel="noopener">NICHD</a>, <a href="https://www.nichd.nih.gov/health/topics/reading/conditioninfo/symptoms" target="_blank" rel="noopener">NICHD (reading)</a>, <a href="https://medlineplus.gov/ency/article/001406.htm" target="_blank" rel="noopener">MedlinePlus</a>, <a href="https://www.understood.org/en/articles/what-is-dyslexia" target="_blank" rel="noopener">Understood</a></p></div></div></section>
+  </div>
+  <section class="gsec" id="g-types" aria-labelledby="typesH"><h2 id="typesH" class="sec-h">Evaluation types, compared</h2>
+  <p class="lead" style="margin-top:calc(-1 * var(--s4))">Names vary, and many parents aren’t sure which to ask for. Here’s what each one usually covers.${c?' Rows that fit your answers are highlighted.':''}</p>
   <div class="cmp-wrap"><table class="cmp"><caption class="sr">Five evaluation types compared by who does them, cost, typical wait and when they fit</caption>
    <thead><tr><th scope="col">Type and what it tells you</th><th scope="col">Who does it</th><th scope="col">Cost</th><th scope="col">Typical wait</th><th scope="col">Good when</th></tr></thead>
    <tbody>${TYPES.map(([k,name,who,what,cost,wait,best,fit])=>{const f=c&&fit(c),[cl,wl]=LEVELS[k];return `<tr${f?' class="fit"':''}><th scope="row"><b>${esc(name)}</b><span>${esc(what)}</span></th>
@@ -1025,7 +1078,16 @@ function vTypes(){
     <div><h3>Private practice</h3><ul><li>Can often start sooner</li><li>More choice, and some offer telehealth</li><li>Often out of network, so costs can be higher</li><li>Scope varies, so ask what’s included</li></ul></div>
     <div><h3>University clinic</h3><ul><li>Lower, often sliding-scale fees</li><li>Done by trainees under supervision</li><li>Can take longer to finish</li></ul></div></div></section>
   <div class="asklist"><h2>Whoever you choose, ask</h2><ul><li>What exactly is included in the evaluation?</li><li>Will you assess both reading and attention?</li><li>Will the report include recommendations for school?</li></ul></div>
-  <p class="hint" style="margin:0 0 var(--s8)">General information only. Costs, waits and what’s included vary by provider, insurance and state.</p>
+  <p class="gnote" style="margin:var(--s5) 0 0">General information only. Costs, waits and what’s included vary by provider, insurance and state.</p></section>
+  <section class="gsec" id="g-helps" aria-labelledby="helpsH"><h2 id="helpsH" class="sec-h">How an evaluation helps</h2>
+   <div class="helps">
+    <div><h3>Explains what’s going on</h3><p>It names what’s behind the struggle and rules out other causes, such as vision, hearing, sleep or anxiety.</p></div>
+    <div><h3>Opens the door to treatment</h3><p>For ADHD, a diagnosis leads to treatment options such as behavior therapy and, for many children, medication.</p></div>
+    <div><h3>Unlocks support at school</h3><p>An <b>IEP</b> adds specialized teaching and goals. A <b>504 plan</b> adds changes such as extra time. Both start with an evaluation.</p></div>
+    <div><h3>Shows what helps your child</h3><p>A good report describes strengths as well as challenges, with recommendations for school and home.</p></div></div>
+   <p class="gnote">Public school evaluations are free. Once you sign consent, federal law gives the school 60 days to evaluate, unless your state sets its own timeline.</p>
+   <p class="src">Sources: <a href="https://www.cdc.gov/adhd/diagnosis/index.html" target="_blank" rel="noopener">CDC</a>, <a href="https://www.understood.org/en/articles/what-is-adhd" target="_blank" rel="noopener">Understood</a>, <a href="https://www.understood.org/en/articles/the-difference-between-ieps-and-504-plans" target="_blank" rel="noopener">Understood (IEP and 504)</a>, <a href="https://sites.ed.gov/idea/regs/b/d/300.301" target="_blank" rel="noopener">U.S. Department of Education</a></p></section>
+  <p class="gnote" style="margin:0 0 var(--s8)">This guide is general information, not a diagnosis or medical advice. Talk to your child’s doctor or school about your child.</p>
   <div class="row"><a class="btn big" href="#plan">${hasPlan()?'Back to my next steps':'Show my next steps'} ${ICON.arrow}</a>${hasPlan()?`<a class="btn big ghost" href="#evaluators">Compare evaluators</a>`:''}</div>`;
 }
 function vEvaluators(focusSel){
@@ -1071,7 +1133,7 @@ function vEvaluators(focusSel){
      ${S.status[e.id]==='nofit'?`<p class="hint" style="margin:12px 0 0">That’s common. <button type="button" class="linkbtn" id="nextEv">Contact the next evaluator on the list</button>.</p>`:''}${S.status[e.id]==='callback'?'<p class="hint" style="margin:12px 0 0">If you don’t hear back within a week, it’s fine to call again.</p>':''}${S.status[e.id]?'<button type="button" class="linkbtn" id="clearOut">Clear my answer</button>':''}</fieldset></section>`:''}
   </div>
   <aside class="side plain" aria-label="Your options">${S.school==='skip'?`<div><h2>Keeping it private</h2><p style="margin:0;font-size:15px">A private evaluator generally needs your permission to share results with anyone, including the school.</p></div>`:`<div><h2>Your school district</h2><p style="margin:0;font-size:15px">A school evaluation is free. You’ll find a ready-to-send request letter in your next steps.</p><a class="btn" href="#plan" style="margin-top:14px">Open my next steps</a></div>`}
-   <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></div></aside></div>`;
+   <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></div></aside></div>`;
   const cf=$('#clearF');if(cf)cf.onclick=()=>{Object.keys(S.f).forEach(k=>S.f[k]=false);save();vEvaluators('[data-f]');toast('Filters cleared')};
   $('#sort').value=S.sort;$('#sort').onchange=x=>{S.sort=x.target.value;save();vEvaluators('#sort')};
   app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{const k=c.dataset.f;S.f[k]=!S.f[k];save();vEvaluators(`[data-f="${k}"]`)});
@@ -1112,8 +1174,10 @@ function copy(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()
 const VIEWS={home:vHome,plan:vPlan,evaluators:vEvaluators,guide:vTypes,edit:()=>{editing=hasPlan();vPlan()}};
 let first=true;
 function render(){const v=location.hash.slice(1);if(v==='how'){vHome();const h=$('#how');if(h){h.scrollIntoView();h.querySelector('h2').tabIndex=-1;h.querySelector('h2').focus({preventScroll:true})}return}
-  editing=false;(VIEWS[v]||vHome)();window.scrollTo(0,0);if(!first)depth++;
-  if(!first){const h=app.querySelector('h1');if(h)h.focus({preventScroll:true})}first=false}
+  editing=false;const [base,sub]=v.split('/');(VIEWS[base]||vHome)();window.scrollTo(0,0);if(!first)depth++;
+  const tgt=sub&&document.getElementById('g-'+sub);
+  if(tgt){tgt.scrollIntoView();const h=tgt.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+  else if(!first){const h=app.querySelector('h1');if(h)h.focus({preventScroll:true})}first=false}
 window.addEventListener('hashchange',render);
 render();
 }
