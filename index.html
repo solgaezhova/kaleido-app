@@ -318,6 +318,14 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .letter-note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-left:3px solid var(--line);font-size:15px;color:var(--muted);line-height:1.5}.letter-note p{margin:0 0 var(--s2)}.letter-note p:last-child{margin:0}.letter-note b{color:var(--ink);font-weight:600}
 .ev-kind{margin:2px 0 0;font-size:15px;color:var(--muted)}.bestif{margin:var(--s2) 0 0;font-size:15px;line-height:1.45;color:var(--deep)}.bestif b{font-weight:600}
 .facts dd{line-height:1.3!important}
+.visit-notes{margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}.visit-notes label{font-weight:600;font-size:15px}
+.visit-notes textarea{width:100%;min-height:84px;padding:var(--s3);border:1px solid var(--field);border-radius:var(--r-md);background:var(--surface);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.visit-notes textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.visit-notes .hint{margin:0;font-size:14px}
+.term-w{position:relative;display:inline}
+.term{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--btn);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.term:hover,.term[aria-expanded="true"]{color:var(--deep);text-decoration-style:solid}
+.term:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+.term-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(300px,80vw);padding:var(--s3);border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-size:14px;font-weight:400;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:normal;text-align:left}
 .checked{grid-column:1/-1;grid-row:3;margin:0;font-size:14px;color:var(--muted)}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:var(--s2);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--btn);opacity:.75}
@@ -759,7 +767,8 @@ function rec(){
   if(ik==='None') r.reasons.push(['Cost','School evaluations are free. Many university training clinics offer lower, sliding-scale fees.']);
   if(S.concern==='unsure') r.reasons.unshift(['Not sure yet? That’s okay','Your pediatrician and your child’s teacher can help you decide. You don’t need to be certain to ask.']);
   const L=['letter','Send the school letter'];
-  const D=['doctor','Talk to your pediatrician'];
+  const privOnlyD=S.pref==='private'||S.school==='skip';
+  const D=['doctor',needsReferral()?'Get a referral from your pediatrician':S.concern==='reading'?'Check vision and hearing with your pediatrician':privOnlyD&&S.concern!=='reading'?'Ask your pediatrician about ADHD':'Talk to your pediatrician'];
   const privOnly=S.pref==='private'||S.school==='skip';
   if(S.school==='underway'){
     const SC=['school','Follow the school evaluation'];
@@ -767,13 +776,14 @@ function rec(){
     r.steps.push(SC,...(S.pref==='private'&&!needsReferral()?[C,D]:[D,C]));
   } else if(r.letter&&!privOnly){
     r.steps.push(L);
+    if(needsReferral()) r.steps.push(D);
     if(priv&&pub) r.steps.push(['call','Join a private waitlist too']);
-    r.steps.push(D);
+    if(!needsReferral()) r.steps.push(D);
     if(!priv&&S.school!=='no') r.steps.push(['call','Optional: line up a private evaluator']);
   } else if(r.letter){
     r.steps.push(L, needsReferral()?D:['call','Contact evaluators and join a waitlist'], needsReferral()?['call','Contact evaluators and join a waitlist']:D);
   } else {
-    r.steps.push(...(needsReferral()?[['doctor','Get a referral from your pediatrician'],['call','Contact evaluators and join a waitlist']]:[['call','Contact evaluators and join a waitlist'],D]));
+    r.steps.push(...(needsReferral()?[D,['call','Contact evaluators and join a waitlist']]:[['call','Contact evaluators and join a waitlist'],D]));
   }
   return r;
 }
@@ -992,6 +1002,7 @@ function vPlan(focusSel){
   const dd=$('#docDone');if(dd)dd.onclick=()=>{markDone('doctor');save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
   app.querySelectorAll('details.done-more').forEach(d=>d.ontoggle=()=>d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k));
   const fu=$('#fuLetter');if(fu){fu.textContent=followUpText();$('#copyFu').onclick=()=>copy(fu.textContent,'Follow-up copied')}
+  const dn=$('#docNotes');if(dn)dn.oninput=()=>{S.docNotes=dn.value;save()};
   app.querySelectorAll('[data-docout]').forEach(b=>b.onclick=()=>{S.docOut=S.docOut===b.dataset.docout?null:b.dataset.docout;save();vPlan(`[data-docout="${b.dataset.docout}"]`)});
   const rc=$('#resetConfirm');
   $('#reset').onclick=()=>{rc.hidden=false;$('#resetYes').focus()};
@@ -1013,7 +1024,12 @@ function doctorCard(){
   const ik=insKey(S.ins), att=S.concern!=='reading', rd=S.concern!=='attention';
   const bring=['A few examples of what you’ve noticed, with rough dates','Recent report cards or emails from teachers','Any school evaluation reports'];
   if(att)bring.push('Ask whether there are rating forms for you and the teacher to fill in');
-  const prep=`<p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your insurance likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
+  const privOnly=S.pref==='private'||S.school==='skip';
+  const intro=needsReferral()?'Your insurance likely needs a referral before you see a specialist, so book this visit first. Your pediatrician can also check for other causes'+(att?' and screen for ADHD':'')+'.'
+   :!att?'Trouble with vision or hearing can look like a reading problem, so a quick check rules them out. Your pediatrician can also refer you to an evaluator. Some insurance plans need a referral before you see a specialist.'
+   :privOnly?'Many pediatricians can evaluate and treat ADHD themselves, which can be faster than a specialist waitlist. They can also check for other causes and refer you if needed.'
+   :'Your pediatrician can check for other causes, screen for ADHD, and refer you to the right evaluator. Some insurance plans need a referral before you see a specialist.';
+  const prep=`<p class="hint" style="margin:8px 0 0;font-size:15px">${intro}</p>
    <div class="prep"><div><h3>Bring</h3><ul>${bring.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
     <div><h3>Ask</h3><ul>${visitQs().map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
     <div><h3>If you’re told to wait</h3><ul><li>Ask them to note your concern in your child’s chart.</li><li>Ask what would change their advice, and when to check back.</li>${S.school==='skip'?'<li>If you change your mind, a school evaluation is free.</li>':'<li>You can still ask the school for a free evaluation at the same time.</li>'}</ul></div></div>
@@ -1022,6 +1038,7 @@ function doctorCard(){
    ${(inner=>S.docOut?fold('doctor','Outcome: <b>'+({referral:'We got a referral',wait:'We were told to wait',other:'Something else was found'})[S.docOut]+'</b>',inner):inner)(`<fieldset class="outcome-q"><legend>How did it go?</legend><div class="chips">${[['referral','We got a referral'],['wait','We were told to wait'],['other','Something else was found']].map(([v,l])=>`<button type="button" class="chip" data-docout="${v}" aria-pressed="${S.docOut===v}">${S.docOut===v?ICON.check:''}${l}</button>`).join('')}</div></fieldset>
    ${docNext()}
    <details class="alt"><summary>Visit prep and notes</summary>${prep}</details>`)}
+   <div class="visit-notes"><label for="docNotes">Your notes from the visit</label><textarea id="docNotes" rows="3" placeholder="What the doctor said, names, next dates…">${esc(S.docNotes||'')}</textarea><p class="hint">Saved only on this device, as you type.</p></div>
    ${nextUp('doctor')}
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
@@ -1041,7 +1058,7 @@ function visitSummary(){
 }
 const LEVELS={screen:[1,1],school:[0,2],adhd:[2,2],psyed:[3,2],neuro:[3,3]};
 const scale=(n,label)=>`<span class="scale" role="img" aria-label="${label}: ${n} of 3">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
-const CHK={'Follow the school evaluation':'Follow the school evaluation','Join a private waitlist too':'Join a private waitlist','Optional: line up a private evaluator':'Private evaluator (optional)','Contact evaluators and join a waitlist':'Join a waitlist','Get a referral from your pediatrician':'Get a referral'};
+const CHK={'Follow the school evaluation':'Follow the school evaluation','Join a private waitlist too':'Join a private waitlist','Optional: line up a private evaluator':'Private evaluator (optional)','Contact evaluators and join a waitlist':'Join a waitlist','Get a referral from your pediatrician':'Get a referral','Check vision and hearing with your pediatrician':'Vision and hearing check','Ask your pediatrician about ADHD':'Ask your pediatrician about ADHD'};
 const PRIV=`<div class="priv"><p class="priv-h">Your privacy</p><ul>
  <li>Your answers are saved on this device only. No account or sign-in needed.</li>
  <li>They’re used only to build your next steps, and aren’t sent to us, a school or a provider.</li>
@@ -1182,6 +1199,42 @@ function vQuestions(){
   const c=$('#cancelEdit');if(c)c.onclick=()=>{delete S.draft;save();goBack('#plan')};
 }
 function copy(t,msg){try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Copy was blocked. Select the text instead.'))}catch(e){toast('Copy was blocked. Select the text instead.')}}
+
+/* plain-language terms: first use on each page gets a tap-to-explain button */
+const TERMS=[
+ ['504 plan',/\b504 plans?\b/,'A school plan with changes such as extra time or a quieter seat, so your child can learn in a regular class.'],
+ ['IEP',/\bIEPs?\b/,'Individualized Education Program: a school plan with specialized teaching and goals for your child.'],
+ ['evaluator',/\bevaluators?\b/i,'A professional who tests your child, usually a psychologist or neuropsychologist.'],
+ ['in network',/\bin (?:your )?network\b/i,'The provider has a contract with your insurance, so you usually pay less.'],
+ ['out of network',/\bout[- ]of[- ]network\b/i,'The provider has no contract with your insurance, so you usually pay more, or the full price.'],
+ ['copay',/\bcopay\b/i,'A set amount you pay for a visit. Insurance pays the rest.'],
+ ['deductible',/\bdeductible\b/i,'What you pay each year before your insurance starts paying its share.'],
+ ['referral',/\breferral\b/i,'A note from your pediatrician that some insurance plans need before you see a specialist.'],
+ ['telehealth',/\btelehealth\b/i,'An appointment by video, from home.'],
+ ['sliding scale',/\bsliding[- ]scale\b/i,'A lower price based on your family’s income.'],
+ ['consent',/\bsign(?:ed)? consent\b|\bconsent form\b/i,'Your signed permission for the school to evaluate your child. The 60-day timeline starts when you sign.']];
+const SKIP='.step-label,.rec-title,.prog,.eyebrow,.kicker,.steps-prog,a,button,h1,h2,h3,label,legend,summary,pre,textarea,select,option,.chip,.tag,.term,.term-pop,.letter,.mini-letter,nav,.gnav,dt,.src,.src2,script,style';
+let termBusy=false;
+function markTerms(){
+  if(termBusy)return;termBusy=true;
+  const used=new Set([...app.querySelectorAll('.term')].map(t=>t.dataset.k));
+  for(const [k,re,def] of TERMS){
+    if(used.has(k))continue;
+    const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||n.parentElement.closest('[hidden]')||!re.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const n=w.nextNode();if(!n)continue;
+    const m=n.nodeValue.match(re),i=m.index,id='t'+Math.random().toString(36).slice(2,8);
+    const after=n.splitText(i);after.nodeValue=after.nodeValue.slice(m[0].length);
+    const wrap=document.createElement('span');wrap.className='term-w';
+    wrap.innerHTML=`<button type="button" class="term" data-k="${k}" aria-expanded="false" aria-controls="${id}">${esc(m[0])}</button><span class="term-pop" id="${id}" role="note" hidden>${esc(def)}</span>`;
+    n.parentNode.insertBefore(wrap,after);used.add(k);
+  }
+  termBusy=false;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('.term');
+  document.querySelectorAll('.term[aria-expanded="true"]').forEach(b=>{if(b!==t){b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true}});
+  if(t){const open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',String(open));t.nextElementSibling.hidden=!open;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.term[aria-expanded="true"]').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true;b.focus()})});
+new MutationObserver(()=>{if(!termBusy)requestAnimationFrame(markTerms)}).observe(app,{childList:true,subtree:true});
 const VIEWS={home:vHome,plan:vPlan,evaluators:vEvaluators,guide:vTypes,edit:()=>{editing=hasPlan();vPlan()}};
 let first=true;
 function render(){const v=location.hash.slice(1);if(v==='how'){vHome();const h=$('#how');if(h){h.scrollIntoView();h.querySelector('h2').tabIndex=-1;h.querySelector('h2').focus({preventScroll:true})}return}
