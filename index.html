@@ -613,6 +613,19 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .cmp tbody tr.fit{background:var(--soft);border-color:var(--btn-line)}
   .cmp tbody th{border-top:0}
 }
+/* evaluators filters on a phone: compact; all dropdowns: big custom arrow, full-width tap area */
+@media(max-width:560px){
+  .filterbar{padding:var(--s3) var(--s4)!important;gap:var(--s3)!important}
+  .fb-head{margin-bottom:var(--s2)}
+  .fb-head .linkbtn{min-height:36px}
+  .filterbar .chips{gap:6px}
+  .filterbar .chip{min-height:40px;padding:0 var(--s3);font-size:15px!important}
+  .fb-sort{flex-direction:row;align-items:center;gap:var(--s3)}
+  .fb-sort label{flex:none}
+  .fb-sort .sel{flex:1 1 auto;min-width:0}
+  .field select,.sel,.fb-sort .sel{-webkit-appearance:none;appearance:none;width:100%;min-height:52px;padding:0 48px 0 var(--s4);font-size:16px;
+    background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232F6656' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+}
 /* home page on a phone: tighter section rhythm */
 @media(max-width:560px){
   .hero{padding-bottom:var(--s8)}
