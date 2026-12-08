@@ -165,7 +165,7 @@ footer p{margin:0}
 .btn svg{flex:none}
 
 /* ---------- home ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(16px,4vw,48px) 0 var(--s16)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(16px,4vw,48px) 0 var(--s12)}
 .hero h1{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.025em;margin-bottom:var(--s4)}
 .hero .lead{font-size:clamp(18px,1.7vw,20px);max-width:34em;margin-bottom:var(--s6)}
 .startq{padding-top:var(--s5);border-top:1px solid var(--line);max-width:560px}
@@ -193,7 +193,7 @@ footer p{margin:0}
 .pv-facts{color:var(--muted);font-size:14px}
 .preview figcaption{margin-top:var(--s3);font-size:13px;color:var(--muted)}
 /* one separation mechanism on home: sections are spaced by --s24, nothing else */
-.home-sec{margin-top:var(--s24)}
+.home-sec{margin-top:var(--s16)}
 .hero+.home-sec{margin-top:0}
 .sec-h{font-size:clamp(24px,2.6vw,30px);margin-bottom:var(--s6)}
 /* problem + proof */
@@ -605,7 +605,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
-  .gnav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--s4)) var(--s6);padding:var(--s3) var(--s4);border-radius:0;border-left:0;border-right:0;scrollbar-width:none}.gnav-l{flex:none;font-size:14px!important}.gnav a{flex:none;font-size:15px!important;min-height:40px;padding:0 var(--s3)}
+  .gnav{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0 0 var(--s6);padding:var(--s3)}.gnav-l{font-size:14px!important}.gnav a{justify-content:center;text-align:center;font-size:14px!important;line-height:1.25;min-height:48px;padding:var(--s1) var(--s2);border-radius:var(--r-md,12px)}
   .worry>.gsec{padding:var(--s4)}
   .gnote,.src,.helps p,.hint,.note,.fnote,.src2,.checked,.letter-note,.bestif,.ev-kind,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
   .cmp-wrap{border:0;border-radius:0;overflow:visible}
@@ -1111,16 +1111,16 @@ function vTypes(){
   app.innerHTML=`${back(hasPlan()?'#plan':'#home','Back')}<section class="pagehead guide-head"><div><span class="kicker">${ICON.compass} Guide</span><h1 tabindex="-1">Attention, reading and evaluations</h1>
    <p class="lead">What to watch for, which evaluation to ask for, and what an evaluation gives you. Short answers, from public health agencies and Understood.</p></div>
    <figure class="guide-photo"><img src="eval.jpg" width="1000" height="583" alt="A head in profile made of tangled, colourful threads that straighten out into neat lines." loading="lazy"></figure></section>
-  <nav class="gnav" aria-label="On this page"><a href="#guide/adhd">ADHD: when to worry</a><a href="#guide/dyslexia">Dyslexia: when to worry</a><a href="#guide/types">Evaluation types</a><a href="#guide/helps">How an evaluation helps</a></nav>
+  <nav class="gnav" aria-label="On this page"><a href="#guide/adhd">ADHD: when&nbsp;to&nbsp;worry</a><a href="#guide/dyslexia">Dyslexia: when&nbsp;to&nbsp;worry</a><a href="#guide/types">Evaluation types</a><a href="#guide/helps">How an evaluation&nbsp;helps</a></nav>
   <div class="worry">
-   <section class="gsec" id="g-adhd" aria-labelledby="adhdH"><h2 id="adhdH">ADHD: when to worry</h2>
+   <section class="gsec" id="g-adhd" aria-labelledby="adhdH"><h2 id="adhdH">ADHD: when&nbsp;to&nbsp;worry</h2>
     <p>ADHD is a brain-based condition that makes it hard to focus, sit still or think before acting. It isn’t laziness or a lack of willpower.</p>
     <div class="wcols"><div><h3>Common signs</h3><ul>
      <li>Makes careless mistakes, or misses details</li><li>Is easily distracted, and seems not to listen</li><li>Loses or forgets things often</li><li>Has trouble organizing and finishing tasks</li><li>Fidgets, can’t stay seated, or talks a lot</li><li>Interrupts, or has trouble waiting a turn</li></ul><p class="gnote">There’s no single test. Vision, hearing, sleep problems and anxiety can look similar, so doctors check for those too. Children don’t simply grow out of ADHD.</p></div>
     <div><div class="flag"><h3>Talk to your pediatrician if the signs</h3><ul>
      <li>have lasted <b>6 months or more</b></li><li>show up in <b>more than one place</b>, such as home and school</li><li>cause real problems with schoolwork, friends or family</li><li>are clearly stronger than in most children the same age</li></ul></div>
     <p class="src">Sources: <a href="https://www.cdc.gov/adhd/signs-symptoms/index.html" target="_blank" rel="noopener">CDC</a>, <a href="https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know" target="_blank" rel="noopener">NIMH</a>, <a href="https://www.healthychildren.org/English/health-issues/conditions/adhd/Pages/Diagnosing-ADHD-in-Children-Guidelines-Information-for-Parents.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a>, <a href="https://www.understood.org/en/articles/what-is-adhd" target="_blank" rel="noopener">Understood</a></p></div></div></section>
-   <section class="gsec" id="g-dyslexia" aria-labelledby="dysH"><h2 id="dysH">Dyslexia: when to worry</h2>
+   <section class="gsec" id="g-dyslexia" aria-labelledby="dysH"><h2 id="dysH">Dyslexia: when&nbsp;to&nbsp;worry</h2>
     <p>Dyslexia is a common, lifelong difference in how the brain processes language. It affects reading, spelling and writing. It isn’t a vision problem, and it often runs in families.</p>
     <div class="wcols"><div><h3>Common signs</h3><ul>
      <li><b>Younger children:</b> trouble with rhymes, learning letter sounds, or saying new words; learned to talk late</li>
@@ -1141,7 +1141,7 @@ function vTypes(){
     <div><h3>University clinic</h3><ul><li>Lower, often sliding-scale fees</li><li>Done by trainees under supervision</li><li>Can take longer to finish</li></ul></div></div></section>
   <div class="asklist"><h2>Whoever you choose, ask</h2><ul><li>What exactly is included in the evaluation?</li><li>Will you assess both reading and attention?</li><li>Will the report include recommendations for school?</li></ul></div>
   <p class="gnote" style="margin:var(--s5) 0 0">General information only. Costs, waits and what’s included vary by provider, insurance and state.</p></section>
-  <section class="gsec" id="g-helps" aria-labelledby="helpsH"><h2 id="helpsH" class="sec-h">How an evaluation helps</h2>
+  <section class="gsec" id="g-helps" aria-labelledby="helpsH"><h2 id="helpsH" class="sec-h">How an evaluation&nbsp;helps</h2>
    <div class="helps">
     <div><h3>Explains what’s going on</h3><p>It names what’s behind the struggle and rules out other causes, such as vision, hearing, sleep or anxiety.</p></div>
     <div><h3>Opens the door to treatment</h3><p>For ADHD, a diagnosis leads to treatment options such as behavior therapy and, for many children, medication.</p></div>
