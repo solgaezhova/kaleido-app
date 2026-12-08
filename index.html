@@ -663,7 +663,7 @@ li{line-height:1.45!important}
   <div class="fbrand"><span class="flogo">Kaleido</span><p>Helping parents find the next step when they’re worried about their child’s focus or reading.</p></div>
   <nav aria-label="Footer" class="flinks"><a href="#plan">My steps</a><a href="#evaluators">Evaluators</a><a href="#guide">Guide</a></nav>
   <p class="fnote fcopy">Developed by Olya Ezhova · © 2026</p>
-  <p class="fnote">Photos by SilverKBlack, Olly, Tara Winstead and Andy Barbour on Pexels, and Google DeepMind on Unsplash. Guidance only, not a diagnosis or medical or legal advice. Providers shown are fictional sample data. Your answers are saved only on this device.</p>
+  <p class="fnote">Photos by SilverKBlack, Olly, Tara Winstead, Andy Barbour and Mikhail Nilov on Pexels, and Google DeepMind on Unsplash. Guidance only, not a diagnosis or medical or legal advice. Providers shown are fictional sample data. Your answers are saved only on this device.</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -930,7 +930,7 @@ function vHome(){
      <div class="get"><span class="gnum">3</span><h3>Words you can use</h3><p>A school request letter, a call script for evaluators and questions for your pediatrician.</p></div>
      <div class="get"><span class="gnum">4</span><h3>Evaluators side by side</h3><p>Wait, cost, insurance and whether they assess both reading and attention.</p></div>
     </div></section>
-   <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A parent and daughter under a blanket, smiling as they read a book together." loading="lazy"></div>
+   <section class="close2 home-sec" aria-labelledby="closeH"><div class="close-photo"><img src="close.jpg" width="900" height="900" alt="A mother and her young daughter sitting side by side at a table, working through an activity book together." loading="lazy"></div>
     <div class="close-body"><h2 id="closeH">${hasPlan()?'Your next steps are ready':'Start with one question'}</h2><p>${hasPlan()?'Pick up where you left off.':'Six questions, about a minute. You can change any answer later.'}</p>
     <div class="close-cta">${hasPlan()?`<a class="btn big" href="#plan">Open my next steps ${ICON.arrow}</a>`:`<button class="btn big" type="button" id="toStart">Choose your child’s age ${ICON.arrow}</button>`}${accent('a-close')}</div></div></section>`;
   const ts=$('#toStart');if(ts)ts.onclick=()=>{const q=$('#startq');q.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});const b=q.querySelector('.sqbtn');if(b)b.focus({preventScroll:true})};
