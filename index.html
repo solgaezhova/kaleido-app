@@ -331,6 +331,7 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .term:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
 .term-pop{position:fixed;left:8px;top:0;z-index:30;width:max-content;max-width:min(300px,80vw);padding:var(--s3);border-radius:var(--r-md);background:var(--ink);color:var(--bg);font-size:14px;font-weight:400;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:normal;text-align:left;display:block}
 .term-w .term-pop{color:var(--bg)!important;font-size:14px!important;font-weight:400!important;margin:0!important}
+.cet{margin:var(--s2) 0 var(--s6)!important}
 .checked{grid-column:1/-1;grid-row:3;margin:0;font-size:14px;color:var(--muted)}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:var(--s2);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--btn);opacity:.75}
@@ -612,6 +613,19 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .cmp tbody tr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
   .cmp tbody tr.fit{background:var(--soft);border-color:var(--btn-line)}
   .cmp tbody th{border-top:0}
+}
+/* evaluators filters on a phone: compact; all dropdowns: big custom arrow, full-width tap area */
+@media(max-width:560px){
+  .filterbar{padding:var(--s3) var(--s4)!important;gap:var(--s3)!important}
+  .fb-head{margin-bottom:var(--s2)}
+  .fb-head .linkbtn{min-height:36px}
+  .filterbar .chips{gap:6px}
+  .filterbar .chip{min-height:40px;padding:0 var(--s3);font-size:15px!important}
+  .fb-sort{flex-direction:row;align-items:center;gap:var(--s3)}
+  .fb-sort label{flex:none}
+  .fb-sort .sel{flex:1 1 auto;min-width:0}
+  .field select,.sel,.fb-sort .sel{-webkit-appearance:none;appearance:none;width:100%;min-height:52px;padding:0 48px 0 var(--s4);font-size:16px;
+    background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232F6656' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
 }
 /* home page on a phone: tighter section rhythm */
 @media(max-width:560px){
@@ -990,7 +1004,7 @@ function vPlan(focusSel){
     <p class="eyebrow">Your recommended route</p><h2 id="recTitle" class="rec-title">${esc(r.title)}</h2>
     <p style="margin:0;color:var(--muted);font-size:17px;max-width:60ch">${esc(r.comfort)}</p>
     <ul class="reasons2">${r.reasons.map(([b,t],i)=>`<li><span class="mk m${i%3+1}" aria-hidden="true"></span><div><b>${esc(/[.?!]$/.test(b)?b:b+'.')}</b> ${esc(t)}</div></li>`).join('')}</ul>
-    <p style="margin:-8px 0 12px"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></p>
+    <p class="cet"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></p>
     ${r.alt?`<details class="alt"><summary>Also free: ${r.alt==='again'?'ask the school again, in writing':'ask the school for an evaluation'}</summary><p>${r.alt==='again'?'You were told to wait, but you can ask again in writing. If the school says no, it must explain why in writing. This can run alongside a private evaluation.':'Public schools evaluate for free, and you can ask while you wait for a private appointment. Once you sign consent, federal law gives the school 60 days, unless your state sets its own timeline.'}</p><pre class="letter" id="altLetter"></pre><button class="btn ghost" type="button" id="copyAlt">${ICON.copy}Copy letter</button></details>`:''}
     <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
    </section>
@@ -1063,7 +1077,7 @@ function doctorCard(){
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
    ${prep}
-   <div class="row" style="align-items:center"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
+   <div class="row cet" style="align-items:center"><a class="more" href="#guide/types">Compare evaluation types ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
 }
 function visitQs(){
   const q=['Could anything else explain this, such as vision, hearing, sleep or anxiety?'];
