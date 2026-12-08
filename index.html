@@ -345,9 +345,10 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
 .vs>div:nth-child(2){border-top-color:var(--c2)}.vs>div:nth-child(3){border-top-color:var(--c3)}
 .vs h3{margin-bottom:var(--s3)}
 .vs ul{margin:0;padding-left:var(--s5);display:flex;flex-direction:column;gap:var(--s2);font-size:15px}
-.gnav{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s8)}
-.gnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-.gnav a:hover{border-color:var(--btn);color:var(--accent)}
+.gnav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin:0 0 var(--s8);padding:var(--s4);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg)}
+.gnav-l{font-size:15px;font-weight:600;color:var(--label);margin-right:var(--s1)}
+.gnav a{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1.5px solid var(--btn);border-radius:999px;background:var(--surface);color:var(--deep);text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background-color var(--t-fast) var(--ease-out)}
+.gnav a:hover{background:var(--soft)}.gnav a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .gsec{scroll-margin-top:84px}
 .worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s6);margin:0 0 var(--s12)}
 .worry>.gsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px)}
@@ -573,7 +574,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
-  .gnav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--s4)) var(--s6);padding:0 var(--s4) var(--s1);scrollbar-width:none}.gnav a{flex:none;font-size:15px!important;min-height:40px;padding:0 var(--s3)}
+  .gnav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--s4)) var(--s6);padding:var(--s3) var(--s4);border-radius:0;border-left:0;border-right:0;scrollbar-width:none}.gnav-l{flex:none;font-size:14px!important}.gnav a{flex:none;font-size:15px!important;min-height:40px;padding:0 var(--s3)}
   .worry>.gsec{padding:var(--s4)}
   .gnote,.src,.helps p,.hint,.note,.fnote,.src2,.checked,.letter-note,.bestif,.ev-kind,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
   .cmp-wrap{border:0;border-radius:0;overflow:visible}
@@ -1031,13 +1032,14 @@ function evKind(x){const k=x.tests.length===1?(x.tests[0]==='ADHD'?'adhd':'psyed
 function bestIf(x){const a=x.tests.length===2?'reading and attention are both concerns':x.tests[0]==='ADHD'?'attention is the main concern':'reading or spelling is the main concern';
   const b=x.wait<=6?'you want an appointment soon':x.type==='university'?'a lower fee matters more than speed':x.type==='hospital'&&x.net.length?'you can wait to have insurance cover most of it':x.tele?'you’d like the option of telehealth':'';
   return `${a}${b?' and '+b:''}.`}
+const DOWN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 function vTypes(){
   chrome('guide','Guide');
   const c=hasPlan()?S.concern:null;
   app.innerHTML=`${back(hasPlan()?'#plan':'#home','Back')}<section class="pagehead guide-head"><div><span class="kicker">${ICON.compass} Guide</span><h1 tabindex="-1">Attention, reading and evaluations</h1>
    <p class="lead">What to watch for, which evaluation to ask for, and what an evaluation gives you. Short answers, from public health agencies and Understood.</p></div>
    <figure class="guide-photo"><img src="eval.jpg" width="1000" height="583" alt="A head in profile made of tangled, colourful threads that straighten out into neat lines." loading="lazy"></figure></section>
-  <nav class="gnav" aria-label="On this page"><a href="#guide/adhd">ADHD: when to worry</a><a href="#guide/dyslexia">Dyslexia: when to worry</a><a href="#guide/types">Evaluation types</a><a href="#guide/helps">How an evaluation helps</a></nav>
+  <nav class="gnav" aria-label="On this page"><span class="gnav-l">Jump to</span><a href="#guide/adhd">ADHD: when to worry ${DOWN}</a><a href="#guide/dyslexia">Dyslexia: when to worry ${DOWN}</a><a href="#guide/types">Evaluation types ${DOWN}</a><a href="#guide/helps">How an evaluation helps ${DOWN}</a></nav>
   <div class="worry">
    <section class="gsec" id="g-adhd" aria-labelledby="adhdH"><h2 id="adhdH">ADHD: when to worry</h2>
     <p>ADHD is a brain-based condition that makes it hard to focus, sit still or think before acting. It isn’t laziness or a lack of willpower.</p>
