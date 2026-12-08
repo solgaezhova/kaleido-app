@@ -316,6 +316,7 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .facts dt{color:var(--muted);font-size:14px}
 .facts dd{margin:2px 0 0;font-size:16px;font-weight:500}
 .letter-note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-left:3px solid var(--line);font-size:15px;color:var(--muted);line-height:1.5}.letter-note p{margin:0 0 var(--s2)}.letter-note p:last-child{margin:0}.letter-note b{color:var(--ink);font-weight:600}
+.ev-kind{margin:2px 0 0;font-size:15px;color:var(--muted)}.bestif{margin:var(--s2) 0 0;font-size:15px;line-height:1.45;color:var(--deep)}.bestif b{font-weight:600}
 .checked{grid-column:1/-1;grid-row:3;margin:0;font-size:14px;color:var(--muted)}
 .meter{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:var(--s2);overflow:hidden}
 .meter i{display:block;height:100%;background:var(--btn);opacity:.75}
@@ -552,7 +553,7 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .answers dt{font-size:14px!important;font-weight:400;color:light-dark(#6B7771,#93A09A)}
   .answers dd{font-size:16px!important;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
   .field select,.sel{min-height:56px;width:100%;padding-right:var(--s8)}
-  .hint,.note,.fnote,.src2,.checked,.letter-note,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
+  .hint,.note,.fnote,.src2,.checked,.letter-note,.bestif,.ev-kind,.costnote,.cheer,.done-line,.undo-row,.status-l,.ai,.opt small,label small,small,.step-label span,.cmp td::before{line-height:1.45!important}
   .cmp-wrap{border:0;border-radius:0;overflow:visible}
   .cmp tbody{display:grid;gap:var(--s4)}
   .cmp tbody tr{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
@@ -883,7 +884,7 @@ function questionsForm(d=S){
    <fieldset id="fs-age" aria-describedby="err-age"><legend><span class="q">1</span>How old is your child?</legend><div class="opts three">${AGES.map(([v,l])=>radio('age',v,l,'',d.age===v)).join('')}</div><p class="err qerr" id="err-age"></p></fieldset>
    <fieldset id="fs-concern" aria-describedby="err-concern"><legend><span class="q">2</span>What worries you most?</legend><div class="opts">${CONCERNS.map(([v,l])=>radio('concern',v,l,'',d.concern===v)).join('')}</div><p class="err qerr" id="err-concern"></p></fieldset>
    <fieldset id="fs-school" aria-describedby="err-school"><legend><span class="q">3</span>Has the school been asked to evaluate?</legend><div class="opts two">${SCHOOL.map(([v,l,s])=>radio('school',v,l,s,d.school===v)).join('')}</div><p class="err qerr" id="err-school"></p></fieldset>
-   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,d.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">What’s the difference between evaluation types?</a></p></fieldset>
+   <fieldset id="fs-pref" aria-describedby="err-pref"><legend><span class="q">4</span>What kind of evaluation are you considering?</legend><div class="opts wide">${PREF.map(([v,l,s])=>radio('pref',v,l,s,d.pref===v)).join('')}</div><p class="err qerr" id="err-pref"></p><p class="hint" style="margin:10px 0 0"><a href="#guide">Compare evaluation types</a></p></fieldset>
    <div class="row ins-row" style="margin-bottom:28px;gap:20px">
     <div class="field"><label class="qlabel" for="ins"><span class="q">5</span>Insurance company</label><select id="ins" aria-describedby="insHint err-ins" aria-invalid="false"><option value=""${d.ins?'':' selected'}>Choose one</option>${CARRIERS.map(i=>`<option${i===d.ins?' selected':''}>${esc(i)}</option>`).join('')}</select><span class="hint" id="insHint">Used only to match evaluators. Not sure? Pick “Not sure”.</span><span class="err" id="err-ins"></span></div>
     <div class="field" id="planField"${hasPlanType(d.ins)?'':' hidden'}><label class="qlabel" for="plan">Plan type <span class="hint">(optional)</span></label><select id="plan" aria-describedby="planHint">${planOpts(d.ins,d.plan)}</select><span class="hint" id="planHint">${planHint(d.ins)}</span></div>
@@ -915,7 +916,7 @@ function vPlan(focusSel){
     <p class="eyebrow">Your recommended route</p><h2 id="recTitle" class="rec-title">${esc(r.title)}</h2>
     <p style="margin:0;color:var(--muted);font-size:17px;max-width:60ch">${esc(r.comfort)}</p>
     <ul class="reasons2">${r.reasons.map(([b,t],i)=>`<li><span class="mk m${i%3+1}" aria-hidden="true"></span><div><b>${esc(/[.?!]$/.test(b)?b:b+'.')}</b> ${esc(t)}</div></li>`).join('')}</ul>
-    <p style="margin:-8px 0 12px"><a class="more" href="#guide">What’s the difference between evaluation types? ${ICON.arrow}</a></p>
+    <p style="margin:-8px 0 12px"><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></p>
     ${r.alt?`<details class="alt"><summary>Also free: ${r.alt==='again'?'ask the school again, in writing':'ask the school for an evaluation'}</summary><p>${r.alt==='again'?'You were told to wait, but you can ask again in writing. If the school says no, it must explain why in writing. This can run alongside a private evaluation.':'Public schools evaluate for free, and you can ask while you wait for a private appointment. Once you sign consent, federal law gives the school 60 days, unless your state sets its own timeline.'}</p><pre class="letter" id="altLetter"></pre><button class="btn ghost" type="button" id="copyAlt">${ICON.copy}Copy letter</button></details>`:''}
     <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
    </section>
@@ -981,7 +982,7 @@ function doctorCard(){
    <p class="undo-row">Marked by mistake? <button class="linkbtn" type="button" id="docDone" aria-label="Undo: mark the visit as not done">Undo</button></p></section>`;
   return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
    ${prep}
-   <div class="row" style="align-items:center"><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
+   <div class="row" style="align-items:center"><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></div><div class="status-row"><p class="status-l">Mark your progress</p><div class="chips"><button class="chip status-chip" type="button" id="docDone" aria-pressed="false">We’ve had the visit</button></div></div></section>`;
 }
 function visitQs(){
   const q=['Could anything else explain this, such as vision, hearing, sleep or anxiety?'];
@@ -1004,6 +1005,10 @@ const PRIV=`<div class="priv"><p class="priv-h">Your privacy</p><ul>
  <li>Your next steps stay when you close the browser or turn off your device. It’s deleted after 90 days without use, or when you choose Start over.</li>
  <li>A private window, clearing browsing data, or switching browser or device also deletes it. Safari may delete it after a week without a visit.</li>
  <li>On a shared computer, choose Start over when you’re done.</li></ul></div>`;
+function evKind(x){const k=x.tests.length===1?(x.tests[0]==='ADHD'?'adhd':'psyed'):(x.type==='hospital'||/neuropsych/i.test(x.name)?'neuro':'psyed');return TYPES.find(t=>t[0]===k)[1]}
+function bestIf(x){const a=x.tests.length===2?'reading and attention are both concerns':x.tests[0]==='ADHD'?'attention is the main concern':'reading or spelling is the main concern';
+  const b=x.wait<=6?'you want an appointment soon':x.type==='university'?'a lower fee matters more than speed':x.type==='hospital'&&x.net.length?'you can wait to have insurance cover most of it':x.tele?'you’d like the option of telehealth':'';
+  return `${a}${b?' and '+b:''}.`}
 function vTypes(){
   chrome('guide','Guide: evaluation types');
   const c=hasPlan()?S.concern:null;
@@ -1047,7 +1052,7 @@ function vEvaluators(focusSel){
    <section class="card" id="evals" aria-labelledby="evH"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 id="evH" style="margin:0">Results</h2><p class="hint" style="margin:4px 0 0" aria-live="polite">${list.length} ${list.length===1?'match':'matches'} · ages ${esc(S.age)}</p></div><p class="note">Sample data: all providers are fictional.</p></div>
 
     <div class="evlist">${list.length?shown.map((x,i)=>{const t=TYPE[x.type];const partial=!needs().every(n=>x.tests.includes(n));const ci=costInfo(x);
-     return `<article class="ev${S.pick===x.id?' picked':''}" aria-labelledby="ev${x.id}"><div><span class="tag ${t[1]}">${t[0]}</span>${i===0?' <span class="tag honey">Top result</span>':''}<h3 id="ev${x.id}" style="margin-top:8px">${esc(x.name)}</h3></div>
+     return `<article class="ev${S.pick===x.id?' picked':''}" aria-labelledby="ev${x.id}"><div><span class="tag ${t[1]}">${t[0]}</span>${i===0?' <span class="tag honey">Top result</span>':''}<h3 id="ev${x.id}" style="margin-top:8px">${esc(x.name)}</h3><p class="ev-kind">${esc(evKind(x))}</p><p class="bestif"><b>Best if</b> ${esc(bestIf(x))}</p></div>
      <dl class="facts"><div><dt>Wait</dt><dd>${waitTxt(x.wait)}<span class="meter" aria-hidden="true"><i style="width:${Math.min(100,Math.round(x.wait/40*100))}%"></i></span></dd></div><div><dt>Your cost</dt><dd>${esc(ci.v)}<small class="costnote">${esc(ci.n)}</small></dd></div><div><dt>Assesses</dt><dd class="${partial?'partial':''}">${esc(x.tests.join(' + '))}${partial?' (partial)':''}</dd></div><div><dt>Distance</dt><dd>${x.d} miles</dd></div><div><dt>Format</dt><dd>${x.tele?'In person or telehealth':'In person'}</dd></div><div><dt>Ages</dt><dd>${x.min}–${x.max}</dd></div></dl>
      <p class="checked">Wait and cost last checked ${checkedTxt(x.checked)}. Ask for the current wait and cost when you call.</p>
      <button class="btn ${S.pick===x.id?'':'ghost'}" type="button" data-pick="${x.id}" aria-pressed="${S.pick===x.id}" aria-label="Contact ${esc(x.name)}">${S.pick===x.id?'Selected':'Contact'}</button></article>`}).join(''):`<div class="empty"><h3>No evaluators match every filter</h3><p class="hint" style="font-size:16px">That happens, especially outside big cities. Try turning off a filter. Telehealth and your school’s free evaluation are good options too.</p><button class="btn" type="button" id="widen">Show all evaluators</button></div>`}</div>
@@ -1065,7 +1070,7 @@ function vEvaluators(focusSel){
      ${S.status[e.id]==='nofit'?`<p class="hint" style="margin:12px 0 0">That’s common. <button type="button" class="linkbtn" id="nextEv">Contact the next evaluator on the list</button>.</p>`:''}${S.status[e.id]==='callback'?'<p class="hint" style="margin:12px 0 0">If you don’t hear back within a week, it’s fine to call again.</p>':''}${S.status[e.id]?'<button type="button" class="linkbtn" id="clearOut">Clear my answer</button>':''}</fieldset></section>`:''}
   </div>
   <aside class="side plain" aria-label="Your options">${S.school==='skip'?`<div><h2>Keeping it private</h2><p style="margin:0;font-size:15px">A private evaluator generally needs your permission to share results with anyone, including the school.</p></div>`:`<div><h2>Your school district</h2><p style="margin:0;font-size:15px">A school evaluation is free. You’ll find a ready-to-send request letter in your next steps.</p><a class="btn" href="#plan" style="margin-top:14px">Open my next steps</a></div>`}
-   <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></aside></div>`;
+   <div><h2>How to compare</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px"><li><b>Wait:</b> join more than one list.</li><li><b>Assesses:</b> for reading and attention concerns, look for both.</li><li><b>Cost:</b> ask what’s covered before booking.</li></ul><a class="more" href="#guide">Compare evaluation types ${ICON.arrow}</a></div></aside></div>`;
   const cf=$('#clearF');if(cf)cf.onclick=()=>{Object.keys(S.f).forEach(k=>S.f[k]=false);save();vEvaluators('[data-f]');toast('Filters cleared')};
   $('#sort').value=S.sort;$('#sort').onchange=x=>{S.sort=x.target.value;save();vEvaluators('#sort')};
   app.querySelectorAll('[data-f]').forEach(c=>c.onclick=()=>{const k=c.dataset.f;S.f[k]=!S.f[k];save();vEvaluators(`[data-f="${k}"]`)});
