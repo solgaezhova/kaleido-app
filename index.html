@@ -278,6 +278,7 @@ legend{font-weight:500;font-size:17px;margin-bottom:var(--s3);padding:0;display:
 .reasons2 .mk{margin-top:4px}.reasons2 b{color:var(--ink)}
 .ai{display:flex;gap:var(--s3);align-items:flex-start;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s4);margin:var(--s1) 0 0}
 .explain{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);margin:0 0 var(--s4);white-space:pre-wrap}
+.after h3{margin:var(--s4) 0 var(--s1);font-size:17px}.after ul{margin:0;padding-left:1.2em}.after li{margin:4px 0}.next-up{margin:var(--s4) 0 0}.next-up .more{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;min-height:44px}.outcome-q{border:0;padding:0;margin:var(--s4) 0 0}.outcome-q legend{font-weight:600;margin-bottom:var(--s2)}.out-msg{margin:var(--s3) 0 0}.card .alt{margin:var(--s4) 0 0}
 .alt{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin:0 0 var(--s4)}.alt summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}.alt p{margin:var(--s2) 0;color:var(--muted);max-width:60ch}.alt summary::-webkit-details-marker{display:none}.alt summary{list-style:none;justify-content:space-between;gap:var(--s3)}.alt summary::after{content:'+';font-size:22px;line-height:1;color:var(--muted)}.alt[open] summary::after{content:'\2212'}.alt pre{font:inherit}
 .letter{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s5);font-size:16px;line-height:1.7;white-space:pre-wrap;margin:var(--s4) 0}
 .prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 var(--s8);margin:var(--s5) 0}
@@ -613,7 +614,7 @@ const KEEP_DAYS=90;
 try{const d=JSON.parse(localStorage.getItem('kaleido')||'{}');if(d.t&&Date.now()-d.t>KEEP_DAYS*864e5)localStorage.removeItem('kaleido');else Object.assign(S,d)}catch(e){}
 delete S.log;delete S.seen;delete S.ck;delete S.child;delete S.grade;
 if(S.ins&&!CARRIERS.includes(S.ins)){const o=S.ins;S.plan=/PPO/.test(o)?'PPO':/HMO/.test(o)?'HMO':'';S.ins=/Medicaid/.test(o)?'Medicaid or CHIP':/No insurance/.test(o)?'No insurance':'Not sure'}
-S.status=S.status||{};
+S.status=S.status||{};S.at=S.at||{};
 let editing=false, editFrom='plan', startAt=null, depth=0;
 const save=()=>{try{const d={...S,t:Date.now()};localStorage.setItem('kaleido',JSON.stringify(d))}catch(e){}};
 const $=s=>document.querySelector(s), app=$('#app');
@@ -680,6 +681,45 @@ function rec(){
     r.steps.push(...(needsReferral()?[['doctor','Get a referral from your pediatrician'],['call','Contact evaluators and join a waitlist']]:[['call','Contact evaluators and join a waitlist'],D]));
   }
   return r;
+}
+const doneTag=(k,txt)=>`<span class="tag green">${ICON.check}${txt}${S.at[k]?' '+fmtD(S.at[k]):''}</span>`;
+const nextUp=k=>{const n=rec().steps.find(([x])=>x!==k&&!S.done[x]);return n?`<p class="next-up"><button type="button" class="more" data-jump="${n[0]}">Next: ${esc(CHK[n[1]]||n[1])} ${ICON.arrow}</button></p>`:''};
+const markDone=k=>{S.done[k]=!S.done[k];if(S.done[k])S.at[k]=todayISO();else delete S.at[k]};
+function followUpText(){
+  const sent=S.at.letter?new Date(S.at.letter+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'[date you sent it]';
+  return `${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}\n\nDear [Principal’s name],\n\nOn ${sent}, I wrote to request a full evaluation for my child, [Child’s name], in grade [grade]. I haven’t received a reply yet. Could you let me know the next step, and when I can expect the consent form?\n\nThank you,\n[Your name]\n[Phone or email]`;
+}
+function letterDone(){
+  return `<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2>${doneTag('letter','Sent')}</div>
+   <div class="after"><h3>What happens next</h3><ul>
+    <li>The school usually replies with a meeting or a consent form to sign.</li>
+    <li>Once you sign consent, federal law gives the school 60 days to finish the evaluation, unless your state sets its own timeline. Note the date you sign.</li>
+    <li>Keep a dated copy of your letter and any replies.</li></ul></div>
+   <details class="alt"><summary>No reply after 2 weeks? Send a follow-up</summary><pre class="letter" id="fuLetter"></pre><button class="btn ghost" type="button" id="copyFu">${ICON.copy}Copy follow-up</button></details>
+   <details class="alt"><summary>The letter you sent</summary><div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div><button class="btn ghost" type="button" id="copyL">${ICON.copy}Copy letter</button></details>
+   ${nextUp('letter')}
+   <div class="row" style="margin-top:var(--s4)"><button class="btn ghost" type="button" id="sentL" aria-pressed="true">${ICON.check}Sent (undo)</button></div></section>`;
+}
+function callDone(label,e){
+  const opt=label.startsWith('Optional'), steps=rec().steps.map(([k])=>k);
+  return `<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2>${doneTag('call',opt?'Lined up':'On a waitlist')}</div>
+   <p style="margin:8px 0 0">${e?`With <b>${esc(e.name)}</b>${S.status[e.id]?' · '+esc(statusLabel(e.id)):''}`:opt?'You’ve lined up an evaluator.':'You’ve joined a waitlist.'}</p>
+   <div class="after"><h3>While you wait</h3><ul>
+    <li>Ask to be on the cancellation list. Earlier openings come up.</li>
+    <li>Waits are long, so many parents join a second list. Joining doesn’t commit you.</li>
+    ${steps.includes('doctor')&&!S.done.doctor?'<li>This is a good time for the pediatrician visit.</li>':''}
+    <li>Collect report cards and teacher notes to bring to the evaluation.</li></ul></div>
+   ${nextUp('call')}
+   <div class="row" style="align-items:center;margin-top:var(--s4)"><a class="btn quiet" href="#evaluators">Join another waitlist ${ICON.arrow}</a><button class="btn ghost" type="button" id="callDone" aria-pressed="true">${ICON.check}Done (undo)</button></div></section>`;
+}
+function docNext(){
+  if(S.docOut==='referral')return `<p class="out-msg"><b>Next:</b> call the evaluator on your referral. Ask about the wait and the cancellation list.</p>`;
+  if(S.docOut==='wait')return `<div class="after out-msg"><h3>You still have options</h3><ul>
+    <li>${S.done.letter?'Your school request is already in. If you haven’t heard back, send the follow-up note.':S.school==='skip'?'If you change your mind, a school evaluation is free.':S.school==='underway'?'The school evaluation can go ahead in the meantime.':'You don’t have to wait to ask the school. A written request for an evaluation is free.'}</li>
+    <li>Ask for a second opinion from another doctor or a specialist.</li>
+    <li>Agree on when to check back, and keep short notes on what you see at home and at school.</li></ul></div>`;
+  if(S.docOut==='other')return `<p class="out-msg">Follow your doctor’s plan first, such as glasses, a hearing check or better sleep. If the concerns are still there afterwards, come back and pick up where you left off.</p>`;
+  return `<p class="hint" style="margin:8px 0 0">Choose one to see what to do next.</p>`;
 }
 function letterText(kind){
   const n='[Child’s name]', g='[grade]', today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -822,7 +862,7 @@ function vPlan(focusSel){
     <p class="ai">${ICON.info}<span>Suggested from your answers. ${esc(r.why)} This is guidance, not a diagnosis, and school rules vary by state.</span></p>
    </section>
    <h2 class="steps-h" id="stepsH">Your steps</h2>
-   <ol class="stepper" aria-labelledby="stepsH">${r.steps.map(([k,label],i,arr)=>{const isDone=!!S.done[k];const body=k==='letter'?`<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2><span class="tag honey">${S.done.letter?'Marked as sent':'Draft'}</span></div>
+   <ol class="stepper" aria-labelledby="stepsH">${r.steps.map(([k,label],i,arr)=>{const isDone=!!S.done[k];const body=k==='letter'&&S.done.letter?letterDone():k==='call'&&S.done.call?callDone(label,e):k==='letter'?`<section class="card" aria-labelledby="letterH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="letterH" style="margin:0">Your school request letter</h2><span class="tag honey">${S.done.letter?'Marked as sent':'Draft'}</span></div>
     <p class="hint" style="margin:8px 0 0;font-size:15px">We’ve written it for you. Copy it into an email or print it, then replace the words in [brackets], such as your child’s name and grade, before you send it.</p>
     <div class="letter" id="letter" aria-label="Letter preview" role="region" tabindex="0"></div>
     <div class="row"><button class="btn" type="button" id="copyL">${ICON.copy}Copy letter</button><button class="btn ghost" type="button" id="sentL" aria-pressed="${!!S.done.letter}">${S.done.letter?ICON.check+'Sent (undo)':'I’ve sent it'}</button></div></section>`:k==='call'?`<section class="card" aria-labelledby="evT"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="evT" style="margin:0">Evaluators</h2><span class="hint">${list.length} ${list.length===1?'match':'matches'} near ${esc(S.zip)}</span></div>
@@ -838,12 +878,14 @@ function vPlan(focusSel){
   if(r.alt){const A=$('#altLetter');A.textContent=letterText(r.alt);$('#copyAlt').onclick=()=>copy(A.textContent,'Letter copied')}
   if(r.letter){const L=$('#letter'),upd=()=>L.textContent=letterText(r.letter);upd();
     $('#copyL').onclick=()=>copy(L.textContent,'Letter copied');
-    $('#sentL').onclick=()=>{S.done.letter=!S.done.letter;save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};}
+    $('#sentL').onclick=()=>{markDone('letter');save();vPlan('#sentL');toast(S.done.letter?'Marked as sent':'Marked as not sent')};}
   $('#editQ').onclick=()=>{editFrom='plan';location.hash='edit'};
   app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#step-'+b.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const f=t.querySelector('h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}});
-  const cd=$('#callDone');if(cd)cd.onclick=()=>{S.done.call=!S.done.call;save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
-  const sd=$('#schDone');if(sd)sd.onclick=()=>{S.done.school=!S.done.school;save();vPlan('#schDone');toast(S.done.school?'Marked as done':'Marked as not done')};
-  const dd=$('#docDone');if(dd)dd.onclick=()=>{S.done.doctor=!S.done.doctor;save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
+  const cd=$('#callDone');if(cd)cd.onclick=()=>{markDone('call');save();vPlan('#callDone');toast(S.done.call?'Marked as done':'Marked as not done')};
+  const sd=$('#schDone');if(sd)sd.onclick=()=>{markDone('school');save();vPlan('#schDone');toast(S.done.school?'Marked as done':'Marked as not done')};
+  const dd=$('#docDone');if(dd)dd.onclick=()=>{markDone('doctor');save();vPlan('#docDone');toast(S.done.doctor?'Marked as done':'Marked as not done')};
+  const fu=$('#fuLetter');if(fu){fu.textContent=followUpText();$('#copyFu').onclick=()=>copy(fu.textContent,'Follow-up copied')}
+  app.querySelectorAll('[data-docout]').forEach(b=>b.onclick=()=>{S.docOut=S.docOut===b.dataset.docout?null:b.dataset.docout;save();vPlan(`[data-docout="${b.dataset.docout}"]`)});
   const rc=$('#resetConfirm');
   $('#reset').onclick=()=>{rc.hidden=false;$('#resetYes').focus()};
   $('#resetNo').onclick=()=>{rc.hidden=true;$('#reset').focus()};
@@ -864,12 +906,19 @@ function doctorCard(){
   const ik=insKey(S.ins), att=S.concern!=='reading', rd=S.concern!=='attention';
   const bring=['A few examples of what you’ve noticed, with rough dates','Recent report cards or emails from teachers','Any school evaluation reports'];
   if(att)bring.push('Ask whether there are rating forms for you and the teacher to fill in');
-  return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">${S.done.doctor?ICON.check+'Done':'Recommended'}</span></div>
-   <p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your plan likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
+  const prep=`<p class="hint" style="margin:8px 0 0;font-size:15px">Your pediatrician can check for other causes, ${att?'screen for ADHD, ':''}and refer you to the right evaluator. ${needsReferral()?'Your plan likely needs a referral before you see a specialist, so this visit matters.':'Some insurance plans need a referral before you see a specialist.'}</p>
    <div class="prep"><div><h3>Bring</h3><ul>${bring.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
     <div><h3>Ask</h3><ul>${visitQs().map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div>
     <div><h3>If you’re told to wait</h3><ul><li>Ask them to note your concern in your child’s chart.</li><li>Ask what would change their advice, and when to check back.</li>${S.school==='skip'?'<li>If you change your mind, a school evaluation is free.</li>':'<li>You can still ask the school for a free evaluation at the same time.</li>'}</ul></div></div>
-   <div class="copybox"><div><b>Notes for the visit</b><p class="hint" style="margin:2px 0 0">Copies your child’s age, your main concern, where things stand with the school and the questions above, ready to paste into a phone note or a patient-portal message.</p></div><button class="btn quiet" type="button" id="copyV">${ICON.copy}Copy notes</button></div>
+   <div class="copybox"><div><b>Notes for the visit</b><p class="hint" style="margin:2px 0 0">Copies your child’s age, your main concern, where things stand with the school and the questions above, ready to paste into a phone note or a patient-portal message.</p></div><button class="btn quiet" type="button" id="copyV">${ICON.copy}Copy notes</button></div>`;
+  if(S.done.doctor)return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Pediatrician visit</h2>${doneTag('doctor','Done')}</div>
+   <fieldset class="outcome-q"><legend>How did it go?</legend><div class="chips">${[['referral','We got a referral'],['wait','We were told to wait'],['other','Something else was found']].map(([v,l])=>`<button type="button" class="chip" data-docout="${v}" aria-pressed="${S.docOut===v}">${S.docOut===v?ICON.check:''}${l}</button>`).join('')}</div></fieldset>
+   ${docNext()}
+   <details class="alt"><summary>Visit prep and notes</summary>${prep}</details>
+   ${nextUp('doctor')}
+   <div class="row" style="margin-top:var(--s4)"><button class="btn ghost" type="button" id="docDone" aria-pressed="true">${ICON.check}Done (undo)</button></div></section>`;
+  return `<section class="card" id="doc" aria-labelledby="docH"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="docH" style="margin:0">Prepare for the pediatrician visit</h2><span class="tag honey">Recommended</span></div>
+   ${prep}
    <div class="row" style="align-items:center"><button class="btn ghost" type="button" id="docDone" aria-pressed="${!!S.done.doctor}">${S.done.doctor?ICON.check+'Done (undo)':'We’ve had the visit'}</button><a class="more" href="#guide">Evaluation types explained ${ICON.arrow}</a></div></section>`;
 }
 function visitQs(){
@@ -961,9 +1010,9 @@ function vEvaluators(focusSel){
   const w=$('#widen');if(w)w.onclick=()=>{S.f={net:false,match:false,tele:false,age:false};save();vEvaluators('#evH')};
   const m=$('#more');if(m)m.onclick=()=>{S.all=!S.all;save();vEvaluators('#more')};
   $('#editEv').onclick=()=>{editFrom='evaluators'};
-  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
+  if(e){$('#copyS').onclick=()=>copy(script.map((s,i)=>`${i+1}. ${s}`).join('\n'),'Script copied');app.querySelectorAll('[name=outcome]').forEach(r=>r.onchange=()=>{S.status[e.id]=r.value;S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call)S.at.call=S.at.call||todayISO();else delete S.at.call;save();vEvaluators(`[name=outcome][value="${r.value}"]`);toast('Saved: '+statusLabel(e.id))});
     $('#unpick').onclick=()=>{const id=e.id;S.pick=null;save();vEvaluators(`[data-pick="${id}"]`);const b=$(`[data-pick="${id}"]`);if(b)b.scrollIntoView({block:'center'})};
-    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');save();vEvaluators('[name=outcome]');toast('Answer cleared')};
+    const co=$('#clearOut');if(co)co.onclick=()=>{delete S.status[e.id];S.done.call=Object.values(S.status).some(v=>v==='booked'||v==='waitlist');if(S.done.call)S.at.call=S.at.call||todayISO();else delete S.at.call;save();vEvaluators('[name=outcome]');toast('Answer cleared')};
     const nx=$('#nextEv');if(nx)nx.onclick=()=>{const i=list.findIndex(x=>x.id===e.id),n=list[i+1]||list[0];S.pick=n.id;save();vEvaluators('#provH')}}
   if(focusSel){const el=$(focusSel);if(el)el.focus({preventScroll:true})}
 }
