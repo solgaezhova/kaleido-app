@@ -555,6 +555,16 @@ ol.script{padding-left:var(--s6);margin:var(--s4) 0 0;display:flex;flex-directio
   .evlist{display:grid;gap:var(--s4)}
   .evlist .ev,.evlist .ev:first-child,.evlist .ev.picked{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s4) var(--s3)}
   .evlist .ev.picked{background:var(--soft);border-color:var(--btn-line)}
+  .cmp-wrap{border:0;border-radius:0;overflow:visible}
+  .cmp tbody{display:grid;gap:var(--s4)}
+  .cmp tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s4) var(--s3)}
+  .cmp tbody tr.fit{background:var(--soft);border-color:var(--btn-line)}
+  .cmp tbody th,.cmp tbody tr:first-child th{grid-column:1/-1;border:0;padding:0 var(--s1) var(--s2);width:auto}
+  .cmp tbody td{width:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s2) var(--s3)}
+  .cmp tbody td[data-label="Who does it"],.cmp tbody td[data-label="Good when"]{grid-column:1/-1}
+  .cmp td::before{font-size:14px;margin-bottom:2px;color:light-dark(#6B7771,#93A09A)}
+  .vs{gap:var(--s4)}
+  .vs>div{border:1px solid var(--line);border-top:4px solid var(--c1);border-radius:var(--r-lg);background:var(--surface-2);padding:var(--s4)}
 }
 </style>
 </head>
